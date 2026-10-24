@@ -2,7 +2,8 @@ blocks:
 - all_upstream_blocks_executed: true
   color: null
   configuration: {}
-  downstream_blocks: []
+  downstream_blocks:
+  - load_bdmd_to_staging
   executor_config: null
   executor_type: local_python
   has_callback: false
@@ -14,6 +15,31 @@ blocks:
   type: data_loader
   upstream_blocks: []
   uuid: load_train_csv
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: sqlserver
+    data_provider_profile: default
+    data_provider_schema: Staging
+    data_provider_table: stg_building
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_bdmd_to_staging
+  retry_config: null
+  status: failed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_train_csv
+  uuid: load_bdmd_to_staging
 cache_block_output_in_memory: false
 callbacks: []
 concurrency_config: {}
