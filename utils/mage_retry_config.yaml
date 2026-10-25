@@ -1,0 +1,5 @@
+# Append this configuration block to individual Transformer or Exporter blocks in metadata.yaml
+retry_config:
+  exp_backoff: true
+  max_retries: 3
+  delay: 10
