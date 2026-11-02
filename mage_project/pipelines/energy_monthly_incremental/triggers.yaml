@@ -1,0 +1,17 @@
+triggers:
+- description: null
+  envs: []
+  last_enabled_at: 2026-10-25 14:05:46.571995+00:00
+  name: monthly_energy_incremental
+  pipeline_uuid: energy_monthly_incremental
+  schedule_interval: 30 0 1 * *
+  schedule_type: time
+  settings:
+    allow_blocks_to_fail: false
+    skip_if_previous_running: true
+  sla: 7200
+  start_time: 2026-10-26 00:00:00+07:00
+  status: inactive
+  token: null
+  variables:
+    cet_override: null

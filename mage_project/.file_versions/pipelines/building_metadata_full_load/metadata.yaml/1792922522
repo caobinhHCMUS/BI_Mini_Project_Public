@@ -1,0 +1,108 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - load_building_metadata
+  executor_config: null
+  executor_type: local_python
+  has_callback: null
+  language: python
+  name: init_building_extraction
+  retry_config: null
+  status: failed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: init_building_extraction
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - standardize_validate_building
+  executor_config: null
+  executor_type: local_python
+  has_callback: null
+  language: python
+  name: load_building_metadata
+  retry_config: null
+  status: null
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - init_building_extraction
+  uuid: load_building_metadata
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - load_stg_building
+  executor_config: null
+  executor_type: local_python
+  has_callback: null
+  language: python
+  name: standardize_validate_building
+  retry_config: null
+  status: failed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_building_metadata
+  uuid: standardize_validate_building
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - commit_building_success
+  executor_config: null
+  executor_type: local_python
+  has_callback: null
+  language: python
+  name: load_stg_building
+  retry_config: null
+  status: null
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - standardize_validate_building
+  uuid: load_stg_building
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: null
+  language: python
+  name: commit_building_success
+  retry_config: null
+  status: null
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_stg_building
+  uuid: commit_building_success
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: null
+data_integration: null
+description: null
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: building_metadata_full_load
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags: []
+type: python
+uuid: building_metadata_full_load
+variables_dir: /home/src/mage_data/mage_project
+widgets: []

@@ -1,0 +1,1 @@
+{"run_id": "7378f672-c641-49d8-ab2a-9a3d155408e0", "pipeline_name": "weather_monthly_incremental", "load_type": "incremental", "cet": "datetime.datetime", "lset": "datetime.datetime"}

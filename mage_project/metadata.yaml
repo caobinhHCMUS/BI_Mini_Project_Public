@@ -1,0 +1,6 @@
+project_uuid: 2357cef8bcd046cf893cfea30786ed96
+retry_config:
+  retries: 3
+  delay: 10
+  max_delay: 60
+  exponential_backoff: true

@@ -1,0 +1,1 @@
+{"run_id": "77d2b3f3-1bc8-45a6-92e3-7036fd24b11c", "pipeline_name": "energy_monthly_incremental", "load_type": "incremental", "cet": "datetime.datetime", "lset": "datetime.datetime"}
