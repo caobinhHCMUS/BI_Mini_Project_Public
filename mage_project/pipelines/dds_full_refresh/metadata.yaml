@@ -1,0 +1,13 @@
+blocks:
+- uuid: init_dds_full_refresh
+  type: data_loader
+  language: python
+  upstream_blocks: []
+  downstream_blocks: [run_dbt_dds_full_refresh]
+- uuid: run_dbt_dds_full_refresh
+  type: data_exporter
+  language: python
+  upstream_blocks: [init_dds_full_refresh]
+  downstream_blocks: []
+name: dds_full_refresh
+type: python

@@ -71,3 +71,63 @@ Ba pipeline incremental được giữ độc lập với full load:
 Mỗi pipeline tạo CET, đọc LSET, quét source theo chunk, rồi so sánh SHA-256 fingerprint với `control.source_row_state`. Chỉ dòng mới hoặc đã thay đổi mới được `MERGE` vào stage. Nếu source không thay đổi kể từ full load gần nhất, kết quả mong đợi là `selected_rows = 0` và `loaded_rows = 0`.
 
 `train` và `weather` bỏ qua các dòng không hợp lệ, ghi số lượng vào `rejected_rows`, và vẫn nạp các dòng hợp lệ. Các dòng rejected không được lưu fingerprint, vì vậy sẽ được kiểm tra lại ở lần chạy sau.
+
+## Nạp Data Warehouse bằng dbt
+
+### Kiến trúc Stage sang DDS
+
+dbt chỉ đọc ba bảng nghiệp vụ trong schema `stage`:
+
+```text
+stage.stg_building
+stage.stg_train
+stage.stg_weather
+    -> dbt validation
+    -> dq.reject_building / dq.reject_train / dq.reject_weather
+    -> dds dimensions and facts
+```
+
+Schema `dds` gồm các dimension `dim_date`, `dim_hour`, `dim_site`, `dim_meter`, `dim_temperature_band`, `dim_building` và hai fact `fact_energy_hourly`, `fact_weather_hourly`. Sáu pipeline Source -> Stage vẫn độc lập; chỉ chạy DDS sau khi Stage đã sẵn sàng.
+
+### Cấu hình dbt SQL Server
+
+Dockerfile cài `dbt-sqlserver` và ODBC Driver 18. Sau khi nhận thay đổi, build lại Mage:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+Lần khởi tạo database mới, `sql/01_init_sqlserver.sql` tạo schema `dds` và `dq`; dbt sẽ tạo các bảng/view cụ thể.
+
+### Kiểm tra cấu hình dbt
+
+Các lệnh sau chỉ kiểm tra code/configuration, không chạy nạp Stage -> DDS:
+
+```bash
+docker compose exec mage bash
+cd /home/src/mage_project/dbt/ashrae_dw
+dbt parse --profiles-dir .
+dbt ls --profiles-dir .
+```
+
+Khi SQL Server và Stage đã tồn tại, kiểm tra kết nối bằng `dbt debug --profiles-dir .`.
+
+### Chạy DDS
+
+Trong Mage, chạy một trong hai pipeline độc lập:
+
+| Pipeline | Mục đích | Lệnh tương đương |
+|---|---|---|
+| `dds_full_refresh` | Tạo lại DDS sau full load Stage | `dbt build --full-refresh` |
+| `dds_incremental` | Cập nhật DDS sau incremental Stage | `dbt build` |
+
+Hoặc chạy trong Mage container:
+
+```bash
+cd /home/src/mage_project/dbt/ashrae_dw
+dbt build --profiles-dir . --full-refresh
+dbt test --profiles-dir .
+```
+
+Không chạy `dbt build` hoặc `dbt test` khi ba bảng Stage chưa tồn tại. Sau khi build thành công, mở `sql/Test_DDS.sql` trong SSMS. File có sáu truy vấn được comment sẵn về số dòng DDS, grain fact, logical foreign key, measure và dữ liệu quarantine.

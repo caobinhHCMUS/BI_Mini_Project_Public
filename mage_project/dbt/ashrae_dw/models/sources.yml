@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: stage
+    schema: stage
+    tables:
+      - name: stg_building
+      - name: stg_train
+      - name: stg_weather

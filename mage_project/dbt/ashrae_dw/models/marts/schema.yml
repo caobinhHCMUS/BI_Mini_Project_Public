@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [not_null, unique]
+  - name: dim_hour
+    columns:
+      - name: hour_key
+        data_tests: [not_null, unique]
+  - name: site
+    columns:
+      - name: site_key
+        data_tests: [not_null, unique]
+      - name: site_id
+        data_tests: [not_null, unique]
+  - name: dim_meter
+    columns:
+      - name: meter_key
+        data_tests: [not_null, unique]
+      - name: meter_code
+        data_tests:
+          - not_null
+          - unique
+          - accepted_values:
+              values: [0, 1, 2, 3]
+  - name: dim_temperature_band
+    columns:
+      - name: temp_band_key
+        data_tests: [not_null, unique]
+  - name: dim_building
+    columns:
+      - name: building_key
+        data_tests: [not_null, unique]
+      - name: building_id
+        data_tests: [not_null, unique]
+  - name: fact_weather_hourly
+    columns:
+      - name: weather_business_key
+        data_tests: [not_null, unique]
+      - name: site_key
+        data_tests:
+          - relationships:
+              to: ref('site')
+              field: site_key
+  - name: fact_energy_hourly
+    columns:
+      - name: energy_business_key
+        data_tests: [not_null, unique]
+      - name: building_key
+        data_tests:
+          - relationships:
+              to: ref('dim_building')
+              field: building_key
+      - name: meter_key
+        data_tests:
+          - relationships:
+              to: ref('dim_meter')
+              field: meter_key

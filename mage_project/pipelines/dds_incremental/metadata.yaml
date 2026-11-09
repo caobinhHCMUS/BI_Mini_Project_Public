@@ -1,0 +1,13 @@
+blocks:
+- uuid: init_dds_incremental
+  type: data_loader
+  language: python
+  upstream_blocks: []
+  downstream_blocks: [run_dbt_dds_incremental]
+- uuid: run_dbt_dds_incremental
+  type: data_exporter
+  language: python
+  upstream_blocks: [init_dds_incremental]
+  downstream_blocks: []
+name: dds_incremental
+type: python

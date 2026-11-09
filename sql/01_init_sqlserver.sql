@@ -13,6 +13,14 @@ IF SCHEMA_ID(N'control') IS NULL
     EXEC(N'CREATE SCHEMA control');
 GO
 
+IF SCHEMA_ID(N'dds') IS NULL
+    EXEC(N'CREATE SCHEMA dds');
+GO
+
+IF SCHEMA_ID(N'dq') IS NULL
+    EXEC(N'CREATE SCHEMA dq');
+GO
+
 IF OBJECT_ID(N'control.etl_watermark', N'U') IS NULL
 BEGIN
     CREATE TABLE control.etl_watermark

@@ -1,0 +1,21 @@
+name: 'ashrae_dw'
+version: '1.0.0'
+config-version: 2
+profile: 'ashrae_dw'
+model-paths: ['models']
+test-paths: ['tests']
+macro-paths: ['macros']
+
+models:
+  ashrae_dw:
+    staging:
+      +materialized: view
+      +schema: dw_stage
+    intermediate:
+      +materialized: view
+      +schema: dw_int
+    marts:
+      +schema: dds
+    quality:
+      +materialized: table
+      +schema: dq

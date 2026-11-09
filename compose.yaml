@@ -53,6 +53,7 @@ services:
     environment:
       USER_CODE_PATH: /home/src/mage_project
       PYTHONPATH: /home/src/mage_project:/home/src
+      DBT_PROFILES_DIR: /home/src/mage_project/dbt/ashrae_dw
     ports:
       - "127.0.0.1:6789:6789"
     volumes:
