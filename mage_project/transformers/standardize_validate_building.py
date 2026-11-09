@@ -5,6 +5,7 @@ if "test" not in globals():
     from mage_ai.data_preparation.decorators import test
 
 from utils.etl import fail_payload, payload_with_context, update_run_metrics
+from utils.snapshot import fingerprint_rows
 
 
 EXPECTED_COLUMNS = [
@@ -38,7 +39,11 @@ def standardize_validate_building(payload, *args, **kwargs):
 
         update_run_metrics(payload["context"]["run_id"], selected_rows=len(df))
         print(f"[VALIDATE BUILDING] {len(df)} dòng hợp lệ")
-        return payload_with_context(payload, df=df, loaded_rows=0)
+        return payload_with_context(
+            payload, df=df,
+            source_state=fingerprint_rows(df, "building_metadata", ["building_id"], EXPECTED_COLUMNS),
+            loaded_rows=0,
+        )
     except Exception as exc:
         fail_payload(payload, "standardize_validate_building", exc)
         raise
@@ -50,7 +55,6 @@ def test_building_data_quality(output, *args):
     try:
         df = output["df"]
         assert isinstance(df, pd.DataFrame), "Output Building phải là DataFrame"
-        assert not df.empty, "Building không được rỗng"
         assert df["building_id"].notna().all(), "building_id không được NULL"
         assert not df["building_id"].duplicated().any(), "building_id không được trùng"
         assert df["site_id"].notna().all(), "site_id không được NULL"

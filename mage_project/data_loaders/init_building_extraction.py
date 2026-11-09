@@ -7,8 +7,8 @@ from utils.etl import begin_run
 @data_loader
 def init_building_extraction(*args, **kwargs):
     context = begin_run(
-        pipeline_name="building_metadata_full_load",
-        load_type="full",
+        pipeline_name="building_incremental",
+        load_type="incremental",
         cet_override=kwargs.get("cet_override"),
     )
     print(f"[RUNNING] {context}")

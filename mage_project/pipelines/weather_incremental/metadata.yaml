@@ -1,0 +1,28 @@
+blocks:
+- uuid: init_weather_extraction
+  type: data_loader
+  language: python
+  upstream_blocks: []
+  downstream_blocks: [load_weather_incremental]
+- uuid: load_weather_incremental
+  type: data_loader
+  language: python
+  upstream_blocks: [init_weather_extraction]
+  downstream_blocks: [standardize_validate_weather]
+- uuid: standardize_validate_weather
+  type: transformer
+  language: python
+  upstream_blocks: [load_weather_incremental]
+  downstream_blocks: [upsert_stg_weather]
+- uuid: upsert_stg_weather
+  type: data_exporter
+  language: python
+  upstream_blocks: [standardize_validate_weather]
+  downstream_blocks: [commit_weather_success]
+- uuid: commit_weather_success
+  type: data_exporter
+  language: python
+  upstream_blocks: [upsert_stg_weather]
+  downstream_blocks: []
+name: weather_incremental
+type: python

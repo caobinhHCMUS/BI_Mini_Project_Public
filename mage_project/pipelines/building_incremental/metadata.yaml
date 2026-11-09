@@ -1,0 +1,28 @@
+blocks:
+- uuid: init_building_extraction
+  type: data_loader
+  language: python
+  upstream_blocks: []
+  downstream_blocks: [load_building_metadata]
+- uuid: load_building_metadata
+  type: data_loader
+  language: python
+  upstream_blocks: [init_building_extraction]
+  downstream_blocks: [standardize_validate_building]
+- uuid: standardize_validate_building
+  type: transformer
+  language: python
+  upstream_blocks: [load_building_metadata]
+  downstream_blocks: [load_stg_building]
+- uuid: load_stg_building
+  type: data_exporter
+  language: python
+  upstream_blocks: [standardize_validate_building]
+  downstream_blocks: [commit_building_success]
+- uuid: commit_building_success
+  type: data_exporter
+  language: python
+  upstream_blocks: [load_stg_building]
+  downstream_blocks: []
+name: building_incremental
+type: python

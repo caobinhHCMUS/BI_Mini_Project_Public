@@ -8,7 +8,7 @@ if "data_exporter" not in globals():
     from mage_ai.data_preparation.decorators import data_exporter
 from sqlalchemy import text
 
-from utils.etl import fail_payload, payload_with_context, update_run_metrics
+from utils.etl import fail_payload, payload_with_context, update_stage_load_metrics
 from utils.sqlserver import get_engine
 
 
@@ -28,7 +28,7 @@ WEATHER_NUMERIC_COLUMNS = [column for column in WEATHER_COLUMNS if column not in
 
 def _merge_weather_chunk(conn, df):
     if df.empty:
-        return 0
+        return 0, 0
 
     df = df.drop_duplicates(subset=["site_id", "timestamp"], keep="last")
     temp_table = f"weather_batch_{uuid.uuid4().hex[:16]}"
@@ -41,7 +41,7 @@ def _merge_weather_chunk(conn, df):
             index=False,
             chunksize=1000,
         )
-        conn.execute(
+        result = conn.execute(
             text(
                 f"""
                 MERGE stage.stg_weather AS target
@@ -63,13 +63,15 @@ def _merge_weather_chunk(conn, df):
                     VALUES (source.site_id, source.[timestamp], source.air_temperature,
                             source.cloud_coverage, source.dew_temperature,
                             source.precip_depth_1_hr, source.sea_level_pressure,
-                            source.wind_direction, source.wind_speed);
+                            source.wind_direction, source.wind_speed)
+                OUTPUT $action AS merge_action;
                 """
             )
         )
+        actions = result.scalars().all()
     finally:
         conn.execute(text(f"DROP TABLE IF EXISTS stage.[{temp_table}]"))
-    return len(df)
+    return actions.count("INSERT"), actions.count("UPDATE")
 
 
 @data_exporter
@@ -85,7 +87,7 @@ def upsert_stg_weather(payload, **kwargs):
         chunk_size = int(
             kwargs.get("chunk_size", os.getenv("WEATHER_CHUNK_SIZE", "250000"))
         )
-        total_rows = 0
+        inserted_rows = updated_rows = 0
         with get_engine().begin() as conn:
             for batch_file in sorted(batch_files):
                 for df in pd.read_csv(batch_file, chunksize=chunk_size):
@@ -99,10 +101,18 @@ def upsert_stg_weather(payload, **kwargs):
                     ).astype("int64")
                     for column in WEATHER_NUMERIC_COLUMNS:
                         df[column] = pd.to_numeric(df[column], errors="coerce")
-                    total_rows += _merge_weather_chunk(conn, df)
+                    batch_inserted, batch_updated = _merge_weather_chunk(conn, df)
+                    inserted_rows += batch_inserted
+                    updated_rows += batch_updated
                 print(f"[WEATHER UPSERT] {os.path.basename(batch_file)} hoàn tất")
 
-        update_run_metrics(payload["context"]["run_id"], loaded_rows=total_rows)
+        total_rows = inserted_rows + updated_rows
+        update_stage_load_metrics(
+            payload["context"]["run_id"],
+            total_rows,
+            inserted_rows,
+            updated_rows,
+        )
         print(f"Weather Upsert hoàn tất; tổng số dòng xử lý: {total_rows}")
         return payload_with_context(payload, loaded_rows=total_rows)
     except Exception as exc:

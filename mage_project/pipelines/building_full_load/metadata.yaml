@@ -1,0 +1,28 @@
+blocks:
+- uuid: init_building_full_load
+  type: data_loader
+  language: python
+  upstream_blocks: []
+  downstream_blocks: [load_building_full]
+- uuid: load_building_full
+  type: data_loader
+  language: python
+  upstream_blocks: [init_building_full_load]
+  downstream_blocks: [standardize_validate_building]
+- uuid: standardize_validate_building
+  type: transformer
+  language: python
+  upstream_blocks: [load_building_full]
+  downstream_blocks: [load_stg_building_full]
+- uuid: load_stg_building_full
+  type: data_exporter
+  language: python
+  upstream_blocks: [standardize_validate_building]
+  downstream_blocks: [commit_building_full_success]
+- uuid: commit_building_full_success
+  type: data_exporter
+  language: python
+  upstream_blocks: [load_stg_building_full]
+  downstream_blocks: []
+name: building_full_load
+type: python

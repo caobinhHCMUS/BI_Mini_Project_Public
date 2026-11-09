@@ -48,6 +48,21 @@ BEGIN
 END;
 GO
 
+IF OBJECT_ID(N'control.source_row_state', N'U') IS NULL
+BEGIN
+    CREATE TABLE control.source_row_state
+    (
+        source_name NVARCHAR(128) NOT NULL,
+        row_key_hash CHAR(64) NOT NULL,
+        row_hash CHAR(64) NOT NULL,
+        first_seen_at DATETIME2(6) NOT NULL,
+        last_seen_at DATETIME2(6) NOT NULL,
+        CONSTRAINT PK_source_row_state
+            PRIMARY KEY (source_name, row_key_hash)
+    );
+END;
+GO
+
 IF OBJECT_ID(N'stage.stg_audit_log', N'U') IS NULL
 BEGIN
     CREATE TABLE stage.stg_audit_log
@@ -60,6 +75,10 @@ BEGIN
         finished_at DATETIME2(6) NULL,
         loaded_rows BIGINT NOT NULL
             CONSTRAINT DF_stg_audit_log_loaded_rows DEFAULT 0,
+        inserted_rows BIGINT NOT NULL
+            CONSTRAINT DF_stg_audit_log_inserted_rows DEFAULT 0,
+        updated_rows BIGINT NOT NULL
+            CONSTRAINT DF_stg_audit_log_updated_rows DEFAULT 0,
         error_message NVARCHAR(4000) NULL,
         updated_at DATETIME2(6) NOT NULL
             CONSTRAINT DF_stg_audit_log_updated_at DEFAULT SYSUTCDATETIME(),
@@ -78,7 +97,7 @@ BEGIN
     CREATE TABLE stage.stg_building
     (
         site_id INT NULL,
-        building_id INT NOT NULL PRIMARY KEY,
+        building_id INT NOT NULL,
         primary_use NVARCHAR(200) NULL,
         square_feet BIGINT NULL,
         year_built INT NULL,
@@ -87,16 +106,14 @@ BEGIN
 END;
 GO
 
-IF OBJECT_ID(N'stage.stg_energy', N'U') IS NULL
+IF OBJECT_ID(N'stage.stg_train', N'U') IS NULL
 BEGIN
-    CREATE TABLE stage.stg_energy
+    CREATE TABLE stage.stg_train
     (
         building_id INT NOT NULL,
         meter INT NOT NULL,
         [timestamp] DATETIME2(0) NOT NULL,
-        meter_reading FLOAT NULL,
-        CONSTRAINT PK_stg_energy
-            PRIMARY KEY (building_id, meter, [timestamp])
+        meter_reading FLOAT NULL
     );
 END;
 GO
@@ -113,9 +130,7 @@ BEGIN
         precip_depth_1_hr FLOAT NULL,
         sea_level_pressure FLOAT NULL,
         wind_direction FLOAT NULL,
-        wind_speed FLOAT NULL,
-        CONSTRAINT PK_stg_weather
-            PRIMARY KEY (site_id, [timestamp])
+        wind_speed FLOAT NULL
     );
 END;
 GO
@@ -124,7 +139,7 @@ IF NOT EXISTS
 (
     SELECT 1
     FROM control.etl_watermark
-    WHERE pipeline_name = N'energy_monthly_incremental'
+    WHERE pipeline_name = N'train_incremental'
 )
 BEGIN
     INSERT INTO control.etl_watermark
@@ -134,7 +149,7 @@ BEGIN
     )
     VALUES
     (
-        N'energy_monthly_incremental',
+        N'train_incremental',
         CAST('1900-01-01T00:00:00' AS DATETIME2(6))
     );
 END;
@@ -144,7 +159,7 @@ IF NOT EXISTS
 (
     SELECT 1
     FROM control.etl_watermark
-    WHERE pipeline_name = N'weather_monthly_incremental'
+    WHERE pipeline_name = N'weather_incremental'
 )
 BEGIN
     INSERT INTO control.etl_watermark
@@ -154,7 +169,27 @@ BEGIN
     )
     VALUES
     (
-        N'weather_monthly_incremental',
+        N'weather_incremental',
+        CAST('1900-01-01T00:00:00' AS DATETIME2(6))
+    );
+END;
+GO
+
+IF NOT EXISTS
+(
+    SELECT 1
+    FROM control.etl_watermark
+    WHERE pipeline_name = N'building_incremental'
+)
+BEGIN
+    INSERT INTO control.etl_watermark
+    (
+        pipeline_name,
+        last_successful_extraction_time
+    )
+    VALUES
+    (
+        N'building_incremental',
         CAST('1900-01-01T00:00:00' AS DATETIME2(6))
     );
 END;

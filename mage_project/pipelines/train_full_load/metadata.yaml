@@ -1,0 +1,28 @@
+blocks:
+- uuid: init_train_full_load
+  type: data_loader
+  language: python
+  upstream_blocks: []
+  downstream_blocks: [load_train_full]
+- uuid: load_train_full
+  type: data_loader
+  language: python
+  upstream_blocks: [init_train_full_load]
+  downstream_blocks: [standardize_validate_train]
+- uuid: standardize_validate_train
+  type: transformer
+  language: python
+  upstream_blocks: [load_train_full]
+  downstream_blocks: [load_stg_train_full]
+- uuid: load_stg_train_full
+  type: data_exporter
+  language: python
+  upstream_blocks: [standardize_validate_train]
+  downstream_blocks: [commit_train_full_success]
+- uuid: commit_train_full_success
+  type: data_exporter
+  language: python
+  upstream_blocks: [load_stg_train_full]
+  downstream_blocks: []
+name: train_full_load
+type: python

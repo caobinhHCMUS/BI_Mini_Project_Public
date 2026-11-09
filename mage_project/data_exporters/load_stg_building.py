@@ -1,11 +1,13 @@
-"""Mage Data Exporter for the ASHRAE building metadata full load."""
+"""Merge building snapshot deltas into stage.stg_building."""
+
+import uuid
 
 import pandas as pd
 if "data_exporter" not in globals():
     from mage_ai.data_preparation.decorators import data_exporter
 from sqlalchemy import text
 
-from utils.etl import fail_payload, payload_with_context, update_run_metrics
+from utils.etl import fail_payload, payload_with_context, update_stage_load_metrics
 from utils.sqlserver import get_engine
 
 
@@ -15,22 +17,33 @@ def load_stg_building(payload, **kwargs):
         df = payload["df"]
         if not isinstance(df, pd.DataFrame):
             raise TypeError("load_stg_building yêu cầu DataFrame trong payload")
-
-        with get_engine().begin() as conn:
-            conn.execute(text("DELETE FROM stage.stg_building"))
-            if not df.empty:
-                df.to_sql(
-                    name="stg_building",
-                    schema="stage",
-                    con=conn,
-                    if_exists="append",
-                    index=False,
-                    chunksize=1000,
-                )
-
-        update_run_metrics(payload["context"]["run_id"], loaded_rows=len(df))
-        print(f"Full Load hoàn tất: {len(df)} dòng -> stage.stg_building")
-        return payload_with_context(payload, loaded_rows=len(df))
+        if not df.empty:
+            temp_table = f"building_batch_{uuid.uuid4().hex[:16]}"
+            with get_engine().begin() as conn:
+                try:
+                    df.to_sql(temp_table, schema="stage", con=conn, if_exists="fail", index=False)
+                    result = conn.execute(text(f"""
+                        MERGE stage.stg_building AS target
+                        USING stage.[{temp_table}] AS source ON target.building_id = source.building_id
+                        WHEN MATCHED THEN UPDATE SET site_id = source.site_id, primary_use = source.primary_use,
+                            square_feet = source.square_feet, year_built = source.year_built,
+                            floor_count = source.floor_count
+                        WHEN NOT MATCHED BY TARGET THEN
+                            INSERT (site_id, building_id, primary_use, square_feet, year_built, floor_count)
+                            VALUES (source.site_id, source.building_id, source.primary_use,
+                                    source.square_feet, source.year_built, source.floor_count)
+                        OUTPUT $action AS merge_action;
+                    """))
+                    actions = result.scalars().all()
+                finally:
+                    conn.execute(text(f"DROP TABLE IF EXISTS stage.[{temp_table}]"))
+        inserted_rows = actions.count("INSERT") if not df.empty else 0
+        updated_rows = actions.count("UPDATE") if not df.empty else 0
+        total_rows = inserted_rows + updated_rows
+        update_stage_load_metrics(
+            payload["context"]["run_id"], total_rows, inserted_rows, updated_rows
+        )
+        return payload_with_context(payload, loaded_rows=total_rows)
     except Exception as exc:
         fail_payload(payload, "load_stg_building", exc)
         raise

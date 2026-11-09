@@ -1,0 +1,16 @@
+triggers:
+- description: null
+  envs: []
+  last_enabled_at: 2026-10-25 14:05:46.765769+00:00
+  name: daily_building_incremental
+  pipeline_uuid: building_incremental
+  schedule_interval: 5 0 * * *
+  schedule_type: time
+  settings:
+    allow_blocks_to_fail: false
+    skip_if_previous_running: true
+  sla: 3600
+  start_time: 2026-10-26 00:00:00+07:00
+  status: inactive
+  token: null
+  variables: {}

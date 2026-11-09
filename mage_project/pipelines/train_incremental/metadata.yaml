@@ -1,0 +1,36 @@
+blocks:
+- uuid: init_train_extraction
+  type: data_loader
+  language: python
+  upstream_blocks: []
+  downstream_blocks:
+  - load_train_incremental
+- uuid: load_train_incremental
+  type: data_loader
+  language: python
+  upstream_blocks:
+  - init_train_extraction
+  downstream_blocks:
+  - standardize_validate_train
+- uuid: standardize_validate_train
+  type: transformer
+  language: python
+  upstream_blocks:
+  - load_train_incremental
+  downstream_blocks:
+  - upsert_stg_train
+- uuid: upsert_stg_train
+  type: data_exporter
+  language: python
+  upstream_blocks:
+  - standardize_validate_train
+  downstream_blocks:
+  - commit_train_success
+- uuid: commit_train_success
+  type: data_exporter
+  language: python
+  upstream_blocks:
+  - upsert_stg_train
+  downstream_blocks: []
+name: train_incremental
+type: python

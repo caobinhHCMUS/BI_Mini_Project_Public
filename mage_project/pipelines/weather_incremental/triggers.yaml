@@ -1,0 +1,12 @@
+triggers:
+- name: daily_weather_incremental
+  pipeline_uuid: weather_incremental
+  schedule_interval: 15 0 * * *
+  schedule_type: time
+  settings:
+    allow_blocks_to_fail: false
+    skip_if_previous_running: true
+  sla: 3600
+  status: inactive
+  variables:
+    cet_override: null

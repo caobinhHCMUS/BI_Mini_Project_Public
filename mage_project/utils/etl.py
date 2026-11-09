@@ -8,6 +8,7 @@ import pandas as pd
 from sqlalchemy import text
 
 from utils.sqlserver import get_engine, mark_failed, utc_now_naive
+from utils.snapshot import persist_source_state
 
 
 def context_from(value: Any) -> dict:
@@ -176,12 +177,57 @@ def update_source_files(run_id: str, source_files: str) -> None:
         )
 
 
+def update_stage_load_metrics(
+    run_id: str,
+    loaded_rows: int,
+    inserted_rows: int,
+    updated_rows: int,
+) -> None:
+    """Record actual stage-write actions for either full or incremental loads."""
+    loaded_rows = int(loaded_rows)
+    inserted_rows = int(inserted_rows)
+    updated_rows = int(updated_rows)
+    if loaded_rows != inserted_rows + updated_rows:
+        raise ValueError("loaded_rows phải bằng inserted_rows + updated_rows")
+    with get_engine().begin() as conn:
+        conn.execute(
+            text(
+                """
+                UPDATE control.etl_run_log
+                SET loaded_rows = :loaded_rows
+                WHERE run_id = :run_id
+                """
+            ),
+            {"run_id": run_id, "loaded_rows": loaded_rows},
+        )
+        conn.execute(
+            text(
+                """
+                UPDATE stage.stg_audit_log
+                SET loaded_rows = :loaded_rows,
+                    inserted_rows = :inserted_rows,
+                    updated_rows = :updated_rows,
+                    updated_at = :updated_at
+                WHERE run_id = :run_id
+                """
+            ),
+            {
+                "run_id": run_id,
+                "loaded_rows": loaded_rows,
+                "inserted_rows": inserted_rows,
+                "updated_rows": updated_rows,
+                "updated_at": utc_now_naive(),
+            },
+        )
+
+
 def finalize_success(payload: dict) -> dict:
     """Atomically mark the run SUCCESS and advance its watermark."""
     context = context_from(payload)
     run_id = context["run_id"]
     loaded_rows = int(payload.get("loaded_rows", context.get("loaded_rows", 0)))
     with get_engine().begin() as conn:
+        persist_source_state(conn, payload)
         conn.execute(
             text(
                 """
