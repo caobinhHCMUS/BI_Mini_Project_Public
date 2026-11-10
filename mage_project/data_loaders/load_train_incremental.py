@@ -14,6 +14,43 @@ TRAIN_COLUMNS = ["building_id", "meter", "timestamp", "meter_reading"]
 TRAIN_KEY_COLUMNS = ["building_id", "meter", "timestamp"]
 
 
+def _is_row_quoted_csv(source_path: str) -> bool:
+    """Detect files whose complete CSV record was incorrectly quoted."""
+    with open(source_path, "r", encoding="utf-8-sig") as source_file:
+        header = source_file.readline().strip()
+    expected_header = ",".join(TRAIN_COLUMNS)
+    return header == f'"{expected_header}"'
+
+
+def _read_train_chunks(source_path: str, chunk_size: int):
+    """Read train.csv in pandas batches, including row-quoted source files."""
+    row_quoted = _is_row_quoted_csv(source_path)
+    if row_quoted:
+        # The source has records such as "0,0,2016-01-01 00:00:00,0.0".
+        # Disable CSV quote parsing, then strip only the boundary quotes.
+        reader = pd.read_csv(
+            source_path,
+            header=None,
+            skiprows=1,
+            names=TRAIN_COLUMNS,
+            quotechar="\0",
+            dtype="string",
+            chunksize=chunk_size,
+            encoding="utf-8-sig",
+        )
+    else:
+        reader = pd.read_csv(
+            source_path,
+            chunksize=chunk_size,
+            encoding="utf-8-sig",
+        )
+    for batch in reader:
+        if row_quoted:
+            for column in TRAIN_COLUMNS:
+                batch[column] = batch[column].str.strip('"')
+        yield batch
+
+
 @data_loader
 def load_train_incremental(etl_context, *args, **kwargs):
     """Scan the source snapshot and materialize its delta in chunk files."""
@@ -31,7 +68,9 @@ def load_train_incremental(etl_context, *args, **kwargs):
         batch_files = []
         source_rows = 0
         selected_rows = 0
-        for sequence, chunk in enumerate(pd.read_csv(source_path, chunksize=chunk_size), start=1):
+        for sequence, chunk in enumerate(
+            _read_train_chunks(source_path, chunk_size), start=1
+        ):
             missing = sorted(set(TRAIN_COLUMNS) - set(chunk.columns))
             if missing:
                 raise ValueError(f"Thiếu cột trong train.csv: {missing}")

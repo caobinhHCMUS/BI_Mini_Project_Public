@@ -22,6 +22,11 @@ EXPECTED_COLUMNS = [
 def standardize_validate_building(payload, *args, **kwargs):
     try:
         df = payload["df"].copy()
+        # A second incremental run with an unchanged source legitimately has
+        # no delta.  Normalize that empty frame so downstream validation,
+        # fingerprinting and the stage exporter can finish successfully.
+        if df.empty:
+            df = pd.DataFrame(columns=EXPECTED_COLUMNS)
         missing = sorted(set(EXPECTED_COLUMNS) - set(df.columns))
         if missing:
             raise ValueError(f"Thiếu cột Building: {missing}")

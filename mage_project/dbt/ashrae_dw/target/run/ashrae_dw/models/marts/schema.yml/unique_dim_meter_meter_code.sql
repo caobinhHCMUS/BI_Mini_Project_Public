@@ -1,0 +1,42 @@
+
+  
+  
+
+  
+  USE [bi_warehouse];
+  EXEC('create view 
+
+    [dbt_test__audit.testview_50eda084f7099e98dc64f3ae96ea3b7d]
+   as 
+    
+    
+
+select
+    meter_code as unique_field,
+    count(*) as n_records
+
+from "bi_warehouse"."dds"."dim_meter"
+where meter_code is not null
+group by meter_code
+having count(*) > 1
+
+
+;')
+  select
+    count(*) as failures,
+    case when count(*) != 0
+      then 'true' else 'false' end as should_warn,
+    case when count(*) != 0
+      then 'true' else 'false' end as should_error
+  from (
+    select  * from 
+
+    [dbt_test__audit.testview_50eda084f7099e98dc64f3ae96ea3b7d]
+  
+  ) dbt_internal_test;
+
+  USE [bi_warehouse];
+  EXEC('drop view 
+
+    [dbt_test__audit.testview_50eda084f7099e98dc64f3ae96ea3b7d]
+  ;')

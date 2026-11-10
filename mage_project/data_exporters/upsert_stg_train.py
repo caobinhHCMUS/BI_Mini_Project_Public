@@ -21,7 +21,7 @@ def _merge_train_chunk(conn, df):
     temp_table = f"train_batch_{uuid.uuid4().hex[:16]}"
     try:
         df.to_sql(temp_table, schema="stage", con=conn, if_exists="fail", index=False, chunksize=1000)
-        conn.execute(text(f"""
+        result = conn.execute(text(f"""
             MERGE stage.stg_train AS target
             USING stage.[{temp_table}] AS source
               ON target.building_id = source.building_id

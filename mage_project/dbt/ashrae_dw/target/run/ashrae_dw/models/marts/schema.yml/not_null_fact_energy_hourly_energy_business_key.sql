@@ -1,0 +1,39 @@
+
+  
+  
+
+  
+  USE [bi_warehouse];
+  EXEC('create view 
+
+    [dbt_test__audit.testview_84254945b1347e97806320bc5f2f787b]
+   as 
+    
+    
+
+
+
+select energy_business_key
+from "bi_warehouse"."dds"."fact_energy_hourly"
+where energy_business_key is null
+
+
+;')
+  select
+    count(*) as failures,
+    case when count(*) != 0
+      then 'true' else 'false' end as should_warn,
+    case when count(*) != 0
+      then 'true' else 'false' end as should_error
+  from (
+    select  * from 
+
+    [dbt_test__audit.testview_84254945b1347e97806320bc5f2f787b]
+  
+  ) dbt_internal_test;
+
+  USE [bi_warehouse];
+  EXEC('drop view 
+
+    [dbt_test__audit.testview_84254945b1347e97806320bc5f2f787b]
+  ;')

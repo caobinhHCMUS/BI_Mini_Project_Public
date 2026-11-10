@@ -2,6 +2,8 @@
 -- Test 
 
 -- Building_full_load
+USE bi_warehouse;
+GO
 select top(1) status,
        loaded_rows,
        inserted_rows,
@@ -17,8 +19,11 @@ select top(1) status,
 --status = 'SUCCESS'
 --loaded_rows = inserted_rows, updated_rows = 0
 --stage_rows = loaded_rows.
+--=> Chính xác
 
 --Train_full_load
+USE bi_warehouse;
+GO
 select top(1) status,
        loaded_rows,
        inserted_rows,
@@ -36,6 +41,8 @@ select top(1) status,
 --sage_rows = loaded_rows.
 
 --Weather_full_load
+USE bi_warehouse;
+GO
 select top(1) status,
        loaded_rows,
        inserted_rows,
@@ -53,6 +60,8 @@ select top(1) status,
 --stage_rows = loaded_rows.
 
 --Building_incremental
+USE bi_warehouse;
+GO
 select top(1) status,
        loaded_rows,
        inserted_rows,
@@ -64,8 +73,10 @@ select top(1) status,
 --status = 'SUCCESS'
 --loaded_rows = inserted_rows + updated_rows
 --Nếu không có dữ liệu mới thì loaded_rows = inserted_rows = updated_rows = 0.
-
+--=> chính xác
 --Train_incremental
+USE bi_warehouse;
+GO
 select top(1) status,
        loaded_rows,
        inserted_rows,
@@ -80,6 +91,8 @@ select top(1) status,
 --updated_rows là số key cũ có row_hash thay đổi.
 
 --weather_incremental
+USE bi_warehouse;
+GO
 select top(1) status,
        loaded_rows,
        inserted_rows,
@@ -90,3 +103,27 @@ select top(1) status,
 --Kết quả mong đợi:
 --status = 'SUCCESS'
 --loaded_rows = inserted_rows + updated_rows
+-- => Chính xác
+
+
+
+--Kieem tra dữ liệu trong bảng stage.stg_building; stage.stg_train; stage.stg_weather
+USE bi_warehouse;
+GO
+select*
+--from stage.stg_train;
+from stage.stg_weather;
+--from stage.stg_building;
+
+
+USE bi_warehouse;
+GO
+select*
+--FROM dds.dim_hour;
+FROM dds.dim_site;
+FROM dds.dim_meter;
+FROM dds.dim_temperature_band;
+FROM dds.dim_building;
+FROM dds.fact_energy_hourly;
+FROM dds.fact_weather_hourly;
+FROM dds.dim_date;

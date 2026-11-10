@@ -73,6 +73,12 @@ def _known_hashes(source_name: str, key_hashes: pd.Series) -> dict[str, str]:
 def select_new_or_changed(df, source_name, key_columns, row_columns):
     """Keep only rows missing from, or different to, the last committed snapshot."""
     state = fingerprint_rows(df, source_name, key_columns, row_columns)
+    # ``DataFrame.apply(..., axis=1)`` returns an empty *DataFrame* (rather
+    # than an empty Series) for an empty input on some pandas versions.  That
+    # can subsequently make ``df.loc[changed]`` lose its schema.  An empty
+    # delta is valid for an incremental run, so preserve the original columns.
+    if df.empty:
+        return df.copy(), state.loc[:, STATE_COLUMNS].reset_index(drop=True)
     known = _known_hashes(source_name, state["row_key_hash"])
     changed = state.apply(
         lambda row: known.get(row["row_key_hash"]) != row["row_hash"], axis=1

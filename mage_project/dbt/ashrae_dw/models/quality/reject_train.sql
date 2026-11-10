@@ -25,9 +25,11 @@ with ranked as (
        or row_number_in_key > 1
 ), missing_building as (
     select
-        cast(t.building_id as nvarchar(100)), cast(t.meter_code as nvarchar(100)),
-        cast(t.reading_timestamp as nvarchar(100)), cast(t.meter_reading as nvarchar(100)),
-        'MISSING_DIM_BUILDING'
+        cast(t.building_id as nvarchar(100)) as building_id_raw,
+        cast(t.meter_code as nvarchar(100)) as meter_raw,
+        cast(t.reading_timestamp as nvarchar(100)) as timestamp_raw,
+        cast(t.meter_reading as nvarchar(100)) as meter_reading_raw,
+        'MISSING_DIM_BUILDING' as reject_reason
     from {{ ref('stg_train') }} t
     left join {{ ref('stg_building') }} b on t.building_id = b.building_id
     where b.building_id is null

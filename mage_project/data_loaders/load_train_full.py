@@ -12,6 +12,33 @@ from utils.etl import fail_payload, payload_with_context, update_run_metrics, up
 COLUMNS = ["building_id", "meter", "timestamp", "meter_reading"]
 
 
+def _read_train_chunks(path: str, chunk_size: int):
+    """Read standard CSVs and the row-quoted train.csv supplied to this project."""
+    with open(path, "r", encoding="utf-8-sig") as source_file:
+        header = source_file.readline().strip()
+    row_quoted = header == f'"{",".join(COLUMNS)}"'
+
+    if row_quoted:
+        reader = pd.read_csv(
+            path,
+            header=None,
+            skiprows=1,
+            names=COLUMNS,
+            quotechar="\0",
+            dtype="string",
+            chunksize=chunk_size,
+            encoding="utf-8-sig",
+        )
+    else:
+        reader = pd.read_csv(path, chunksize=chunk_size, encoding="utf-8-sig")
+
+    for chunk in reader:
+        if row_quoted:
+            for column in COLUMNS:
+                chunk[column] = chunk[column].str.strip('"')
+        yield chunk
+
+
 @data_loader
 def load_train_full(etl_context, *args, **kwargs):
     try:
@@ -21,7 +48,7 @@ def load_train_full(etl_context, *args, **kwargs):
         os.makedirs(run_dir, exist_ok=True)
         chunk_size = int(kwargs.get("chunk_size", os.getenv("TRAIN_CHUNK_SIZE", "500000")))
         files, total = [], 0
-        for number, chunk in enumerate(pd.read_csv(path, chunksize=chunk_size), start=1):
+        for number, chunk in enumerate(_read_train_chunks(path, chunk_size), start=1):
             missing = sorted(set(COLUMNS) - set(chunk.columns))
             if missing:
                 raise ValueError(f"Thiếu cột Train: {missing}")
