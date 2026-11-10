@@ -120,10 +120,10 @@ USE bi_warehouse;
 GO
 select*
 --FROM dds.dim_hour;
-FROM dds.dim_site;
-FROM dds.dim_meter;
-FROM dds.dim_temperature_band;
+--FROM dds.dim_site;
+--FROM dds.dim_date;
+--FROM dds.dim_meter;
+--FROM dds.dim_temperature_band;
 FROM dds.dim_building;
 FROM dds.fact_energy_hourly;
 FROM dds.fact_weather_hourly;
-FROM dds.dim_date;

@@ -6,6 +6,7 @@ Use mage.ai and dbt to manage ETL pipeline from source -> staging -> data wareho
 ### 1. Chuẩn bị
 
 1. Cài Docker Desktop và bảo đảm Docker Engine đang chạy.
+2. File dữ liệu nguồn: https://drive.google.com/drive/folders/1ayhxxA7XC8rkAtJ0h6bpswCtmKa_midB?usp=drive_link
 2. Kiểm tra ba file nguồn có trong `data/landing`:
    - `building_metadata.csv`
    - `train.csv`

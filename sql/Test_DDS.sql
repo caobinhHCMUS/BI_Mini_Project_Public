@@ -15,6 +15,8 @@ GO
 
 -- 2. Kiểm tra grain FactEnergyHourly.
 -- Kết quả mong đợi: không trả về dòng nào.
+USE bi_warehouse;
+GO
 SELECT energy_business_key, COUNT(*) AS occurrences
 FROM dds.fact_energy_hourly
 GROUP BY energy_business_key
@@ -23,6 +25,8 @@ GO
 
 -- 3. Kiểm tra grain FactWeatherHourly.
 -- Kết quả mong đợi: không trả về dòng nào.
+USE bi_warehouse;
+GO
 SELECT weather_business_key, COUNT(*) AS occurrences
 FROM dds.fact_weather_hourly
 GROUP BY weather_business_key
@@ -61,3 +65,10 @@ SELECT 'dq.reject_train', reject_reason, COUNT(*) FROM dq.reject_train GROUP BY 
 UNION ALL
 SELECT 'dq.reject_weather', reject_reason, COUNT(*) FROM dq.reject_weather GROUP BY reject_reason;
 GO
+
+
+SELECT COUNT(*) AS energy_rows
+FROM dds.fact_energy_hourly;
+
+SELECT COUNT(*) AS weather_rows
+FROM dds.fact_weather_hourly;
