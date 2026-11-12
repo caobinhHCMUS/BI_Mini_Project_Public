@@ -6,6 +6,27 @@ model-paths: ['models']
 test-paths: ['tests']
 macro-paths: ['macros']
 
+vars:
+  dq_rules:
+    building:
+      building_id_min: 0       # building_id hợp lệ phải lớn hơn hoặc bằng giá trị này.
+      site_id_min: 0           # site_id của Building hợp lệ phải lớn hơn hoặc bằng giá trị này.
+      square_feet_min: 1       # Diện tích sàn phải lớn hơn hoặc bằng giá trị này.
+      year_built_max: 2016     # Năm xây dựng không được lớn hơn năm quan sát tối đa.
+    train:
+      building_id_min: 0       # building_id của bản ghi năng lượng phải không âm.
+      meter_code_min: 0        # Mã meter nhỏ nhất được chấp nhận.
+      meter_code_max: 3        # Mã meter lớn nhất được chấp nhận.
+      meter_reading_min: 0     # Chỉ số tiêu thụ phải không âm.
+    weather:
+      site_id_min: 0           # site_id của bản ghi thời tiết phải không âm.
+      wind_speed_min: 0        # Tốc độ gió không được âm.
+      wind_direction_min: 0    # Hướng gió nhỏ nhất theo độ.
+      wind_direction_max: 360  # Hướng gió lớn nhất theo độ.
+      cloud_coverage_min: 0    # Độ phủ mây nhỏ nhất được chấp nhận.
+      cloud_coverage_max: 9    # Độ phủ mây lớn nhất được chấp nhận.
+      precip_depth_min: 0      # Lượng mưa theo giờ không được âm.
+
 models:
   ashrae_dw:
     staging:

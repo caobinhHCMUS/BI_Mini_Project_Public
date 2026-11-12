@@ -26,10 +26,10 @@ select
     cloud_coverage,
     precip_depth_1_hr
 from ranked
-where site_id >= 0
+where site_id >= {{ dq_rule('weather', 'site_id_min') }}
   and observation_timestamp is not null
-  and (wind_speed is null or wind_speed >= 0)
-  and (wind_direction is null or wind_direction between 0 and 360)
-  and (cloud_coverage is null or cloud_coverage between 0 and 9)
-  and (precip_depth_1_hr is null or precip_depth_1_hr >= 0)
+  and (wind_speed is null or wind_speed >= {{ dq_rule('weather', 'wind_speed_min') }})
+  and (wind_direction is null or wind_direction between {{ dq_rule('weather', 'wind_direction_min') }} and {{ dq_rule('weather', 'wind_direction_max') }})
+  and (cloud_coverage is null or cloud_coverage between {{ dq_rule('weather', 'cloud_coverage_min') }} and {{ dq_rule('weather', 'cloud_coverage_max') }})
+  and (precip_depth_1_hr is null or precip_depth_1_hr >= {{ dq_rule('weather', 'precip_depth_min') }})
   and row_number_in_key = 1

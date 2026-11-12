@@ -15,8 +15,8 @@ with ranked as (
 )
 select building_id, meter_code, reading_timestamp, meter_reading
 from ranked
-where building_id >= 0
-  and meter_code between 0 and 3
+where building_id >= {{ dq_rule('train', 'building_id_min') }}
+  and meter_code between {{ dq_rule('train', 'meter_code_min') }} and {{ dq_rule('train', 'meter_code_max') }}
   and reading_timestamp is not null
-  and meter_reading >= 0
+  and meter_reading >= {{ dq_rule('train', 'meter_reading_min') }}
   and row_number_in_key = 1

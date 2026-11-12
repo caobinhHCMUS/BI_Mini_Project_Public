@@ -20,8 +20,8 @@ select
     year_built,
     floor_count
 from ranked
-where building_id is not null
-  and site_id >= 0
-  and square_feet > 0
-  and (year_built is null or year_built <= 2016)
+where building_id >= {{ dq_rule('building', 'building_id_min') }}
+  and site_id >= {{ dq_rule('building', 'site_id_min') }}
+  and square_feet >= {{ dq_rule('building', 'square_feet_min') }}
+  and (year_built is null or year_built <= {{ dq_rule('building', 'year_built_max') }})
   and row_number_in_key = 1
