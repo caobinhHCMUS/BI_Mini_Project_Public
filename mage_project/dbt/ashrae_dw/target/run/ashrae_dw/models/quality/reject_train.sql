@@ -24,14 +24,14 @@
         cast(meter_reading as nvarchar(100)) as meter_reading_raw,
         case
             when try_convert(bigint, building_id) is null or try_convert(bigint, building_id) < 0 then ''INVALID_BUILDING_ID''
-            when try_convert(int, meter) not between 0 and 3 then ''INVALID_METER_CODE''
+            when try_convert(int, meter) is null or try_convert(int, meter) not between 0 and 3 then ''INVALID_METER_CODE''
             when try_convert(datetime2(0), [timestamp]) is null then ''INVALID_TIMESTAMP''
             when try_convert(float, meter_reading) is null or try_convert(float, meter_reading) < 0 then ''INVALID_METER_READING''
             when row_number_in_key > 1 then ''DUPLICATE_ENERGY_GRAIN''
         end as reject_reason
     from ranked
     where try_convert(bigint, building_id) is null or try_convert(bigint, building_id) < 0
-       or try_convert(int, meter) not between 0 and 3
+       or try_convert(int, meter) is null or try_convert(int, meter) not between 0 and 3
        or try_convert(datetime2(0), [timestamp]) is null
        or try_convert(float, meter_reading) is null or try_convert(float, meter_reading) < 0
        or row_number_in_key > 1

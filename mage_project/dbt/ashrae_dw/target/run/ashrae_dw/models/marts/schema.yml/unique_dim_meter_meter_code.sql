@@ -6,7 +6,7 @@
   USE [bi_warehouse];
   EXEC('create view 
 
-    [dbt_test__audit.testview_50eda084f7099e98dc64f3ae96ea3b7d]
+    [dbt_test__audit.testview_f863cf7e1678033ce202ef3841a7cc3c]
    as 
     
     
@@ -31,12 +31,12 @@ having count(*) > 1
   from (
     select  * from 
 
-    [dbt_test__audit.testview_50eda084f7099e98dc64f3ae96ea3b7d]
+    [dbt_test__audit.testview_f863cf7e1678033ce202ef3841a7cc3c]
   
   ) dbt_internal_test;
 
   USE [bi_warehouse];
   EXEC('drop view 
 
-    [dbt_test__audit.testview_50eda084f7099e98dc64f3ae96ea3b7d]
+    [dbt_test__audit.testview_f863cf7e1678033ce202ef3841a7cc3c]
   ;')

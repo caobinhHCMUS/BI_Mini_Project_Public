@@ -107,13 +107,13 @@ select top(1) status,
 
 
 
---Kieem tra dữ liệu trong bảng stage.stg_building; stage.stg_train; stage.stg_weather
+--Kiểm tra dữ liệu trong bảng stage.stg_building; stage.stg_train; stage.stg_weather
 USE bi_warehouse;
 GO
 select*
 --from stage.stg_train;
-from stage.stg_weather;
---from stage.stg_building;
+--from stage.stg_weather;
+from stage.stg_building;
 
 
 USE bi_warehouse;

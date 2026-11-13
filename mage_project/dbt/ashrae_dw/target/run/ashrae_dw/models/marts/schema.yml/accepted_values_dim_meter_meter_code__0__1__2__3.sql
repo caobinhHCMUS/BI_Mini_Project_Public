@@ -6,7 +6,7 @@
   USE [bi_warehouse];
   EXEC('create view 
 
-    [dbt_test__audit.testview_5acd704f1912ccf2e3fe62d87de713a1]
+    [dbt_test__audit.testview_77de28a76bd90c10329640e26ed599f7]
    as 
     
     
@@ -39,12 +39,12 @@ where value_field not in (
   from (
     select  * from 
 
-    [dbt_test__audit.testview_5acd704f1912ccf2e3fe62d87de713a1]
+    [dbt_test__audit.testview_77de28a76bd90c10329640e26ed599f7]
   
   ) dbt_internal_test;
 
   USE [bi_warehouse];
   EXEC('drop view 
 
-    [dbt_test__audit.testview_5acd704f1912ccf2e3fe62d87de713a1]
+    [dbt_test__audit.testview_77de28a76bd90c10329640e26ed599f7]
   ;')
