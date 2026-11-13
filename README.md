@@ -133,61 +133,14 @@ dbt test --profiles-dir .
 
 Không chạy `dbt build` hoặc `dbt test` khi ba bảng Stage chưa tồn tại. Sau khi build thành công, mở `sql/Test_DDS.sql` trong SSMS. File có sáu truy vấn được comment sẵn về số dòng DDS, grain fact, logical foreign key, measure và dữ liệu quarantine.
 
-## Demo kiểm thử tích hợp Source → Stage → DDS
+## Kịch bản quay video demo trên MageAI
 
-Phần demo này chạy trên môi trường Docker **tách biệt** với compose chính: SQL Server chỉ nằm trong mạng Docker, còn Mage mở tại <http://localhost:6790>. Dữ liệu mẫu có 10 dòng baseline mỗi nguồn và 11 dòng ở bản delta (một dòng thay đổi, một dòng mới).
+Demo sử dụng ba file nguồn nhỏ trong `data/landing`: `building_demo.csv`, `train_demo.csv`, `weather_demo.csv`. Chạy pipeline bằng nút **Run** trên giao diện MageAI, không sử dụng lệnh `mage run`.
 
-Các thành phần phục vụ demo:
-
-- `compose.demo.yaml`: SQL Server, khởi tạo schema, và Mage riêng cho demo.
-- `demo/landing/baseline`: dữ liệu dùng cho full load.
-- `demo/landing/delta`: dữ liệu dùng cho incremental load.
-- `demo/prepare_demo.ps1`: chọn bộ dữ liệu active cho Mage.
-- `sql/Test_Demo_ETL.sql`: các truy vấn kiểm tra kết quả và audit.
-
-### 1. Chạy baseline (full load)
-
-Tại thư mục gốc dự án, chạy:
+Để Mage đọc dữ liệu demo, thay ba dòng `BUILDING_FILE`, `TRAIN_FILE`, `WEATHER_FILE` ở **dòng 9–11 của `.env`** bằng đường dẫn ba file `_demo.csv`, sau đó chạy:
 
 ```powershell
-.\demo\prepare_demo.ps1 -Phase baseline
-docker compose -f compose.demo.yaml -p bi_demo up -d --build
-
-docker compose -f compose.demo.yaml -p bi_demo exec -T mage mage run /home/src/mage_project building_full_load --test
-docker compose -f compose.demo.yaml -p bi_demo exec -T mage mage run /home/src/mage_project train_full_load --test
-docker compose -f compose.demo.yaml -p bi_demo exec -T mage mage run /home/src/mage_project weather_full_load --test
-docker compose -f compose.demo.yaml -p bi_demo exec -T mage mage run /home/src/mage_project dds_full_refresh --test
+docker compose up -d --force-recreate mage
 ```
 
-Sau bước này, chạy phần **1 đến 3** của `sql/Test_Demo_ETL.sql`. Kết quả mong đợi: ba audit Stage full load đều `loaded_rows = inserted_rows = 10`, `updated_rows = 0`; Stage có 10 dòng mỗi bảng; DDS có 9 dòng trong mỗi fact và 1 dòng trong mỗi bảng reject. Audit `dds_full_refresh` có 1 dòng `PIPELINE` và 11 dòng `MODEL`.
-
-### 2. Chạy delta (incremental load)
-
-```powershell
-.\demo\prepare_demo.ps1 -Phase delta
-
-docker compose -f compose.demo.yaml -p bi_demo exec -T mage mage run /home/src/mage_project building_incremental --test
-docker compose -f compose.demo.yaml -p bi_demo exec -T mage mage run /home/src/mage_project train_incremental --test
-docker compose -f compose.demo.yaml -p bi_demo exec -T mage mage run /home/src/mage_project weather_incremental --test
-docker compose -f compose.demo.yaml -p bi_demo exec -T mage mage run /home/src/mage_project dds_incremental --test
-```
-
-Sau đó chạy phần **4 đến 8** của `sql/Test_Demo_ETL.sql`. Kết quả mong đợi: từng audit incremental Stage có `loaded_rows = 2`, `inserted_rows = 1`, `updated_rows = 1`; mỗi bảng Stage và mỗi fact có 11/10 dòng tương ứng; mỗi bảng reject vẫn có 1 dòng.
-
-### 3. Kiểm tra audit Stage → DDS
-
-`dds.dds_audit_log` ghi một audit tổng cấp `PIPELINE` và 11 audit cấp `MODEL` cho mỗi lần chạy DDS. Với data delta của demo, dòng `dds_incremental` cấp pipeline kỳ vọng `loaded_rows = 7`, `inserted_rows = 5`, `updated_rows = 2`:
-
-- Hai fact đóng góp 2 dòng tác động mỗi bảng: tổng 2 insert và 2 update.
-- Ba bảng `dq.reject_*` được tạo lại, mỗi bảng có 1 insert: tổng 3 insert.
-- Sáu dimension view được audit số dòng đọc, nhưng không cộng vào các chỉ số insert/update của pipeline vì view không lưu vật lý.
-
-Audit không áp dụng cho bốn model trung gian `dw_stage.stg_building`, `dw_stage.stg_train`, `dw_stage.stg_weather`, `dw_int.int_energy_enriched`; truy vấn số 8 trong `Test_Demo_ETL.sql` phải trả về rỗng.
-
-### 4. Dừng và xóa môi trường demo
-
-Khi không cần giữ database demo, xóa riêng containers và volume demo:
-
-```powershell
-docker compose -f compose.demo.yaml -p bi_demo down -v
-```
+Kịch bản đầy đủ, bao gồm bốn phần quay video, dữ liệu phải sửa/thêm ở lần incremental, thao tác UI MageAI, SQL kiểm tra và kết quả mong đợi, nằm tại [Demo_script.md](Demo_script.md).
