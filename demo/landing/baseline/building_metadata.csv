@@ -1,0 +1,11 @@
+site_id,building_id,primary_use,square_feet,year_built,floor_count
+0,0,Education,10000,2000,2
+0,1,Office,20000,1998,4
+1,2,Lodging,30000,1988,6
+1,3,Public services,40000,1975,3
+2,4,Retail,50000,2005,5
+2,5,Parking,60000,1995,7
+3,6,Entertainment,70000,2008,2
+3,7,Technology,80000,2010,9
+4,8,Healthcare,90000,2012,4
+4,9,Office,110000,2017,8
