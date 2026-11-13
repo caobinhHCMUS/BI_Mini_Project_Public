@@ -6,4 +6,7 @@ from utils.dbt import run_dbt_build
 
 @data_exporter
 def run_dbt_dds_incremental(payload, **kwargs):
-    return {**payload, **run_dbt_build(full_refresh=False)}
+    return {
+        **payload,
+        **run_dbt_build(full_refresh=False, audit_context=payload["dds_audit"]),
+    }

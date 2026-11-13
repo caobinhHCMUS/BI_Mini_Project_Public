@@ -100,6 +100,43 @@ BEGIN
 END;
 GO
 
+IF OBJECT_ID(N'dds.dds_audit_log', N'U') IS NULL
+BEGIN
+    CREATE TABLE dds.dds_audit_log
+    (
+        audit_id BIGINT IDENTITY(1, 1) NOT NULL PRIMARY KEY,
+        run_id UNIQUEIDENTIFIER NOT NULL,
+        audit_level VARCHAR(20) NOT NULL,
+        pipeline_name NVARCHAR(128) NOT NULL,
+        model_name NVARCHAR(256) NULL,
+        target_schema SYSNAME NULL,
+        target_object SYSNAME NULL,
+        materialization VARCHAR(20) NULL,
+        status VARCHAR(20) NOT NULL,
+        started_at DATETIME2(6) NOT NULL,
+        finished_at DATETIME2(6) NULL,
+        loaded_rows BIGINT NOT NULL
+            CONSTRAINT DF_dds_audit_log_loaded_rows DEFAULT 0,
+        inserted_rows BIGINT NOT NULL
+            CONSTRAINT DF_dds_audit_log_inserted_rows DEFAULT 0,
+        updated_rows BIGINT NOT NULL
+            CONSTRAINT DF_dds_audit_log_updated_rows DEFAULT 0,
+        error_message NVARCHAR(4000) NULL,
+        updated_at DATETIME2(6) NOT NULL
+            CONSTRAINT DF_dds_audit_log_updated_at DEFAULT SYSUTCDATETIME(),
+        CONSTRAINT UQ_dds_audit_log_run_level_model
+            UNIQUE (run_id, audit_level, model_name),
+        CONSTRAINT CK_dds_audit_log_level
+            CHECK (audit_level IN ('PIPELINE', 'MODEL')),
+        CONSTRAINT CK_dds_audit_log_status
+            CHECK (status IN ('RUNNING', 'SUCCESS', 'FAILED'))
+    );
+
+    CREATE INDEX IX_dds_audit_log_pipeline_started_at
+        ON dds.dds_audit_log (pipeline_name, started_at DESC);
+END;
+GO
+
 IF OBJECT_ID(N'stage.stg_building', N'U') IS NULL
 BEGIN
     CREATE TABLE stage.stg_building

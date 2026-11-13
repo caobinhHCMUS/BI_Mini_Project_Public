@@ -72,3 +72,29 @@ FROM dds.fact_energy_hourly;
 
 SELECT COUNT(*) AS weather_rows
 FROM dds.fact_weather_hourly;
+
+-- 7. Kiểm tra audit của lần chạy DDS mới nhất.
+-- Kết quả mong đợi: có một dòng PIPELINE SUCCESS và 11 dòng MODEL SUCCESS;
+-- không có dw_stage.stg_* hoặc dw_int.int_energy_enriched trong model_name.
+SELECT
+    audit_level,
+    pipeline_name,
+    model_name,
+    target_schema,
+    target_object,
+    materialization,
+    status,
+    loaded_rows,
+    inserted_rows,
+    updated_rows,
+    started_at,
+    finished_at
+FROM dds.dds_audit_log
+WHERE run_id = (
+    SELECT TOP (1) run_id
+    FROM dds.dds_audit_log
+    WHERE audit_level = 'PIPELINE'
+    ORDER BY started_at DESC
+)
+ORDER BY CASE WHEN audit_level = 'PIPELINE' THEN 0 ELSE 1 END, model_name;
+GO
