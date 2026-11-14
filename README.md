@@ -132,3 +132,8 @@ dbt test --profiles-dir .
 ```
 
 Không chạy `dbt build` hoặc `dbt test` khi ba bảng Stage chưa tồn tại. Sau khi build thành công, mở `sql/Test_DDS.sql` trong SSMS. File có sáu truy vấn được comment sẵn về số dòng DDS, grain fact, logical foreign key, measure và dữ liệu quarantine.
+
+## Power BI & DAX
+
+Project Power BI (`.pbip` + Semantic Model TMDL) và bộ DAX Measures cho tầng `dds` được lưu tại thư mục `powerbi/`. Xem hướng dẫn chi tiết và bảng đối chiếu schema tại [powerbi/README.md](powerbi/README.md).
+

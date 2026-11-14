@@ -1,0 +1,77 @@
+// ============================================================================
+// ASHRAE Energy Analytics - Power BI DAX Measures
+// Mapped to SQL Server DDS schema (database: bi_warehouse, schema: dds)
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. Nhóm Chỉ số cơ sở (Base Measures)
+// ----------------------------------------------------------------------------
+
+// Tổng năng lượng tiêu thụ nguyên thủy (tự động thay đổi theo bộ lọc ngữ cảnh)
+// Format: #,##0.00
+Total_Energy =
+SUM(fact_energy_hourly[reading_raw])
+
+// Số lượng tòa nhà duy nhất có phát sinh dữ liệu tiêu thụ trong ngữ cảnh đang chọn
+// Format: #,##0
+Total_Buildings =
+DISTINCTCOUNT(fact_energy_hourly[building_key])
+
+
+// ----------------------------------------------------------------------------
+// 2. Nhóm Phân tích chuyên sâu hệ thống tòa nhà (Building / Meter Analysis)
+// ----------------------------------------------------------------------------
+
+// Điện năng tiêu thụ (Electricity - meter_code = 0)
+// Format: #,##0.00
+Energy_Electricity =
+CALCULATE([Total_Energy], dim_meter[meter_code] = 0)
+
+// Nước lạnh tiêu thụ (Chilled Water - meter_code = 1)
+// Format: #,##0.00
+Energy_Chilled_Water =
+CALCULATE([Total_Energy], dim_meter[meter_code] = 1)
+
+// Hơi nước tiêu thụ (Steam - meter_code = 2)
+// Format: #,##0.00
+Energy_Steam =
+CALCULATE([Total_Energy], dim_meter[meter_code] = 2)
+
+// Nước nóng tiêu thụ (Hot Water - meter_code = 3)
+// Format: #,##0.00
+Energy_Hot_Water =
+CALCULATE([Total_Energy], dim_meter[meter_code] = 3)
+
+// Cường độ tiêu thụ năng lượng (EUI - Energy Use Intensity)
+// Format: #,##0.0000
+EUI =
+DIVIDE([Total_Energy], SUM(dim_building[square_feet]))
+
+
+// ----------------------------------------------------------------------------
+// 3. Nhóm Phân tích xu hướng thời gian (Time Intelligence)
+// Yêu cầu: dim_date phải được đánh dấu là Date Table (cột dim_date[full_date]).
+// ----------------------------------------------------------------------------
+
+// Năng lượng tiêu thụ cùng kỳ tháng trước
+// Format: #,##0.00
+Energy_Last_Month =
+CALCULATE([Total_Energy], DATEADD(dim_date[full_date], -1, MONTH))
+
+// Tỷ lệ tăng trưởng so với tháng trước (MoM Growth)
+// Format: 0.00%
+MoM_Growth_% =
+DIVIDE([Total_Energy] - [Energy_Last_Month], [Energy_Last_Month])
+
+
+// ----------------------------------------------------------------------------
+// 4. Nhóm Tỷ trọng và Cơ cấu (Ratios)
+// ----------------------------------------------------------------------------
+
+// Tỷ trọng % tiêu thụ của nhóm tòa nhà đang chọn so với TẤT CẢ các tòa nhà
+// Format: 0.00%
+%_of_Total_Energy =
+DIVIDE(
+    [Total_Energy],
+    CALCULATE([Total_Energy], REMOVEFILTERS(dim_building))
+)

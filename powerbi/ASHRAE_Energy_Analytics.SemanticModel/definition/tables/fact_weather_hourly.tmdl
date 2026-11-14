@@ -1,0 +1,100 @@
+table fact_weather_hourly
+	lineageTag: 4a080000-0000-4000-8000-000000000001
+
+	column weather_fact_key
+		dataType: string
+		isKey
+		lineageTag: 4a080000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: weather_fact_key
+
+	column weather_business_key
+		dataType: string
+		lineageTag: 4a080000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: weather_business_key
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a080000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column hour_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a080000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: hour_key
+
+	column site_key
+		dataType: string
+		lineageTag: 4a080000-0000-4000-8000-000000000105
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column air_temperature_c
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000106
+		summarizeBy: average
+		sourceColumn: air_temperature_c
+
+	column dew_temperature_c
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000107
+		summarizeBy: average
+		sourceColumn: dew_temperature_c
+
+	column sea_level_pressure
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000108
+		summarizeBy: average
+		sourceColumn: sea_level_pressure
+
+	column wind_speed
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000109
+		summarizeBy: average
+		sourceColumn: wind_speed
+
+	column wind_direction
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000110
+		summarizeBy: average
+		sourceColumn: wind_direction
+
+	column cloud_coverage
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000111
+		summarizeBy: average
+		sourceColumn: cloud_coverage
+
+	column precip_depth_1_hr
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000112
+		summarizeBy: average
+		sourceColumn: precip_depth_1_hr
+
+	column weather_observation_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a080000-0000-4000-8000-000000000113
+		summarizeBy: sum
+		sourceColumn: weather_observation_count
+
+	partition fact_weather_hourly = m
+		mode: import
+		source =
+			let
+				Source = Sql.Database(SqlServerHost, SqlDatabaseName),
+				dds_fact_weather_hourly = Source{[Schema="dds",Item="fact_weather_hourly"]}[Data]
+			in
+				dds_fact_weather_hourly

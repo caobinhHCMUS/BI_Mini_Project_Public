@@ -5,3 +5,8 @@ dist/
 *.log
 data/
 *.csv
+
+# Power BI Desktop project local state & cache
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/unappliedChanges.json
