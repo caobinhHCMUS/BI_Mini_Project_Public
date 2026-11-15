@@ -1,107 +1,95 @@
 # KỊCH BẢN QUAY VIDEO DEMO POWER BI (MỤC 3.4)
-## DỰ ÁN BUSINESS INTELLIGENCE – ASHRAE ENERGY ANALYTICS
+## PHẦN CỦA BẠN: SEMANTIC MODEL & DASHBOARD 1 (ENERGY OVERVIEW)
 
-- **Thời lượng mục tiêu:** 3 phút 30 giây – 4 phút 30 giây (Gọn gàng, súc tích, đi thẳng vào trọng tâm đánh giá).
-- **Mục tiêu buổi quay:** Chứng minh việc hoàn thành toàn bộ yêu cầu **Mục 3.4: Business Intelligence – Power BI** bao gồm:
-  1. **3.4.A Semantic Model:** Relationships Fact-Dim, 14 DAX Measures, Hierarchies đa chiều.
-  2. **3.4.B Dashboard 1 – Overview (Descriptive Analytics):** KPIs, xu hướng, phân bố, lọc đa chiều, nhận diện biến động.
-  3. **3.4.B Dashboard 2 – Diagnostic Analytics:** Drill-down, phân tích tương quan thời tiết, giải thích nguyên nhân và bằng chứng định lượng.
+- **Phạm vi video:** **3.4.A Semantic Model** + **3.4.B Dashboard 1 – Overview (Descriptive Analytics)**.
+  *(Dashboard 2 – Diagnostic Analytics do thành viên khác trong nhóm phụ trách ở video riêng).*
+- **Thời lượng tối ưu:** **2 phút 30 giây – 3 phút** (Ngắn gọn, súc tích, đi thẳng vào các tiêu chí chấm điểm).
+- **Phần mềm quay đề xuất:** OBS Studio hoặc phím tắt `Windows + G` (Xbox Game Bar), mic rõ ràng, độ phân giải 1080p.
 
 ---
 
-## 1. BẢNG ĐỐI CHIẾU THÀNH PHẦN DASHBOARD VS. YÊU CẦU ĐỀ BÀI (CHEAT SHEET KHI GIẢI THÍCH)
+## 1. BẢNG ĐỐI CHIẾU THÀNH PHẦN DASHBOARD 1 VS. TIÊU CHÍ CHẤM ĐIỂM (CHEAT SHEET)
 
-| Visual trên Dashboard | Chỉ số / Trường dữ liệu sử dụng | Yêu cầu nghiệp vụ thỏa mãn | Lý do thiết kế & Ý nghĩa phân tích |
+Trước khi quay, bạn nắm rõ bảng này để khi nói đến visual nào là nêu bật ngay tiêu chí đề bài:
+
+| Thành phần trên Dashboard 1 | Visual Type & Measures sử dụng | Tiêu chí đề bài thỏa mãn | Ý nghĩa nghiệp vụ cần nói |
 |---|---|---|---|
-| **Hàng Card KPIs (Trang 1)** | `[Total_Energy]`, `[Total_Buildings]`, `[EUI]`, `[MoM_Growth_%]` | *Trình bày các KPIs quan trọng (3.4.B)* | Cung cấp cái nhìn tức thì về quy mô tải tiêu thụ, số lượng cơ sở hoạt động, hiệu suất sử dụng trên diện tích sàn (EUI) và tốc độ tăng trưởng so với tháng trước. |
-| **Line Chart: Xu hướng thời gian (Trang 1)** | `Date Hierarchy` (Year > Quarter > Month > Date) & `[Total_Energy]` | *Phân tích xu hướng dữ liệu & Hierarchies (3.4.A, 3.4.B)* | Giúp theo dõi chu kỳ phụ tải theo mùa/tháng. Nhờ **Date Hierarchy**, người dùng có thể bấm icon drill-down để soi chi tiết từng ngày trong tháng. |
-| **Donut Chart: Cơ cấu nguồn năng lượng (Trang 1)** | `dim_meter[meter_name]` & `[Total_Energy]` | *Phân tích phân bố dữ liệu (3.4.B)* | Minh họa tỷ trọng đóng góp giữa Điện (Electricity), Nước lạnh (Chilled water), Hơi nước (Steam) và Nước nóng (Hot water). |
-| **Clustered Bar Chart: Tiêu thụ theo nhóm công năng (Trang 1)** | `dim_building[primary_use]` & `[Total_Energy]` | *Phân bố dữ liệu theo đối tượng (3.4.B)* | Nhận diện nhóm đối tượng tiêu hao năng lượng lớn nhất (ví dụ: Education, Office, Entertainment). |
-| **Bộ Slicers tương tác (Trang 1 & 2)** | Tháng (`month_number`), Loại năng lượng (`meter_name`), Dải nhiệt độ (`band_label`) | *Hỗ trợ lọc và phân tích theo nhiều chiều (3.4.B)* | Cho phép người dùng linh hoạt cắt lát dữ liệu theo không gian, thời gian và điều kiện môi trường. Mọi visual tự động cập nhật đồng bộ. |
-| **Combo Chart: Năng lượng vs. Nhiệt độ (Trang 2)** | Cột: `[Total_Energy]`, Đường: `[Avg_Temperature]` theo Dải nhiệt độ / Tháng | *Phân tích yếu tố đóng góp vào biến động (3.4.B)* | **Chẩn đoán nguyên nhân:** Chứng minh bằng định lượng rằng khi nhiệt độ môi trường vượt ngưỡng 25°C - 35°C, phụ tải làm mát (Chilled Water/Điện) tăng vọt. |
-| **Decomposition Tree / Matrix: Phân rã phụ tải (Trang 2)** | `Primary Use` → `Size Group` → `Building ID` với `[Total_Energy]`, `[EUI]` | *Chức năng drill-down & đi sâu phân tích từ tổng quan (3.4.B)* | Cho phép người phân tích "mổ xẻ" từ nhóm tòa nhà lớn xuống từng tòa nhà cá biệt chịu trách nhiệm cho đợt tăng tải. |
-| **Bảng / Scatter Plot: Bất thường & Dữ liệu lỗi (Trang 2)** | `building_id`, `[EUI]`, `[%_of_Total_Energy]`, `[Zero_Reading_Count]` | *Nhận diện biến động, cung cấp bằng chứng định lượng (3.4.B)* | Phát hiện các tòa nhà có cường độ EUI dị biệt (lãng phí năng lượng) hoặc `Zero_Reading_Count` cao bất thường (nghi vấn lỗi cảm biến hoặc gián đoạn cấp điện). |
+| **Hàng 4 thẻ KPI (Top)** | **Card Visuals**: `[Total_Energy]`, `[Total_Buildings]`, `[EUI]`, `[MoM_Growth_%]` | **Trình bày các KPIs quan trọng** | Cung cấp cái nhìn tức thì về quy mô tiêu thụ, số tòa nhà đang giám sát, hiệu suất năng lượng trên diện tích (`EUI`) và tốc độ tăng trưởng so với tháng trước (`MoM`). |
+| **Biểu đồ đường xu hướng (Giữa trái)** | **Line Chart**: Trục X dùng `Date Hierarchy`, Trục Y dùng `[Total_Energy]` | **Phân tích xu hướng dữ liệu & Hierarchies** | Giúp theo dõi chu kỳ phụ tải; người dùng có thể bấm icon **Drill-down** từ Năm → Quý → Tháng → Ngày để soi chi tiết ngày cao điểm mùa hè. |
+| **Biểu đồ tròn cơ cấu (Giữa phải)** | **Donut / Bar Chart**: Legend `meter_name`, Values `[Total_Energy]` | **Phân bố dữ liệu theo loại danh mục** | Minh họa tỷ trọng giữa 4 nguồn: Điện (`Electricity`), Nước lạnh (`Chilled water`), Hơi nước (`Steam`) và Nước nóng (`Hot water`). |
+| **Biểu đồ cột theo công năng (Dưới trái)** | **Clustered Bar Chart**: Y-axis `primary_use`, X-axis `[Total_Energy]` | **Phân bố dữ liệu theo đối tượng** | Nhận diện nhóm đối tượng tiêu thụ lớn nhất (khối Giáo dục `Education` và Văn phòng `Office`). |
+| **Bộ Slicers tương tác (Phải / Trên)** | **Slicers**: Tháng (`month_number`), Loại năng lượng (`meter_name`), Dải nhiệt độ (`band_label`) | **Hỗ trợ lọc và phân tích theo nhiều chiều** | Cho phép người dùng linh hoạt cắt lát dữ liệu theo thời gian, chủng loại và điều kiện môi trường. Mọi biểu đồ tự động phản hồi đồng bộ. |
+| **Nhận diện biến động (Toàn trang)** | Thể hiện qua đỉnh nhọn trên Line chart và giá trị `MoM_Growth_%` | **Giúp nhận diện biến động/vấn đề đáng chú ý** | Chỉ ra đợt tăng vọt phụ tải vào mùa hè (Tháng 6 - Tháng 8) và mức tăng trưởng âm vào các tháng cuối năm, cảnh báo quản lý vận hành. |
 
 ---
 
-## 2. KỊCH BẢN QUAY CHI TIẾT (STORYBOARD & LỜI THOẠI)
+## 2. KỊCH BẢN CHI TIẾT THEO TỪNG GIÂY (STORYBOARD & LỜI THOẠI MẪU)
 
-### PHẦN 1: MÔ HÌNH DỮ LIỆU & SEMANTIC MODEL (0:00 – 0:50)
+### PHẦN 1: MỞ ĐẦU & SEMANTIC MODEL (0:00 – 1:10)
 - **Thao tác màn hình:**
-  1. Mở file `ASHRAE_Energy_Analytics.pbip` trên Power BI Desktop.
-  2. Bấm vào tab **Model view** (biểu tượng sơ đồ quan hệ ở thanh bên trái).
-  3. Phóng to sơ đồ trung tâm hiển thị 2 bảng Fact và 6 bảng Dimension.
-  4. Mở rộng bảng `dim_date` và `dim_building` ở danh sách Fields bên phải để lộ 2 Hierarchies.
-  5. Mở rộng thư mục measures của `fact_energy_hourly`.
+  1. Mở file `ASHRAE_Energy_Analytics.pbip` trên **Power BI Desktop**.
+  2. Bấm vào tab **Model view** (biểu tượng sơ đồ quan hệ ở thanh công cụ bên trái).
+  3. Phóng to sơ đồ trung tâm hiển thị 2 bảng Fact (`fact_energy_hourly`, `fact_weather_hourly`) và 6 bảng Dimension (`dim_date`, `dim_hour`, `dim_site`, `dim_meter`, `dim_temperature_band`, `dim_building`).
+  4. Mở rộng bảng `dim_date` ở danh sách Fields bên phải: rê chuột chỉ vào `Date Hierarchy`.
+  5. Mở rộng bảng `dim_building`: rê chuột chỉ vào `Building Hierarchy`.
+  6. Mở rộng bảng `fact_energy_hourly`: rê chuột qua các Display Folder chứa các DAX Measures.
 
 - **Lời thoại mẫu (Voiceover):**
-  > *"Kính chào thầy cô và các bạn. Hôm nay em xin phép trình bày phần 3.4: Xây dựng ứng dụng Business Intelligence trên nền tảng Power BI cho hệ thống phân tích năng lượng ASHRAE.*
+  > *"Kính chào thầy cô và các bạn. Hôm nay em xin phép trình bày phần việc của em trong **Mục 3.4: Xây dựng ứng dụng Business Intelligence trên nền tảng Power BI** cho hệ thống dữ liệu năng lượng ASHRAE.*
+  > *Phạm vi trình bày của em bao gồm **Semantic Model** và **Dashboard 1: Overview - Phân tích mô tả**. Dashboard 2 về Phân tích chẩn đoán sẽ do bạn cùng nhóm em trình bày ở video tiếp theo.*
   >
-  > *Đầu tiên là phần **3.4.A - Semantic Model**. Dữ liệu được nạp trực tiếp từ tầng DDS trong SQL Server thông qua pipeline dbt.*
-  > *Như thầy cô thấy trên Model View, mô hình được thiết kế theo dạng **Star / Fact Constellation Schema chuẩn mực**:*
-  > *- Trung tâm là 2 bảng Fact: `fact_energy_hourly` ghi nhận lượng tiêu thụ theo giờ và `fact_weather_hourly` ghi nhận chỉ số thời tiết.*
-  > *- 6 Dimension bao quanh được kết nối qua quan hệ chuẩn `1-Nhiều`, lọc một chiều (`oneDirection`) để tránh xung đột ambiguous path.*
-  > *- Em đã xây dựng **2 Hierarchies đa chiều**: `Date Hierarchy` từ Năm, Quý, Tháng đến Ngày trên bảng Dim Date; và `Building Hierarchy` từ Công năng xuống từng Tòa nhà trên Dim Building.*
-  > *- Toàn bộ **14 DAX Measures** được chuẩn hóa thành các thư mục: Base measures, Phân tích chuyên sâu hệ thống tòa nhà, Time Intelligence so sánh tháng trước MoM, Tỷ trọng Ratios và Phân tích Thời tiết."*
+  > *Đầu tiên, về **3.4.A - Semantic Model**: Toàn bộ dữ liệu được nạp trực tiếp từ tầng DDS trong SQL Server `bi_warehouse`.*
+  > *- Mô hình được tổ chức theo cấu trúc **Fact Constellation / Star Schema chuẩn mực**: Trung tâm là 2 Fact `fact_energy_hourly` và `fact_weather_hourly`, kết nối đến 6 Dimension xung quanh.*
+  > *- Toàn bộ 9 quan hệ là chuẩn `1 - Nhiều`, chế độ lọc một chiều (`oneDirection`) giúp loại bỏ hoàn toàn các đường dẫn mơ hồ (ambiguous paths).*
+  > *- Em đã xây dựng **2 Hierarchies đa chiều**: `Date Hierarchy` trên bảng Dim Date cho phép phân cấp Năm > Quý > Tháng > Ngày; và `Building Hierarchy` trên Dim Building từ Nhóm công năng xuống từng Tòa nhà.*
+  > *- Hệ thống gồm **14 DAX Measures** được chuẩn hóa thành các thư mục rõ ràng: Base Measures, Phân tích chuyên sâu hệ thống tòa nhà, Time Intelligence so sánh tháng trước MoM, Tỷ trọng và Thời tiết."*
 
 ---
 
-### PHẦN 2: DASHBOARD 1 – OVERVIEW (DESCRIPTIVE ANALYTICS) (0:50 – 2:20)
+### PHẦN 2: DASHBOARD 1 – OVERVIEW (DESCRIPTIVE ANALYTICS) (1:10 – 2:35)
 - **Thao tác màn hình:**
-  1. Chuyển sang tab **Report view**, chọn trang **Overview**.
-  2. Rê chuột chỉ vào hàng 4 thẻ KPI trên cùng.
-  3. Rê chuột vào Line chart xu hướng, bấm icon **Drill down** (mũi tên hướng xuống) từ Quý sang Tháng.
-  4. Bấm vào một lát cắt trên Donut Chart (chọn `Electricity`).
-  5. Thử chọn một tháng trên Slicer thời gian (ví dụ: Tháng 7 hoặc Tháng 8 - mùa cao điểm).
+  1. Bấm sang tab **Report view**, chọn trang **Overview**.
+  2. Rê chuột qua 4 Card KPI trên cùng (`Total Energy`, `Total Buildings`, `EUI`, `MoM Growth %`).
+  3. Rê chuột vào Line Chart xu hướng: bấm icon **Drill-down** (mũi tên hướng xuống) trên thanh công cụ của biểu đồ từ Quý sang Tháng.
+  4. Rê chuột sang Donut Chart cơ cấu năng lượng.
+  5. Rê chuột xuống Bar Chart nhóm công năng tòa nhà.
+  6. Demo tương tác: Bấm chọn lát cắt `Electricity` trên Donut Chart → Click chọn Tháng 7 trên Slicer thời gian. Toàn bộ visual đổi số liệu tức thì.
 
 - **Lời thoại mẫu (Voiceover):**
   > *"Tiếp theo là **Dashboard 1: Energy Overview** phục vụ phân tích mô tả (Descriptive Analytics).*
   >
-  > *Mục tiêu của trang này là cung cấp bức tranh toàn cảnh:*
-  > *- **Hàng trên cùng** là 4 KPI quan trọng: Tổng năng lượng tiêu thụ (`Total_Energy`), Số lượng tòa nhà hoạt động (`Total_Buildings`), Cường độ tiêu thụ trên diện tích sàn (`EUI`), và Tỷ lệ tăng trưởng so với tháng trước (`MoM_Growth_%`). Nhờ đó, người quản lý biết ngay hiện trạng vận hành.*
-  > *- **Biểu đồ đường bên trái** thể hiện xu hướng tiêu thụ theo thời gian. Nhờ tích hợp Date Hierarchy, em có thể bấm Drill-down để đi từ cấp quý xuống từng tháng, dễ dàng nhận thấy nhu cầu tiêu thụ đạt đỉnh vào các tháng mùa hè.*
-  > *- **Biểu đồ tròn bên phải** thể hiện cơ cấu nguồn năng lượng. Trong đó Điện và Nước lạnh chiếm tỷ trọng chi phối.*
-  > *- **Biểu đồ cột phía dưới** phân loại lượng tiêu thụ theo nhóm công năng, cho thấy khối Giáo dục (Education) và Văn phòng (Office) là hai đối tượng tiêu thụ lớn nhất.*
-  > *- Toàn bộ hệ thống slicer cho phép **lọc đa chiều** theo Tháng, Loại năng lượng và Dải nhiệt độ. Khi em chọn vào Electricity ở Tháng 7, toàn bộ dashboard phản hồi tức thì, giúp nhận diện rõ sự gia tăng phụ tải điện vào đợt nắng nóng."*
+  > *Dashboard này đáp ứng trọn vẹn 4 yêu cầu của đề bài:*
+  > *- **Thứ nhất, trình bày các KPIs cốt lõi:** Hàng thẻ trên cùng hiển thị Tổng năng lượng tiêu thụ (`Total_Energy`), Số lượng tòa nhà hoạt động (`Total_Buildings`), Cường độ tiêu thụ trên diện tích sàn (`EUI`), và Tỷ lệ tăng trưởng so với tháng trước (`MoM_Growth_%`). Nhờ đó người quản lý nắm bắt ngay hiện trạng vận hành tổng thể.*
+  > *- **Thứ hai, phân tích xu hướng và phân bố dữ liệu:** Biểu đồ đường bên trái thể hiện xu hướng tiêu thụ. Nhờ Date Hierarchy, em có thể bấm **Drill-down** để đi sâu từ Quý xuống Tháng, thấy rất rõ nhu cầu tiêu thụ tăng vọt vào các tháng mùa hè. Bên cạnh đó, biểu đồ tròn thể hiện phân bố nguồn năng lượng, trong đó Điện và Nước lạnh chiếm tỷ trọng chi phối; còn biểu đồ cột cho thấy khối Giáo dục (Education) và Văn phòng (Office) là hai nhóm tiêu thụ lớn nhất.*
+  > *- **Thứ ba, hỗ trợ lọc đa chiều:** Hệ thống Slicer cho phép lọc linh hoạt theo Tháng, Loại năng lượng và Dải nhiệt độ. Khi em chọn nguồn Electricity ở Tháng 7, toàn bộ hệ thống biểu đồ tự động lọc chéo tức thì.*
+  > *- **Thứ tư, nhận diện biến động đáng chú ý:** Dashboard làm nổi bật đợt phụ tải tăng vọt vào mùa hè (tháng 6 đến tháng 8) với mức tăng trưởng MoM dương liên tục, cảnh báo nhà quản lý cần có kế hoạch điều tiết phụ tải giờ cao điểm."*
 
 ---
 
-### PHẦN 3: DASHBOARD 2 – DETAILED & DIAGNOSTIC ANALYTICS (2:20 – 3:45)
+### PHẦN 3: KẾT LUẬN & CHUYỂN TIẾP (2:35 – 2:50)
 - **Thao tác màn hình:**
-  1. Bấm chuyển sang trang **Diagnostic & Deep Dive Analytics**.
-  2. Chỉ vào Combo Chart giữa Nhiệt độ và Tiêu thụ năng lượng.
-  3. Chuyển sang visual Decomposition Tree hoặc Matrix: bấm bung từ `Education` → `Large` → danh sách `Building ID`.
-  4. Rê chuột vào bảng xếp hạng Anomaly / High EUI ở góc dưới bên phải.
+  1. Rê chuột về tổng thể trang Dashboard 1.
+  2. Bấm nhẹ sang tab tab trang `Diagnostic` (thấy trang đã được định hình sẵn cấu trúc) và kết thúc.
 
 - **Lời thoại mẫu (Voiceover):**
-  > *"Để trả lời câu hỏi 'Tại sao năng lượng lại biến động và đâu là nguyên nhân cốt lõi?', em xây dựng **Dashboard 2: Diagnostic Analytics** phục vụ phân tích chẩn đoán.*
+  > *"Như vậy, phần Semantic Model và Dashboard 1 của em đã hoàn thành đầy đủ các yêu cầu về mô hình hóa, hierarchies, DAX measures và phân tích mô tả tổng quan, đồng thời chuẩn bị sẵn sàng dữ liệu cho Dashboard 2 về Phân tích chẩn đoán do bạn cùng nhóm em trình bày tiếp theo.*
   >
-  > *- **Thành phần thứ nhất** là biểu đồ kết hợp (Combo Chart) đối chiếu giữa Lượng tiêu thụ năng lượng và Nhiệt độ trung bình (`Avg_Temperature`). Biểu đồ này cung cấp **bằng chứng định lượng rõ ràng**: khi nhiệt độ môi trường tăng từ dải 15-25°C lên trên 30°C, lượng điện làm mát tăng gần 40%, chứng minh nhiệt độ thời tiết là yếu tố chi phối hàng đầu.*
-  > *- **Thành phần thứ hai** là cây phân rã (Decomposition Tree): Em đi sâu (drill-down) phân tích nhóm Education: thấy phần lớn điện năng tập trung ở phân khúc tòa nhà quy mô Lớn (Large size), và xác định chính xác mã tòa nhà cụ thể đang gánh tải chính.*
-  > *- **Thành phần thứ ba** là bảng chẩn đoán bất thường: Bằng cách theo dõi chỉ số `EUI` (năng lượng tiêu thụ trên mỗi đơn vị diện tích) và `Zero_Reading_Count`, hệ thống lập tức phát hiện các tòa nhà có mức tiêu hao năng lượng bất thường trên một mét vuông, cũng như các điểm đo bị 0 liên tục do nghi vấn lỗi cảm biến đường truyền.*
-  >
-  > *Như vậy, Dashboard 2 đã giải quyết triệt để yêu cầu chẩn đoán, cung cấp dữ liệu định lượng cụ thể từ vĩ mô đến từng điểm đo."*
+  > *Em xin cảm ơn thầy cô đã theo dõi!"*
 
 ---
 
-### PHẦN 4: KẾT LUẬN & TỔNG KẾT (3:45 – 4:10)
-- **Thao tác màn hình:**
-  1. Quay lại trang Overview.
-  2. Thu nhỏ màn hình hiển thị toàn bộ giao diện gọn gàng.
+## 3. CHECKLIST 3 BƯỚC THỰC HIỆN TRƯỚC KHI BẤM NÚT QUAY
 
-- **Lời thoại mẫu (Voiceover):**
-  > *"Tóm lại, ứng dụng Power BI của dự án đã đáp ứng đầy đủ và vượt mức các yêu cầu của mục 3.4: từ Semantic Model chuẩn Star Schema, 14 measures DAX chuyên sâu, Hierarchies hỗ trợ drill-down, đến 2 trang dashboard trực quan phục vụ cả phân tích tổng quan lẫn chẩn đoán chuyên sâu.*
-  >
-  > *Em xin cảm ơn thầy cô đã lắng nghe phần trình bày!"*
-
----
-
-## 3. MẸO QUAY VIDEO ĐẠT ĐIỂM TỐI ĐA
-
-1. **Chuẩn bị trước khi bấm Record:**
-   - Đảm bảo SQL Server đang chạy ngầm trong Docker (`docker compose ps`).
-   - Mở file `.pbip` và bấm **Refresh** một lần trước để dữ liệu đã nạp sẵn vào RAM, khi demo click chuột chuyển trang và lọc slicer sẽ mượt mà tức thì (không có độ trễ).
-2. **Kỹ thuật rê chuột (Cursor Discipline):**
-   - Không rê chuột lung tung trên màn hình. Nói đến visual nào thì chỉ chuột vào visual đó hoặc click vào một điểm dữ liệu để kích hoạt cross-filtering.
-3. **Phần mềm quay màn hình khuyến nghị:**
-   - Dùng **OBS Studio** hoặc **Xbox Game Bar (phím Windows + G)**, quay ở độ phân giải 1080p (Full HD), micro rõ tiếng, không bị rè hoặc lẫn tạp âm.
+1. **Khởi động SQL Server và nạp dữ liệu DDS:**
+   - Mở PowerShell tại `D:\Science\Study\Technology\BI\BI_mini_project\BI_Mini_Project`:
+     ```powershell
+     docker compose up --build -d
+     ```
+   - Chạy các pipeline nạp dữ liệu trên Mage (`building_full_load`, `train_full_load`, `weather_full_load` và `dds_full_refresh`).
+2. **Mở Power BI Desktop:**
+   - Mở file `powerbi/ASHRAE_Energy_Analytics.pbip`.
+   - Nhấn **Refresh** để dữ liệu nạp vào bộ nhớ RAM.
+   - Bố trí các visual trên trang `Overview` đúng theo bảng ở Mục 1 (chỉ mất 2-3 phút kéo thả các trường và DAX measures có sẵn).
+3. **Thử bấm nút Drill-down và Slicer 1 lần:**
+   - Bấm thử Drill-down trên Line Chart và chọn Slicer để đảm bảo thao tác mượt mà, không bị vấp khi quay.
+4. **Bấm Record và tự tin thuyết trình theo kịch bản trên!**
