@@ -1,0 +1,54 @@
+{
+  "name": "donut_meter_share",
+  "position": {
+    "x": 640,
+    "y": 140,
+    "width": 600,
+    "height": 260,
+    "z": 6000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_meter"
+                    }
+                  },
+                  "Property": "meter_name"
+                }
+              },
+              "queryRef": "dim_meter.meter_name",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Total_Energy"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Total_Energy"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json"
+}

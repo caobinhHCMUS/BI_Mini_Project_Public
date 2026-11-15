@@ -1,0 +1,36 @@
+{
+  "name": "slicer_meter",
+  "position": {
+    "x": 640,
+    "y": 415,
+    "width": 290,
+    "height": 135,
+    "z": 8000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_meter"
+                    }
+                  },
+                  "Property": "meter_name"
+                }
+              },
+              "queryRef": "dim_meter.meter_name"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json"
+}
