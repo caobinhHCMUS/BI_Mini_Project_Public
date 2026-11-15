@@ -10,3 +10,10 @@ data/
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
 **/.pbi/unappliedChanges.json
+
+# Mage & dbt runtime artifacts
+mage_data/
+**/target/
+**/dbt_packages/
+__pycache__/
+*.pyc

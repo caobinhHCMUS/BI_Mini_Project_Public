@@ -13,8 +13,8 @@ RUN apt-get update \
 
 RUN pip3 install --no-cache-dir \
     dbt-core==1.8.7 \
-    dbt-sqlserver==1.8.7 \
-    dbt-fabric==1.8.9 \
+    dbt-sqlserver==1.8.4 \
+    dbt-fabric==1.8.2 \
     sqlalchemy \
     pymssql \
     pandas
