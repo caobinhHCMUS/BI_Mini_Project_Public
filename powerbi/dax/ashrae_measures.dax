@@ -47,6 +47,11 @@ CALCULATE([Total_Energy], dim_meter[meter_code] = 3)
 EUI =
 DIVIDE([Total_Energy], SUM(dim_building[square_feet]))
 
+// Mức tiêu thụ trung bình trên mỗi tòa nhà (Energy per Building)
+// Format: #,##0.00
+Energy_Per_Building =
+DIVIDE([Total_Energy], [Total_Buildings])
+
 
 // ----------------------------------------------------------------------------
 // 3. Nhóm Phân tích xu hướng thời gian (Time Intelligence)
@@ -75,3 +80,23 @@ DIVIDE(
     [Total_Energy],
     CALCULATE([Total_Energy], REMOVEFILTERS(dim_building))
 )
+
+// Số lần đo có chỉ số bằng 0 (phát hiện bất thường / downtime)
+// Format: #,##0
+Zero_Reading_Count =
+CALCULATE(COUNTROWS(fact_energy_hourly), fact_energy_hourly[zero_reading_flag] = 1)
+
+
+// ----------------------------------------------------------------------------
+// 5. Nhóm Phân tích thời tiết & Tác động môi trường (Weather Analysis)
+// ----------------------------------------------------------------------------
+
+// Nhiệt độ không khí trung bình (°C)
+// Format: #,##0.0
+Avg_Temperature =
+AVERAGE(fact_weather_hourly[air_temperature_c])
+
+// Tốc độ gió trung bình (m/s)
+// Format: #,##0.0
+Avg_Wind_Speed =
+AVERAGE(fact_weather_hourly[wind_speed])

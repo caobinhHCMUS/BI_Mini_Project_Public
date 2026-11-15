@@ -1,6 +1,18 @@
 table fact_weather_hourly
 	lineageTag: 4a080000-0000-4000-8000-000000000001
 
+	/// Nhiệt độ không khí trung bình (°C).
+	measure Avg_Temperature = AVERAGE(fact_weather_hourly[air_temperature_c])
+		formatString: #,##0.0
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a080000-0000-4000-8000-000000000201
+
+	/// Tốc độ gió trung bình (m/s).
+	measure Avg_Wind_Speed = AVERAGE(fact_weather_hourly[wind_speed])
+		formatString: #,##0.0
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a080000-0000-4000-8000-000000000202
+
 	column weather_fact_key
 		dataType: string
 		isKey

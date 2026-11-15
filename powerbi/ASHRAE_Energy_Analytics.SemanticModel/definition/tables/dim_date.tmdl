@@ -58,6 +58,25 @@ table dim_date
 		summarizeBy: none
 		sourceColumn: day_name
 
+	hierarchy 'Date Hierarchy'
+		lineageTag: 4a010000-0000-4000-8000-000000000201
+
+		level Year
+			lineageTag: 4a010000-0000-4000-8000-000000000202
+			column: year_number
+
+		level Quarter
+			lineageTag: 4a010000-0000-4000-8000-000000000203
+			column: quarter_number
+
+		level Month
+			lineageTag: 4a010000-0000-4000-8000-000000000204
+			column: month_number
+
+		level Date
+			lineageTag: 4a010000-0000-4000-8000-000000000205
+			column: full_date
+
 	partition dim_date = m
 		mode: import
 		source =

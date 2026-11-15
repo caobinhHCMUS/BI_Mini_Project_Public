@@ -73,6 +73,17 @@ table dim_building
 		summarizeBy: none
 		sourceColumn: floor_count_missing
 
+	hierarchy 'Building Hierarchy'
+		lineageTag: 4a060000-0000-4000-8000-000000000201
+
+		level 'Primary Use'
+			lineageTag: 4a060000-0000-4000-8000-000000000202
+			column: primary_use
+
+		level 'Building ID'
+			lineageTag: 4a060000-0000-4000-8000-000000000203
+			column: building_id
+
 	partition dim_building = m
 		mode: import
 		source =
