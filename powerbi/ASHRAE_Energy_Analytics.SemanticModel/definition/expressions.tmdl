@@ -11,3 +11,4 @@ expression SqlDatabaseName = "bi_warehouse" meta [IsParameterQuery=true, Type="T
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Text
+

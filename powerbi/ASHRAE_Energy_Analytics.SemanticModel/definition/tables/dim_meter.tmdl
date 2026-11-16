@@ -31,8 +31,9 @@ table dim_meter
 	partition dim_meter = m
 		mode: import
 		source =
-			let
-				Source = Sql.Database(SqlServerHost, SqlDatabaseName),
-				dds_dim_meter = Source{[Schema="dds",Item="dim_meter"]}[Data]
-			in
-				dds_dim_meter
+				let
+					Source = Sql.Database(SqlServerHost, SqlDatabaseName),
+					dds_dim_meter = Source{[Schema="dds",Item="dim_meter"]}[Data]
+				in
+					dds_dim_meter
+

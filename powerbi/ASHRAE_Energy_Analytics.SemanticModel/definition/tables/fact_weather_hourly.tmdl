@@ -105,8 +105,9 @@ table fact_weather_hourly
 	partition fact_weather_hourly = m
 		mode: import
 		source =
-			let
-				Source = Sql.Database(SqlServerHost, SqlDatabaseName),
-				dds_fact_weather_hourly = Source{[Schema="dds",Item="fact_weather_hourly"]}[Data]
-			in
-				dds_fact_weather_hourly
+				let
+					Source = Sql.Database(SqlServerHost, SqlDatabaseName),
+					dds_fact_weather_hourly = Source{[Schema="dds",Item="fact_weather_hourly"]}[Data]
+				in
+					dds_fact_weather_hourly
+

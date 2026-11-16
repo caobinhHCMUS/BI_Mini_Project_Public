@@ -50,13 +50,13 @@ table fact_energy_hourly
 		lineageTag: 4a070000-0000-4000-8000-000000000208
 
 	/// Tỷ lệ tăng trưởng tiêu thụ năng lượng so với tháng trước (MoM Growth %).
-	measure 'MoM_Growth_%' = DIVIDE([Total_Energy] - [Energy_Last_Month], [Energy_Last_Month])
+	measure MoM_Growth_% = DIVIDE([Total_Energy] - [Energy_Last_Month], [Energy_Last_Month])
 		formatString: 0.00%
 		displayFolder: 3. Time Intelligence
 		lineageTag: 4a070000-0000-4000-8000-000000000209
 
 	/// Tỷ trọng % tiêu thụ năng lượng của nhóm tòa nhà đang chọn so với toàn bộ tất cả tòa nhà.
-	measure '%_of_Total_Energy' =
+	measure %_of_Total_Energy =
 			DIVIDE(
 				[Total_Energy],
 				CALCULATE([Total_Energy], REMOVEFILTERS(dim_building))
@@ -174,8 +174,9 @@ table fact_energy_hourly
 	partition fact_energy_hourly = m
 		mode: import
 		source =
-			let
-				Source = Sql.Database(SqlServerHost, SqlDatabaseName),
-				dds_fact_energy_hourly = Source{[Schema="dds",Item="fact_energy_hourly"]}[Data]
-			in
-				dds_fact_energy_hourly
+				let
+					Source = Sql.Database(SqlServerHost, SqlDatabaseName),
+					dds_fact_energy_hourly = Source{[Schema="dds",Item="fact_energy_hourly"]}[Data]
+				in
+					dds_fact_energy_hourly
+

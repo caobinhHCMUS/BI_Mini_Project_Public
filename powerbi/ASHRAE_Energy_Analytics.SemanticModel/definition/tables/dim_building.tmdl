@@ -87,8 +87,9 @@ table dim_building
 	partition dim_building = m
 		mode: import
 		source =
-			let
-				Source = Sql.Database(SqlServerHost, SqlDatabaseName),
-				dds_dim_building = Source{[Schema="dds",Item="dim_building"]}[Data]
-			in
-				dds_dim_building
+				let
+					Source = Sql.Database(SqlServerHost, SqlDatabaseName),
+					dds_dim_building = Source{[Schema="dds",Item="dim_building"]}[Data]
+				in
+					dds_dim_building
+

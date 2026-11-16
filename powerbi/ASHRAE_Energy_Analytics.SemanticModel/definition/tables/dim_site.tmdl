@@ -18,8 +18,9 @@ table dim_site
 	partition dim_site = m
 		mode: import
 		source =
-			let
-				Source = Sql.Database(SqlServerHost, SqlDatabaseName),
-				dds_dim_site = Source{[Schema="dds",Item="dim_site"]}[Data]
-			in
-				dds_dim_site
+				let
+					Source = Sql.Database(SqlServerHost, SqlDatabaseName),
+					dds_dim_site = Source{[Schema="dds",Item="dim_site"]}[Data]
+				in
+					dds_dim_site
+

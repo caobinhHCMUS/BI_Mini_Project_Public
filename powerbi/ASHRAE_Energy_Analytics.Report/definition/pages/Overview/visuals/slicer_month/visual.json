@@ -1,11 +1,12 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "slicer_month",
   "position": {
     "x": 640,
     "y": 560,
-    "width": 600,
+    "z": 10000,
     "height": 140,
-    "z": 10000
+    "width": 600
   },
   "visual": {
     "visualType": "slicer",
@@ -24,13 +25,13 @@
                   "Property": "month_number"
                 }
               },
-              "queryRef": "dim_date.month_number"
+              "queryRef": "dim_date.month_number",
+              "active": true
             }
           ]
         }
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json"
+  }
 }

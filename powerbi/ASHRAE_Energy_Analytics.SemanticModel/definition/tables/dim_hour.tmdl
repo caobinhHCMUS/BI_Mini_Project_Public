@@ -19,8 +19,9 @@ table dim_hour
 	partition dim_hour = m
 		mode: import
 		source =
-			let
-				Source = Sql.Database(SqlServerHost, SqlDatabaseName),
-				dds_dim_hour = Source{[Schema="dds",Item="dim_hour"]}[Data]
-			in
-				dds_dim_hour
+				let
+					Source = Sql.Database(SqlServerHost, SqlDatabaseName),
+					dds_dim_hour = Source{[Schema="dds",Item="dim_hour"]}[Data]
+				in
+					dds_dim_hour
+

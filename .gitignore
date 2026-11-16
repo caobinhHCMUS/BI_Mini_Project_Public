@@ -7,9 +7,11 @@ data/
 *.csv
 
 # Power BI Desktop project local state & cache
-**/.pbi/cache.abf
-**/.pbi/localSettings.json
-**/.pbi/unappliedChanges.json
+**/.pbi/
+**/.pbi/*
+cache.abf
+localSettings.json
+editorSettings.json
 
 # Mage & dbt runtime artifacts
 mage_data/

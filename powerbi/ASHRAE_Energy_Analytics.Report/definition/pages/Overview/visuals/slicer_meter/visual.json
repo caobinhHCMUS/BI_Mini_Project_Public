@@ -1,11 +1,12 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "slicer_meter",
   "position": {
     "x": 640,
     "y": 415,
-    "width": 290,
+    "z": 8000,
     "height": 135,
-    "z": 8000
+    "width": 290
   },
   "visual": {
     "visualType": "slicer",
@@ -24,13 +25,38 @@
                   "Property": "meter_name"
                 }
               },
-              "queryRef": "dim_meter.meter_name"
+              "queryRef": "dim_meter.meter_name",
+              "active": true
             }
           ]
         }
       }
     },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json"
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2e0757427008d56a077c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_meter"
+              }
+            },
+            "Property": "meter_name"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
 }
