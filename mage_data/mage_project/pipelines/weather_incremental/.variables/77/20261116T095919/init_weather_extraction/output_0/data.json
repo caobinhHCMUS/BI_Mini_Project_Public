@@ -1,0 +1,1 @@
+{"run_id": "41f1e617-86eb-4d45-a09e-6432e2c7575c", "pipeline_name": "weather_incremental", "load_type": "incremental", "cet": "datetime.datetime", "lset": "datetime.datetime"}

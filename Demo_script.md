@@ -23,7 +23,7 @@ Sử dụng các file mới trong `data/landing`:
 
 Mỗi file có một dòng được giữ lại để minh họa kiểm soát chất lượng DDS:
 
-- `building_demo.csv`: `building_id = 9`, `year_built = 2017` → vào Stage, sau đó vào `dq.reject_building`.
+- `building_demo.csv`: `building_id = 9`, `year_built = 2017` → vào Stage, sau đó vào `dq.reject_building`. Lý do: tập dữ liệu chỉ quan sát đến năm 2016, nên quy tắc DDS yêu cầu `year_built <= 2016`; giá trị `2017` là năm xây dựng nằm sau mốc quan sát và được gắn `reject_reason = YEAR_BUILT_AFTER_2016`.
 - `train_demo.csv`: `building_id = 8`, `meter = 4` → vào Stage, sau đó vào `dq.reject_train` vì meter hợp lệ ở DDS chỉ từ 0 đến 3.
 - `weather_demo.csv`: `site_id = 4`, `timestamp = 2016-01-01 01:00:00`, `cloud_coverage = 10` → vào Stage, sau đó vào `dq.reject_weather` vì khoảng hợp lệ là 0 đến 9.
 
@@ -139,6 +139,75 @@ WHERE run_id = (
 ORDER BY CASE audit_level WHEN 'PIPELINE' THEN 0 ELSE 1 END, model_name;
 GO
 ```
+
+### Truy vết lý do một dòng bị đưa vào reject
+
+Full load **không loại dữ liệu theo quy tắc DDS**: cả 10 dòng của mỗi file nguồn đều được ghi vào bảng `stage.stg_*`. Vì vậy, với ba file demo, dòng nhìn thấy trong `stage.stg_*` chính là dòng cần đối chiếu lại trong file CSV gốc. dbt sau đó áp dụng quy tắc chất lượng, chỉ đưa 9 dòng hợp lệ vào các model `dw_stage`/DDS và lưu dòng không đạt cùng `reject_reason` vào `dq.reject_*`.
+
+Mở ba file CSV và chỉ ra đúng các dòng sau trước khi chạy truy vấn:
+
+| File nguồn | Dòng cần chỉ ra | Quy tắc bị vi phạm | Lý do vào reject |
+|---|---|---|---|
+| `building_demo.csv` | `4,9,Retail,25000,2017,2` | `year_built <= 2016` | `year_built = 2017` lớn hơn năm quan sát tối đa, nên có `YEAR_BUILT_AFTER_2016`. |
+| `train_demo.csv` | `8,4,2016-01-01 00:00:00,109.0` | `meter` phải thuộc `0–3` | `meter = 4`, nên có `INVALID_METER_CODE`. |
+| `weather_demo.csv` | `4,2016-01-01 01:00:00,24.5,10,14.5,0,1014.5,135,7.5` | `cloud_coverage` phải thuộc `0–9` | `cloud_coverage = 10`, nên có `INVALID_CLOUD_COVERAGE`. |
+
+Chạy truy vấn dưới đây trong SSMS. Kết quả nối dòng ở Stage với dòng quarantine theo khóa nghiệp vụ; cột `stage_value` và `source_value_saved_in_reject` là bằng chứng cho thấy giá trị từ file nguồn nào đã vi phạm quy tắc nào.
+
+```sql
+USE bi_warehouse;
+GO
+
+SELECT
+    'building_demo.csv' AS source_file,
+    CONCAT('building_id=', s.building_id) AS business_key,
+    CONCAT('year_built=', s.year_built) AS stage_value,
+    CONCAT('year_built=', r.year_built_raw) AS source_value_saved_in_reject,
+    r.reject_reason,
+    'Rule: year_built <= 2016; actual: 2017' AS violated_rule
+FROM stage.stg_building AS s
+JOIN dq.reject_building AS r
+    ON TRY_CONVERT(bigint, r.building_id_raw) = s.building_id
+WHERE r.reject_reason = 'YEAR_BUILT_AFTER_2016'
+
+UNION ALL
+
+SELECT
+    'train_demo.csv',
+    CONCAT('building_id=', s.building_id, ', meter=', s.meter,
+           ', timestamp=', CONVERT(varchar(19), s.[timestamp], 120)),
+    CONCAT('meter=', s.meter),
+    CONCAT('meter=', r.meter_raw),
+    r.reject_reason,
+    'Rule: meter in [0, 3]; actual: 4'
+FROM stage.stg_train AS s
+JOIN dq.reject_train AS r
+    ON TRY_CONVERT(bigint, r.building_id_raw) = s.building_id
+   AND TRY_CONVERT(int, r.meter_raw) = s.meter
+   AND TRY_CONVERT(datetime2(0), r.timestamp_raw) = s.[timestamp]
+WHERE r.reject_reason = 'INVALID_METER_CODE'
+
+UNION ALL
+
+SELECT
+    'weather_demo.csv',
+    CONCAT('site_id=', s.site_id,
+           ', timestamp=', CONVERT(varchar(19), s.[timestamp], 120)),
+    CONCAT('cloud_coverage=', s.cloud_coverage),
+    CONCAT('cloud_coverage=', r.cloud_coverage_raw),
+    r.reject_reason,
+    'Rule: cloud_coverage in [0, 9]; actual: 10'
+FROM stage.stg_weather AS s
+JOIN dq.reject_weather AS r
+    ON TRY_CONVERT(int, r.site_id_raw) = s.site_id
+   AND TRY_CONVERT(datetime2(0), r.timestamp_raw) = s.[timestamp]
+WHERE r.reject_reason = 'INVALID_CLOUD_COVERAGE';
+GO
+```
+
+### Lời thoại khi trình bày
+
+“Đây không phải lỗi khi nạp Source vào Stage: full load vẫn giữ cả 10 dòng. Tôi mở file gốc, lấy khóa của dòng cần kiểm tra và đối chiếu với `dq.reject_*`. Ví dụ `building_id = 9` có `year_built = 2017`, trong khi quy tắc DDS chỉ nhận tối đa 2016. Vì vậy dbt loại dòng này khỏi dữ liệu chuẩn hóa, gắn mã `YEAR_BUILT_AFTER_2016` và lưu nguyên giá trị nguồn vào bảng reject để có thể truy vết.”
 
 ### Kết quả cần nói
 

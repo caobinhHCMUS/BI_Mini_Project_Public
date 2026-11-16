@@ -6,7 +6,7 @@
   USE [bi_warehouse];
   EXEC('create view 
 
-    [dbt_test__audit.testview_c237969706351badc262e911dbc3a4bd]
+    [dbt_test__audit.testview_3e503d911f897c52c9802f03fa7a7b7e]
    as 
     
     
@@ -28,12 +28,12 @@ where weather_business_key is null
   from (
     select  * from 
 
-    [dbt_test__audit.testview_c237969706351badc262e911dbc3a4bd]
+    [dbt_test__audit.testview_3e503d911f897c52c9802f03fa7a7b7e]
   
   ) dbt_internal_test;
 
   USE [bi_warehouse];
   EXEC('drop view 
 
-    [dbt_test__audit.testview_c237969706351badc262e911dbc3a4bd]
+    [dbt_test__audit.testview_3e503d911f897c52c9802f03fa7a7b7e]
   ;')

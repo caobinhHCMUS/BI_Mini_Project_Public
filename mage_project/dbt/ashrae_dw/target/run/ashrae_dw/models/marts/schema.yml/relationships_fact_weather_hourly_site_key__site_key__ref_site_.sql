@@ -6,7 +6,7 @@
   USE [bi_warehouse];
   EXEC('create view 
 
-    [dbt_test__audit.testview_438aefd981f0819b9cb37930b61e1dbe]
+    [dbt_test__audit.testview_8d83546aaa11b9c73fc16d1689cbf9a1]
    as 
     
     
@@ -42,12 +42,12 @@ where parent.to_field is null
   from (
     select  * from 
 
-    [dbt_test__audit.testview_438aefd981f0819b9cb37930b61e1dbe]
+    [dbt_test__audit.testview_8d83546aaa11b9c73fc16d1689cbf9a1]
   
   ) dbt_internal_test;
 
   USE [bi_warehouse];
   EXEC('drop view 
 
-    [dbt_test__audit.testview_438aefd981f0819b9cb37930b61e1dbe]
+    [dbt_test__audit.testview_8d83546aaa11b9c73fc16d1689cbf9a1]
   ;')

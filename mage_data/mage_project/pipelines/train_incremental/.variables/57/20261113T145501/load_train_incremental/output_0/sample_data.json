@@ -1,0 +1,1 @@
+{"context.run_id": "ce7cf20f-f531-46f5-930c-3b7317c96042", "context.pipeline_name": "train_incremental", "context.load_type": "incremental", "context.cet": "datetime.datetime", "context.lset": "datetime.datetime", "batch_list": [{"batch_file": "/home/src/data/train_batches/ce7cf20f-f531-46f5-930c-3b7317c96042/train_delta_00001.csv"}]}

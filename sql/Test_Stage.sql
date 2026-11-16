@@ -125,5 +125,5 @@ select*
 --FROM dds.dim_meter;
 --FROM dds.dim_temperature_band;
 FROM dds.dim_building;
-FROM dds.fact_energy_hourly;
+--FROM dds.fact_energy_hourly;
 FROM dds.fact_weather_hourly;
