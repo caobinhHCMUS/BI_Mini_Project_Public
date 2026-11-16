@@ -45,12 +45,109 @@ CALCULATE([Total_Energy], dim_meter[meter_code] = 3)
 // Cường độ tiêu thụ năng lượng (EUI - Energy Use Intensity)
 // Format: #,##0.0000
 EUI =
-DIVIDE([Total_Energy], SUM(dim_building[square_feet]))
+DIVIDE(
+    [Total_Energy],
+    CALCULATE(
+        SUM(dim_building[square_feet]),
+        CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+    )
+)
 
-// Mức tiêu thụ trung bình trên mỗi tòa nhà (Energy per Building)
+// Cường độ sử dụng năng lượng tổng thể (Overall EUI - dùng cho KPI & Reference Line)
+// Format: #,##0.0000
+Overall_EUI =
+CALCULATE(
+    [EUI],
+    ALLSELECTED(dim_building)
+)
+
+// Tổng diện tích sàn (sq ft) của các tòa nhà trong phạm vi lọc
+// Format: #,##0
+Total_Floor_Area =
+CALCULATE(
+    SUM(dim_building[square_feet]),
+    CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+)
+
+// Mức tiêu thụ trung bình trên mỗi tòa nhà (Energy per Building / Average Consumption)
 // Format: #,##0.00
 Energy_Per_Building =
 DIVIDE([Total_Energy], [Total_Buildings])
+
+Average_Consumption =
+DIVIDE([Total_Energy], [Total_Buildings])
+
+// Xếp hạng tòa nhà theo chỉ số EUI giảm dần (Rank Number cho High-EUI Buildings)
+// Format: #,##0
+Building_EUI_Rank =
+IF(
+    ISINSCOPE(dim_building[building_id]),
+    RANKX(
+        ALLSELECTED(dim_building[building_id]),
+        [EUI],
+        ,
+        DESC,
+        Dense
+    )
+)
+
+// Cờ đánh dấu tòa nhà ngoại lai (Outlier) có EUI > Avg + 2 * StdDev
+// Format: 0
+Outlier_Building_Flag =
+VAR CurrentEUI = [EUI]
+VAR AvgEUI =
+    AVERAGEX(
+        ALLSELECTED(dim_building[building_id]),
+        [EUI]
+    )
+VAR StdDevEUI =
+    STDEVX.P(
+        ALLSELECTED(dim_building[building_id]),
+        [EUI]
+    )
+RETURN
+    IF(
+        NOT ISBLANK(CurrentEUI) && CurrentEUI > AvgEUI + 2 * StdDevEUI,
+        1,
+        0
+    )
+
+// Diện tích tòa nhà (Building Area sq ft) phục vụ trục X của Scatter Plot & Tooltip
+// Format: #,##0
+Building_Area_SqFt =
+CALCULATE(
+    SUM(dim_building[square_feet]),
+    CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+)
+
+// Các Measure hỗ trợ hiển thị thông tin chi tiết trên Tooltip của Scatter Plot & Ranking
+Selected_Site_ID =
+CALCULATE(
+    SELECTEDVALUE(dim_site[site_id]),
+    CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+)
+
+Selected_Primary_Use =
+SELECTEDVALUE(dim_building[primary_use])
+
+Selected_Year_Built =
+SELECTEDVALUE(dim_building[year_built])
+
+Selected_Floor_Count =
+SELECTEDVALUE(dim_building[floor_count])
+
+// Các Measure nhãn giao diện (UI Labels) cho Header & Sidebar Trang 2
+Dashboard_Page2_Title =
+"Facility & Operational Profiling — Building Characteristics & Energy Benchmarking"
+
+Dashboard_Dataset_Badge =
+"ASHRAE 2016"
+
+Sidebar_Title_Label =
+"Filters"
+
+Reset_Filters_Label =
+"Reset Filters"
 
 
 // ----------------------------------------------------------------------------
@@ -85,6 +182,44 @@ DIVIDE(
 // Format: #,##0
 Zero_Reading_Count =
 CALCULATE(COUNTROWS(fact_energy_hourly), fact_energy_hourly[zero_reading_flag] = 1)
+
+// Tỷ lệ tòa nhà có dữ liệu số tầng hợp lệ (Floor Data Valid %)
+// Format: 0.0%
+Floor_Data_Valid_% =
+VAR ValidBuildings =
+    CALCULATE(
+        DISTINCTCOUNT(dim_building[building_key]),
+        dim_building[floor_count_missing] = 0,
+        CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+    )
+VAR AllBuildings =
+    CALCULATE(
+        DISTINCTCOUNT(dim_building[building_key]),
+        CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+    )
+RETURN
+    DIVIDE(ValidBuildings, AllBuildings, 0)
+
+// Tỷ lệ tòa nhà thiếu dữ liệu số tầng (Missing Floor Count %)
+// Format: 0.0%
+Missing_Floor_Count_% =
+VAR MissingBuildings =
+    CALCULATE(
+        DISTINCTCOUNT(dim_building[building_key]),
+        dim_building[floor_count_missing] = 1,
+        CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+    )
+VAR AllBuildings =
+    CALCULATE(
+        DISTINCTCOUNT(dim_building[building_key]),
+        CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+    )
+RETURN
+    DIVIDE(MissingBuildings, AllBuildings, 0)
+
+// Nhãn ghi chú tỷ lệ thiếu dữ liệu số tầng (Bottom Note)
+Missing_Floor_Note =
+"Missing Floor Count: " & FORMAT([Missing_Floor_Count_%], "0.0%")
 
 
 // ----------------------------------------------------------------------------

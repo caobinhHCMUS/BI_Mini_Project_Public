@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "btn_reset_filters",
+  "position": {
+    "x": 20,
+    "y": 834,
+    "z": 2700,
+    "height": 50,
+    "width": 248
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Reset_Filters_Label"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Reset_Filters_Label",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

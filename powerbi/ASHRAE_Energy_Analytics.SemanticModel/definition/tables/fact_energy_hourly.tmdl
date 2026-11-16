@@ -38,10 +38,182 @@ table fact_energy_hourly
 		lineageTag: 4a070000-0000-4000-8000-000000000206
 
 	/// Cường độ tiêu thụ năng lượng (EUI - Energy Use Intensity): Tổng năng lượng chia tổng diện tích sàn (sqft).
-	measure EUI = DIVIDE([Total_Energy], SUM(dim_building[square_feet]))
+	measure EUI =
+			DIVIDE(
+				[Total_Energy],
+				CALCULATE(
+					SUM(dim_building[square_feet]),
+					CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+				)
+			)
 		formatString: #,##0.0000
 		displayFolder: 2. Building & Meter Analysis
 		lineageTag: 4a070000-0000-4000-8000-000000000207
+
+	/// Cường độ sử dụng năng lượng tổng thể (Overall EUI) dùng cho KPI và đường tham chiếu (Reference Line).
+	measure Overall_EUI =
+			CALCULATE(
+				[EUI],
+				ALLSELECTED(dim_building)
+			)
+		formatString: #,##0.0000
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000213
+
+	/// Tổng diện tích sàn (sq ft) của các tòa nhà trong phạm vi lọc.
+	measure Total_Floor_Area =
+			CALCULATE(
+				SUM(dim_building[square_feet]),
+				CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+			)
+		formatString: #,##0
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000214
+
+	/// Mức tiêu thụ năng lượng trung bình trên mỗi tòa nhà (Average Consumption).
+	measure Average_Consumption = DIVIDE([Total_Energy], [Total_Buildings])
+		formatString: #,##0.00
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000215
+
+	/// Tỷ lệ tòa nhà có dữ liệu số tầng hợp lệ (Floor Data Valid %).
+	measure Floor_Data_Valid_% =
+			VAR ValidBuildings =
+				CALCULATE(
+					DISTINCTCOUNT(dim_building[building_key]),
+					dim_building[floor_count_missing] = 0,
+					CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+				)
+			VAR AllBuildings =
+				CALCULATE(
+					DISTINCTCOUNT(dim_building[building_key]),
+					CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+				)
+			RETURN
+				DIVIDE(ValidBuildings, AllBuildings, 0)
+		formatString: 0.0%
+		displayFolder: 4. Ratios
+		lineageTag: 4a070000-0000-4000-8000-000000000216
+
+	/// Tỷ lệ tòa nhà bị thiếu dữ liệu số tầng (Missing Floor Count %).
+	measure Missing_Floor_Count_% =
+			VAR MissingBuildings =
+				CALCULATE(
+					DISTINCTCOUNT(dim_building[building_key]),
+					dim_building[floor_count_missing] = 1,
+					CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+				)
+			VAR AllBuildings =
+				CALCULATE(
+					DISTINCTCOUNT(dim_building[building_key]),
+					CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+				)
+			RETURN
+				DIVIDE(MissingBuildings, AllBuildings, 0)
+		formatString: 0.0%
+		displayFolder: 4. Ratios
+		lineageTag: 4a070000-0000-4000-8000-000000000217
+
+	/// Nhãn ghi chú tỷ lệ thiếu dữ liệu số tầng (Missing Floor Count: X%).
+	measure Missing_Floor_Note = "Missing Floor Count: " & FORMAT([Missing_Floor_Count_%], "0.0%")
+		displayFolder: 4. Ratios
+		lineageTag: 4a070000-0000-4000-8000-000000000218
+
+	/// Xếp hạng tòa nhà theo chỉ số EUI giảm dần (Rank Number).
+	measure Building_EUI_Rank =
+			IF(
+				ISINSCOPE(dim_building[building_id]),
+				RANKX(
+					ALLSELECTED(dim_building[building_id]),
+					[EUI],
+					,
+					DESC,
+					Dense
+				)
+			)
+		formatString: #,##0
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000219
+
+	/// Cờ đánh dấu tòa nhà ngoại lai (Outlier) có EUI vượt ngưỡng trung bình + 2 độ lệch chuẩn.
+	measure Outlier_Building_Flag =
+			VAR CurrentEUI = [EUI]
+			VAR AvgEUI =
+				AVERAGEX(
+					ALLSELECTED(dim_building[building_id]),
+					[EUI]
+				)
+			VAR StdDevEUI =
+				STDEVX.P(
+					ALLSELECTED(dim_building[building_id]),
+					[EUI]
+				)
+			RETURN
+				IF(
+					NOT ISBLANK(CurrentEUI) && CurrentEUI > AvgEUI + 2 * StdDevEUI,
+					1,
+					0
+				)
+		formatString: 0
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000220
+
+	/// Diện tích tòa nhà (Building Area sq ft) phục vụ trục X của Scatter Plot và Tooltip.
+	measure Building_Area_SqFt =
+			CALCULATE(
+				SUM(dim_building[square_feet]),
+				CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+			)
+		formatString: #,##0
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000221
+
+	/// Site ID của tòa nhà đang chọn (phục vụ Tooltip trên Scatter Plot).
+	measure Selected_Site_ID =
+			CALCULATE(
+				SELECTEDVALUE(dim_site[site_id]),
+				CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+			)
+		formatString: 0
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000222
+
+	/// Nhóm công năng (Primary Use) của tòa nhà đang chọn (phục vụ Tooltip trên Ranking & Scatter Plot).
+	measure Selected_Primary_Use = SELECTEDVALUE(dim_building[primary_use])
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000223
+
+	/// Năm xây dựng (Year Built) của tòa nhà đang chọn (phục vụ Tooltip trên Scatter Plot).
+	measure Selected_Year_Built = SELECTEDVALUE(dim_building[year_built])
+		formatString: 0
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000224
+
+	/// Số tầng (Floor Count) của tòa nhà đang chọn (phục vụ Tooltip trên Scatter Plot).
+	measure Selected_Floor_Count = SELECTEDVALUE(dim_building[floor_count])
+		formatString: 0
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000225
+
+	/// Tiêu đề Header Trang 2 (Facility & Operational Profiling).
+	measure Dashboard_Page2_Title = "Facility & Operational Profiling — Building Characteristics & Energy Benchmarking"
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000226
+
+	/// Nhãn góc phải Header Trang 2 (ASHRAE 2016).
+	measure Dashboard_Dataset_Badge = "ASHRAE 2016"
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000227
+
+	/// Tiêu đề Sidebar Bộ lọc (Filters).
+	measure Sidebar_Title_Label = "Filters"
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000228
+
+	/// Nhãn nút Reset Filters ở cuối Sidebar.
+	measure Reset_Filters_Label = "Reset Filters"
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000229
 
 	/// Năng lượng tiêu thụ cùng kỳ tháng trước (yêu cầu dim_date được đánh dấu là Date Table).
 	measure Energy_Last_Month = CALCULATE([Total_Energy], DATEADD(dim_date[full_date], -1, MONTH))

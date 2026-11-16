@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_total_buildings",
+  "position": {
+    "x": 284,
+    "y": 90,
+    "z": 3000,
+    "height": 100,
+    "width": 312
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Total_Buildings"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Total_Buildings",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

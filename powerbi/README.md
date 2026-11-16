@@ -126,13 +126,32 @@ Toàn bộ các measure được khai báo trong [`fact_energy_hourly.tmdl`](ASH
   4. *Bar Chart (Dưới trái)*: Top nhóm công năng tiêu thụ nhiều nhất (`dim_building[primary_use]` & `Total_Energy`).
   5. *Slicers (Bộ lọc đa chiều)*: Tháng (`dim_date[month_number]`), Loại năng lượng (`dim_meter[meter_name]`), Phân dải nhiệt độ (`dim_temperature_band[band_label]`).
 
-### Dashboard 2 – Detailed & Diagnostic Analytics
-- **Mục tiêu**: Đi sâu tìm nguyên nhân biến động (nhiệt độ thời tiết, tòa nhà tiêu thụ đột biến, điểm bất thường bằng 0).
-- **Bố cục các visual**:
-  1. *Line and Clustered Column Chart (Top)*: Tương quan giữa `Total_Energy` (cột) và `Avg_Temperature` (đường) theo dải nhiệt độ / tháng để chứng minh thời tiết ảnh hưởng ra sao đến tải lạnh/nhiệt.
-  2. *Decomposition Tree hoặc Matrix (Giữa)*: Phân rã tiêu thụ từ `Primary Use` → `Size Group` → `Building ID` với các chỉ số `Total_Energy`, `EUI`, `%_of_Total_Energy`.
-  3. *Scatter Plot / Table (Dưới)*: Xếp hạng các tòa nhà có mức EUI cao nhất (bất thường tiêu hao điện trên diện tích) hoặc danh sách tòa nhà có `Zero_Reading_Count` lớn (nguy cơ lỗi cảm biến hoặc ngừng hoạt động).
-  4. *Drill-through*: Cho phép click chuột phải từ Dashboard 1 để drill-through sang trang này nhằm soi kỹ một tòa nhà hoặc một địa điểm (Site).
+### Dashboard 2 – Facility & Operational Profiling (Page 2)
+- **Mục tiêu**: Phân tích chuyên sâu đặc điểm tòa nhà (diện tích, số tầng, năm xây dựng, mục đích sử dụng) và chuẩn đối sánh hiệu suất năng lượng (Energy Benchmarking). Hiển thị ở tab trang thứ 2 khi người dùng chuyển trang từ trang mặc định `Energy Overview`.
+- **Thông số Canvas**: `1600 × 900 px` (16:9 Landscape, `FitToPage`), Sidebar trái 16% (`248px`), Main Content phải 84% (`1296px`).
+- **Bố cục các vùng (Visuals)**:
+  1. *Header (`y = 16, h = 62`)*: Tiêu đề `Facility & Operational Profiling — Building Characteristics & Energy Benchmarking` (`header_title`) và nhãn `ASHRAE 2016` (`header_badge`).
+  2. *Left Sidebar – Global Filters (`x = 20, w = 248`)*:
+     - Header `Filters` (`sidebar_header`)
+     - Filter 1 – Site: `dim_site[site_id]` (`slicer_site`)
+     - Filter 2 – Primary Use: `dim_building[primary_use]` (`slicer_primary_use`)
+     - Filter 3 – Year Built: `dim_building[year_built]` (`slicer_year_built`)
+     - Filter 4 – Building Area (sq ft): `dim_building[square_feet]` (`slicer_square_feet`)
+     - Filter 5 – Analysis Period: `dim_date[full_date]` (`slicer_date_range`)
+     - Filter 6 – Energy Type: `dim_meter[meter_name]` (`slicer_energy_type`)
+     - Footer: `Reset Filters` (`btn_reset_filters`)
+  3. *Row 1 – KPI Summary Cards (`y = 90, h = 100`)*:
+     - `kpi_total_buildings`: `Total_Buildings`
+     - `kpi_total_energy`: `Total_Energy` (`kWh equivalent`)
+     - `kpi_overall_eui`: `Overall_EUI` (`kWh equivalent/sq ft`)
+     - `kpi_floor_data_valid`: `Floor_Data_Valid_%` (`%`)
+  4. *Row 2 – Building Exploration (`y = 204, h = 330`)*:
+     - `scatter_energy_vs_size` (67% width): Scatter Plot phân tích `Building_Area_SqFt` (trục X) vs `Total_Energy` / `EUI` (trục Y), phân nhóm màu theo `dim_building[primary_use]`, chi tiết theo `dim_building[building_id]`, kèm đầy đủ Tooltip (`Selected_Site_ID`, `Selected_Year_Built`, `Selected_Floor_Count`, `EUI`, `Outlier_Building_Flag`).
+     - `bar_high_eui_ranking` (33% width): Horizontal Bar Chart xếp hạng các tòa nhà có `EUI` cao nhất (`Building_EUI_Rank`, `Selected_Primary_Use`, `Total_Energy`, `Building_Area_SqFt`).
+  5. *Row 3 – Building Benchmarking (`y = 548, h = 336`)*:
+     - `bar_eui_by_primary_use` (33% width): Horizontal Bar Chart so sánh `EUI` theo `dim_building[primary_use]`, kèm tham chiếu `Overall_EUI`, `Total_Buildings`, `Total_Energy`, `Total_Floor_Area`.
+     - `matrix_age_primary_use` (33% width): Matrix Heatmap phân tích `dim_building[age_group]` × `dim_building[primary_use]` theo `Average_Consumption`, `EUI`, `Total_Buildings`.
+     - `bar_by_area_group`, `bar_by_floor_group`, `card_missing_floor_note` (34% width): So sánh theo nhóm diện tích (`Small`, `Medium`, `Large`), nhóm số tầng (`1-3`, `4-10`, `Over 10`) và ghi chú `Missing Floor Count: X%`.
 
 ---
 
