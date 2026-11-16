@@ -15,17 +15,40 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "HierarchyLevel": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_building"
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_building"
+                        }
+                      },
+                      "Hierarchy": "Building Hierarchy"
                     }
                   },
-                  "Property": "primary_use"
+                  "Level": "Primary Use"
                 }
               },
-              "queryRef": "dim_building.primary_use",
+              "queryRef": "dim_building.Building Hierarchy.Primary Use",
               "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_building"
+                        }
+                      },
+                      "Hierarchy": "Building Hierarchy"
+                    }
+                  },
+                  "Level": "Building ID"
+                }
+              },
+              "queryRef": "dim_building.Building Hierarchy.Building ID"
             }
           ]
         },
