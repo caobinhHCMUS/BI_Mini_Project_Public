@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "slicer_energy_type",
+  "position": {
+    "x": 20,
+    "y": 730,
+    "z": 2600,
+    "height": 96,
+    "width": 248
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_meter"
+                    }
+                  },
+                  "Property": "meter_name"
+                }
+              },
+              "queryRef": "dim_meter.meter_name",
+              "nativeQueryRef": "meter_name",
+              "displayName": "Energy Type",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f106metr000000000006",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_meter"
+              }
+            },
+            "Property": "meter_name"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

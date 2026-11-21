@@ -1,0 +1,26 @@
+table dim_site
+	lineageTag: 4a030000-0000-4000-8000-000000000001
+
+	column site_key
+		dataType: string
+		isKey
+		lineageTag: 4a030000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column site_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a030000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: site_id
+
+	partition dim_site = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					dds_dim_site = Source{[Schema="dds",Item="dim_site"]}[Data]
+				in
+					dds_dim_site
+

@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["SqlServerHost","SqlDatabaseName","dim_date","dim_hour","dim_site","dim_meter","dim_temperature_band","dim_building","fact_energy_hourly","fact_weather_hourly"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_hour
+ref table dim_site
+ref table dim_meter
+ref table dim_temperature_band
+ref table dim_building
+ref table fact_energy_hourly
+ref table fact_weather_hourly
+
+ref cultureInfo en-US
+

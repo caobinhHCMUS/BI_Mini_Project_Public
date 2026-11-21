@@ -6,7 +6,7 @@
   USE [bi_warehouse];
   EXEC('create view 
 
-    [dbt_test__audit.testview_b64dfe0fcb6966f0c2c1f538e370398b]
+    [dbt_test__audit.testview_be0f4971e356bb00d2a79b6981405dad]
    as 
     
     
@@ -28,12 +28,12 @@ where building_id is null
   from (
     select  * from 
 
-    [dbt_test__audit.testview_b64dfe0fcb6966f0c2c1f538e370398b]
+    [dbt_test__audit.testview_be0f4971e356bb00d2a79b6981405dad]
   
   ) dbt_internal_test;
 
   USE [bi_warehouse];
   EXEC('drop view 
 
-    [dbt_test__audit.testview_b64dfe0fcb6966f0c2c1f538e370398b]
+    [dbt_test__audit.testview_be0f4971e356bb00d2a79b6981405dad]
   ;')

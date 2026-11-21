@@ -1,0 +1,36 @@
+{
+  "name": "card_mom_growth",
+  "position": {
+    "x": 950,
+    "y": 15,
+    "width": 290,
+    "height": 110,
+    "z": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "MoM_Growth_%"
+                }
+              },
+              "queryRef": "fact_energy_hourly.MoM_Growth_%"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json"
+}

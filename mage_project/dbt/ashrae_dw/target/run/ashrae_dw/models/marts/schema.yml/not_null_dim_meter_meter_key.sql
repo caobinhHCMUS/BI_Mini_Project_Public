@@ -6,7 +6,7 @@
   USE [bi_warehouse];
   EXEC('create view 
 
-    [dbt_test__audit.testview_8322b84f8c1e455bc52d6af405f26cfd]
+    [dbt_test__audit.testview_f47d2e6c597ffcc3d5c1521a783ef32e]
    as 
     
     
@@ -28,12 +28,12 @@ where meter_key is null
   from (
     select  * from 
 
-    [dbt_test__audit.testview_8322b84f8c1e455bc52d6af405f26cfd]
+    [dbt_test__audit.testview_f47d2e6c597ffcc3d5c1521a783ef32e]
   
   ) dbt_internal_test;
 
   USE [bi_warehouse];
   EXEC('drop view 
 
-    [dbt_test__audit.testview_8322b84f8c1e455bc52d6af405f26cfd]
+    [dbt_test__audit.testview_f47d2e6c597ffcc3d5c1521a783ef32e]
   ;')

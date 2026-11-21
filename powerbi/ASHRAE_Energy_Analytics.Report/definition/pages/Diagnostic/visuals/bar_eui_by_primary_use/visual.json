@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bar_eui_by_primary_use",
+  "position": {
+    "x": 284,
+    "y": 548,
+    "z": 5000,
+    "height": 336,
+    "width": 420
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_building"
+                    }
+                  },
+                  "Property": "primary_use"
+                }
+              },
+              "queryRef": "dim_building.primary_use",
+              "nativeQueryRef": "primary_use",
+              "displayName": "Primary Use",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "EUI"
+                }
+              },
+              "queryRef": "fact_energy_hourly.EUI",
+              "nativeQueryRef": "EUI",
+              "displayName": "EUI",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Total_Buildings"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Total_Buildings",
+              "nativeQueryRef": "Total_Buildings",
+              "displayName": "Total Buildings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Total_Energy"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Total_Energy",
+              "nativeQueryRef": "Total_Energy",
+              "displayName": "Total Energy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Total_Floor_Area"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Total_Floor_Area",
+              "nativeQueryRef": "Total_Floor_Area",
+              "displayName": "Total Floor Area"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Overall_EUI"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Overall_EUI",
+              "nativeQueryRef": "Overall_EUI",
+              "displayName": "Overall EUI"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

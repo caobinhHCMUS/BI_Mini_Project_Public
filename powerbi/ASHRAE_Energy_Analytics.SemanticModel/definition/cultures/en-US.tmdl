@@ -1,0 +1,660 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dim_building.size_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_building",
+			          "ConceptualProperty": "size_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "By Area Group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_building.floor_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_building",
+			          "ConceptualProperty": "floor_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "By Floor Group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_building.primary_use": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_building",
+			          "ConceptualProperty": "primary_use"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Primary Use": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_building.age_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_building",
+			          "ConceptualProperty": "age_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Age Group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_building.building_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_building",
+			          "ConceptualProperty": "building_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Building ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_building.square_feet": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_building",
+			          "ConceptualProperty": "square_feet"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Building Area (sq ft)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_building.year_built": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_building",
+			          "ConceptualProperty": "year_built"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Year Built": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.average_consumption": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Average_Consumption"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Average Consumption": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.eui": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "EUI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "EUI": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.total_buildings": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Total_Buildings"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Buildings": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Building Count": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.total_floor_area": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Total_Floor_Area"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Floor Area": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.missing_floor_count_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Missing_Floor_Count_%"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Missing Floor Count (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.total_energy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Total_Energy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Energy": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Total Energy (kWh equivalent)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.overall_eui": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Overall_EUI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Overall EUI": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Overall EUI (kWh eq/sq ft)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.building_eui_rank": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Building_EUI_Rank"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rank": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.selected_primary_use": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Selected_Primary_Use"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Primary Use": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.building_area_sqft": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Building_Area_SqFt"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Square Feet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Building Area (sq ft)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.missing_floor_note": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Missing_Floor_Note"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Missing Floor Count": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.dashboard_dataset_badge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Dashboard_Dataset_Badge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ASHRAE 2016": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.dashboard_page2_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Dashboard_Page2_Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Facility & Operational Profiling": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.floor_data_valid_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Floor_Data_Valid_%"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Floor Data Valid (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.selected_site_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Selected_Site_ID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Site ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.selected_year_built": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Selected_Year_Built"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Year Built": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.selected_floor_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Selected_Floor_Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Floor Count": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.outlier_building_flag": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Outlier_Building_Flag"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outlier Flag": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_energy_hourly.sidebar_title_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_energy_hourly",
+			          "ConceptualProperty": "Sidebar_Title_Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Filters": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_date.full_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_date",
+			          "ConceptualProperty": "full_date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Analysis Period": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_meter.meter_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_meter",
+			          "ConceptualProperty": "meter_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Energy Type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_site.site_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_site",
+			          "ConceptualProperty": "site_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Site": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

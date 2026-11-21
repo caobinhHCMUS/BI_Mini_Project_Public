@@ -6,7 +6,7 @@
   USE [bi_warehouse];
   EXEC('create view 
 
-    [dbt_test__audit.testview_5bdb96aa4ca2525c5b398da5e483d5d4]
+    [dbt_test__audit.testview_e426ef74add02651de34d51a94336e0e]
    as 
     
     
@@ -28,12 +28,12 @@ where temp_band_key is null
   from (
     select  * from 
 
-    [dbt_test__audit.testview_5bdb96aa4ca2525c5b398da5e483d5d4]
+    [dbt_test__audit.testview_e426ef74add02651de34d51a94336e0e]
   
   ) dbt_internal_test;
 
   USE [bi_warehouse];
   EXEC('drop view 
 
-    [dbt_test__audit.testview_5bdb96aa4ca2525c5b398da5e483d5d4]
+    [dbt_test__audit.testview_e426ef74add02651de34d51a94336e0e]
   ;')

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bar_building_use",
+  "position": {
+    "x": 20,
+    "y": 415,
+    "z": 7000,
+    "height": 285,
+    "width": 600
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_building"
+                        }
+                      },
+                      "Hierarchy": "Building Hierarchy"
+                    }
+                  },
+                  "Level": "Primary Use"
+                }
+              },
+              "queryRef": "dim_building.Building Hierarchy.Primary Use",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_building"
+                        }
+                      },
+                      "Hierarchy": "Building Hierarchy"
+                    }
+                  },
+                  "Level": "Building ID"
+                }
+              },
+              "queryRef": "dim_building.Building Hierarchy.Building ID",
+              "active": false
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Total_Energy"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Total_Energy"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

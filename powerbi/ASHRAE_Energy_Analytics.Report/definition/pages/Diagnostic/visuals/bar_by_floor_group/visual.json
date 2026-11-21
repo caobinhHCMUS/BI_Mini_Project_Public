@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bar_by_floor_group",
+  "position": {
+    "x": 1156,
+    "y": 694,
+    "z": 5300,
+    "height": 138,
+    "width": 424
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_building"
+                    }
+                  },
+                  "Property": "floor_group"
+                }
+              },
+              "queryRef": "dim_building.floor_group",
+              "nativeQueryRef": "floor_group",
+              "displayName": "By Floor Group",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Average_Consumption"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Average_Consumption",
+              "nativeQueryRef": "Average_Consumption",
+              "displayName": "Average Consumption",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "EUI"
+                }
+              },
+              "queryRef": "fact_energy_hourly.EUI",
+              "nativeQueryRef": "EUI",
+              "displayName": "EUI"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Total_Buildings"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Total_Buildings",
+              "nativeQueryRef": "Total_Buildings",
+              "displayName": "Total Buildings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_energy_hourly"
+                    }
+                  },
+                  "Property": "Missing_Floor_Count_%"
+                }
+              },
+              "queryRef": "fact_energy_hourly.Missing_Floor_Count_%",
+              "nativeQueryRef": "Missing_Floor_Count_%",
+              "displayName": "Missing Floor Count (%)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

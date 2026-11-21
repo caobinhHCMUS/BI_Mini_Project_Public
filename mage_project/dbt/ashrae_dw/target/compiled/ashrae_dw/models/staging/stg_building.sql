@@ -20,8 +20,8 @@ select
     year_built,
     floor_count
 from ranked
-where building_id is not null
+where building_id >= 0
   and site_id >= 0
-  and square_feet > 0
+  and square_feet >= 1
   and (year_built is null or year_built <= 2016)
   and row_number_in_key = 1
