@@ -18,13 +18,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_meter"
+                      "Entity": "Meter"
                     }
                   },
-                  "Property": "meter_name"
+                  "Property": "Meter Type"
                 }
               },
-              "queryRef": "dim_meter.meter_name",
+              "queryRef": "Meter.Meter Type",
               "active": true
             }
           ]
@@ -36,13 +36,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Total_Energy"
+                  "Property": "Total Energy"
                 }
               },
-              "queryRef": "fact_energy_hourly.Total_Energy"
+              "queryRef": "Energy Consumption.Total Energy"
             }
           ]
         }

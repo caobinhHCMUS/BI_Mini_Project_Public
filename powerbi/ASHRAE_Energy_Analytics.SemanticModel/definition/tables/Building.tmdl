@@ -1,0 +1,115 @@
+table Building
+	lineageTag: 4a060000-0000-4000-8000-000000000001
+
+	/// Surrogate key of the building dimension (hidden from Report View and Q&A).
+	column 'Building Key'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 4a060000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: building_key
+
+	/// Numeric building identifier from ASHRAE source (hidden from Q&A to prevent accidental aggregation; use Building Name for display).
+	column 'Building ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a060000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: building_id
+
+	/// Foreign surrogate key referencing Site (hidden from Report View and Q&A).
+	column 'Site Key'
+		dataType: string
+		isHidden
+		lineageTag: 4a060000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: site_key
+
+	/// Primary functional category of the building (e.g., Education, Office, Lodging/residential, Healthcare).
+	column 'Building Type'
+		dataType: string
+		lineageTag: 4a060000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: primary_use
+
+	/// Gross floor area of the building in square feet.
+	column 'Building Area (sq ft)'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a060000-0000-4000-8000-000000000105
+		summarizeBy: sum
+		sourceColumn: square_feet
+
+	/// Year the building was originally constructed.
+	column 'Year Built'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a060000-0000-4000-8000-000000000106
+		summarizeBy: none
+		sourceColumn: year_built
+
+	/// Number of floors in the building.
+	column 'Floor Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a060000-0000-4000-8000-000000000107
+		summarizeBy: none
+		sourceColumn: floor_count
+
+	/// Building age cohort based on Year Built (Before 1960, 1960-1979, 1980-1999, 2000 and later, Unknown).
+	column 'Building Age Group'
+		dataType: string
+		lineageTag: 4a060000-0000-4000-8000-000000000108
+		summarizeBy: none
+		sourceColumn: age_group
+
+	/// Building floor area tier (Small, Medium, Large).
+	column 'Building Size Group'
+		dataType: string
+		lineageTag: 4a060000-0000-4000-8000-000000000109
+		summarizeBy: none
+		sourceColumn: size_group
+
+	/// Building height category based on floor count (1-3, 4-10, Over 10, Unknown).
+	column 'Floor Count Group'
+		dataType: string
+		lineageTag: 4a060000-0000-4000-8000-000000000110
+		summarizeBy: none
+		sourceColumn: floor_group
+
+	/// Internal data-quality flag indicating missing floor count (1 = missing, 0 = valid; hidden from Q&A).
+	column 'Floor Count Missing Flag'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a060000-0000-4000-8000-000000000111
+		summarizeBy: none
+		sourceColumn: floor_count_missing
+
+	/// Human-readable categorical label for each building (e.g., "Building 1099") for Q&A, Smart Narrative, and slicers.
+	column 'Building Name' = "Building " & Building[Building ID]
+		dataType: string
+		lineageTag: 4a060000-0000-4000-8000-000000000112
+		summarizeBy: none
+
+	hierarchy 'Building Hierarchy'
+		lineageTag: 4a060000-0000-4000-8000-000000000201
+
+		level 'Building Type'
+			lineageTag: 4a060000-0000-4000-8000-000000000202
+			column: 'Building Type'
+
+		level 'Building ID'
+			lineageTag: 4a060000-0000-4000-8000-000000000203
+			column: 'Building ID'
+
+	partition Building = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					dds_dim_building = Source{[Schema="dds",Item="dim_building"]}[Data]
+				in
+					dds_dim_building

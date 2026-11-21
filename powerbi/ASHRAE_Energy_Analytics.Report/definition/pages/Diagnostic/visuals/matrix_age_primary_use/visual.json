@@ -19,14 +19,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_building"
+                      "Entity": "Building"
                     }
                   },
-                  "Property": "age_group"
+                  "Property": "Building Age Group"
                 }
               },
-              "queryRef": "dim_building.age_group",
-              "nativeQueryRef": "age_group",
+              "queryRef": "Building.Building Age Group",
+              "nativeQueryRef": "Building Age Group",
               "displayName": "Age Group",
               "active": true
             }
@@ -39,14 +39,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_building"
+                      "Entity": "Building"
                     }
                   },
-                  "Property": "primary_use"
+                  "Property": "Building Type"
                 }
               },
-              "queryRef": "dim_building.primary_use",
-              "nativeQueryRef": "primary_use",
+              "queryRef": "Building.Building Type",
+              "nativeQueryRef": "Building Type",
               "displayName": "Primary Use",
               "active": true
             }
@@ -59,14 +59,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Average_Consumption"
+                  "Property": "Average Consumption per Building"
                 }
               },
-              "queryRef": "fact_energy_hourly.Average_Consumption",
-              "nativeQueryRef": "Average_Consumption",
+              "queryRef": "Energy Consumption.Average Consumption per Building",
+              "nativeQueryRef": "Average Consumption per Building",
               "displayName": "Average Consumption",
               "active": true
             },
@@ -75,14 +75,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "EUI"
+                  "Property": "Energy Use Intensity (EUI)"
                 }
               },
-              "queryRef": "fact_energy_hourly.EUI",
-              "nativeQueryRef": "EUI",
+              "queryRef": "Energy Consumption.Energy Use Intensity (EUI)",
+              "nativeQueryRef": "Energy Use Intensity (EUI)",
               "displayName": "EUI",
               "active": true
             },
@@ -91,14 +91,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Total_Buildings"
+                  "Property": "Total Buildings"
                 }
               },
-              "queryRef": "fact_energy_hourly.Total_Buildings",
-              "nativeQueryRef": "Total_Buildings",
+              "queryRef": "Energy Consumption.Total Buildings",
+              "nativeQueryRef": "Total Buildings",
               "displayName": "Building Count",
               "active": true
             }

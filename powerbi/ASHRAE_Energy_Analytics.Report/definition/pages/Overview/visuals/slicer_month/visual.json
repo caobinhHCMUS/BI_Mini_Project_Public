@@ -19,13 +19,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "Date"
                     }
                   },
-                  "Property": "month_number"
+                  "Property": "Month Number"
                 }
               },
-              "queryRef": "dim_date.month_number",
+              "queryRef": "Date.Month Number",
               "active": true
             }
           ]

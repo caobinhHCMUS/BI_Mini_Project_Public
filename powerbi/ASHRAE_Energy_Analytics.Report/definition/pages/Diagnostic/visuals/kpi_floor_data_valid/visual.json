@@ -19,14 +19,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Floor_Data_Valid_%"
+                  "Property": "Floor Data Valid %"
                 }
               },
-              "queryRef": "fact_energy_hourly.Floor_Data_Valid_%",
-              "nativeQueryRef": "Floor_Data_Valid_%",
+              "queryRef": "Energy Consumption.Floor Data Valid %",
+              "nativeQueryRef": "Floor Data Valid %",
               "displayName": "Floor Data Valid (%)",
               "active": true
             }

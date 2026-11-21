@@ -18,13 +18,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "MoM_Growth_%"
+                  "Property": "MoM Growth %"
                 }
               },
-              "queryRef": "fact_energy_hourly.MoM_Growth_%"
+              "queryRef": "Energy Consumption.MoM Growth %"
             }
           ]
         }

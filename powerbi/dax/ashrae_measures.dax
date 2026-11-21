@@ -1,109 +1,117 @@
 // ============================================================================
-// ASHRAE Energy Analytics - Power BI DAX Measures
+// ASHRAE Energy Analytics - Power BI DAX Measures (AI & Q&A Optimized Model)
 // Mapped to SQL Server DDS schema (database: bi_warehouse, schema: dds)
+// Table names refactored from technical dbt names -> natural language names:
+//   dim_building         -> Building
+//   dim_date             -> Date
+//   dim_hour             -> Hour
+//   dim_meter            -> Meter
+//   dim_site             -> Site
+//   dim_temperature_band -> Temperature
+//   fact_energy_hourly   -> 'Energy Consumption'
+//   fact_weather_hourly  -> Weather
 // ============================================================================
 
 // ----------------------------------------------------------------------------
-// 1. Nhóm Chỉ số cơ sở (Base Measures)
+// 1. Base Measures (Table: 'Energy Consumption')
 // ----------------------------------------------------------------------------
 
-// Tổng năng lượng tiêu thụ nguyên thủy (tự động thay đổi theo bộ lọc ngữ cảnh)
-// Format: #,##0.00
-Total_Energy =
-SUM(fact_energy_hourly[reading_raw])
+// Total energy consumption across active filter context (Format: #,##0.00)
+Total Energy =
+SUM('Energy Consumption'[Raw Energy Reading])
 
-// Số lượng tòa nhà duy nhất có phát sinh dữ liệu tiêu thụ trong ngữ cảnh đang chọn
-// Format: #,##0
-Total_Buildings =
-DISTINCTCOUNT(fact_energy_hourly[building_key])
+// Count of distinct buildings with recorded energy consumption (Format: #,##0)
+Total Buildings =
+DISTINCTCOUNT('Energy Consumption'[Building Key])
+
+// Total hourly meter observations in active filter context (Format: #,##0)
+Total Readings =
+COUNTROWS('Energy Consumption')
 
 
 // ----------------------------------------------------------------------------
-// 2. Nhóm Phân tích chuyên sâu hệ thống tòa nhà (Building / Meter Analysis)
+// 2. Building & Meter Analysis (Table: 'Energy Consumption')
 // ----------------------------------------------------------------------------
 
-// Điện năng tiêu thụ (Electricity - meter_code = 0)
-// Format: #,##0.00
-Energy_Electricity =
-CALCULATE([Total_Energy], dim_meter[meter_code] = 0)
+// Electricity consumption (Meter Type 0 / Electricity) (Format: #,##0.00)
+Electricity Consumption =
+CALCULATE([Total Energy], Meter[Meter Code] = 0)
 
-// Nước lạnh tiêu thụ (Chilled Water - meter_code = 1)
-// Format: #,##0.00
-Energy_Chilled_Water =
-CALCULATE([Total_Energy], dim_meter[meter_code] = 1)
+// Chilled water cooling consumption (Meter Type 1 / Chilled water) (Format: #,##0.00)
+Chilled Water Consumption =
+CALCULATE([Total Energy], Meter[Meter Code] = 1)
 
-// Hơi nước tiêu thụ (Steam - meter_code = 2)
-// Format: #,##0.00
-Energy_Steam =
-CALCULATE([Total_Energy], dim_meter[meter_code] = 2)
+// Steam heating consumption (Meter Type 2 / Steam) (Format: #,##0.00)
+Steam Consumption =
+CALCULATE([Total Energy], Meter[Meter Code] = 2)
 
-// Nước nóng tiêu thụ (Hot Water - meter_code = 3)
-// Format: #,##0.00
-Energy_Hot_Water =
-CALCULATE([Total_Energy], dim_meter[meter_code] = 3)
+// Hot water heating consumption (Meter Type 3 / Hot water) (Format: #,##0.00)
+Hot Water Consumption =
+CALCULATE([Total Energy], Meter[Meter Code] = 3)
 
-// Cường độ tiêu thụ năng lượng (EUI - Energy Use Intensity)
-// Format: #,##0.0000
-EUI =
+// Energy Use Intensity (EUI = Total Energy / Total Floor Area) (Format: #,##0.0000)
+Energy Use Intensity (EUI) =
 DIVIDE(
-    [Total_Energy],
+    [Total Energy],
     CALCULATE(
-        SUM(dim_building[square_feet]),
-        CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+        SUM(Building[Building Area (sq ft)]),
+        CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
     )
 )
 
-// Cường độ sử dụng năng lượng tổng thể (Overall EUI - dùng cho KPI & Reference Line)
-// Format: #,##0.0000
-Overall_EUI =
+// Benchmark Overall EUI across selected buildings (Format: #,##0.0000)
+Overall EUI =
 CALCULATE(
-    [EUI],
-    ALLSELECTED(dim_building)
+    [Energy Use Intensity (EUI)],
+    ALLSELECTED(Building)
 )
 
-// Tổng diện tích sàn (sq ft) của các tòa nhà trong phạm vi lọc
-// Format: #,##0
-Total_Floor_Area =
+// Total floor area (sq ft) of active buildings (Format: #,##0)
+Total Floor Area =
 CALCULATE(
-    SUM(dim_building[square_feet]),
-    CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+    SUM(Building[Building Area (sq ft)]),
+    CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
 )
 
-// Mức tiêu thụ trung bình trên mỗi tòa nhà (Energy per Building / Average Consumption)
-// Format: #,##0.00
-Energy_Per_Building =
-DIVIDE([Total_Energy], [Total_Buildings])
+// Average energy consumption per active building (Format: #,##0.00)
+Average Consumption per Building =
+DIVIDE([Total Energy], [Total Buildings])
 
-Average_Consumption =
-DIVIDE([Total_Energy], [Total_Buildings])
-
-// Xếp hạng tòa nhà theo chỉ số EUI giảm dần (Rank Number cho High-EUI Buildings)
-// Format: #,##0
-Building_EUI_Rank =
+// Dense EUI rank per building (supports both Building ID and Building Name) (Format: #,##0)
+Building EUI Rank =
 IF(
-    ISINSCOPE(dim_building[building_id]),
+    ISINSCOPE(Building[Building ID]),
     RANKX(
-        ALLSELECTED(dim_building[building_id]),
-        [EUI],
+        ALLSELECTED(Building[Building ID]),
+        [Energy Use Intensity (EUI)],
         ,
         DESC,
         Dense
+    ),
+    IF(
+        ISINSCOPE(Building[Building Name]),
+        RANKX(
+            ALLSELECTED(Building[Building Name]),
+            [Energy Use Intensity (EUI)],
+            ,
+            DESC,
+            Dense
+        )
     )
 )
 
-// Cờ đánh dấu tòa nhà ngoại lai (Outlier) có EUI > Avg + 2 * StdDev
-// Format: 0
-Outlier_Building_Flag =
-VAR CurrentEUI = [EUI]
+// Outlier flag (1 = EUI > Mean + 2 * StdDev) (Format: 0)
+Outlier Building Flag =
+VAR CurrentEUI = [Energy Use Intensity (EUI)]
 VAR AvgEUI =
     AVERAGEX(
-        ALLSELECTED(dim_building[building_id]),
-        [EUI]
+        ALLSELECTED(Building[Building ID]),
+        [Energy Use Intensity (EUI)]
     )
 VAR StdDevEUI =
     STDEVX.P(
-        ALLSELECTED(dim_building[building_id]),
-        [EUI]
+        ALLSELECTED(Building[Building ID]),
+        [Energy Use Intensity (EUI)]
     )
 RETURN
     IF(
@@ -112,126 +120,99 @@ RETURN
         0
     )
 
-// Diện tích tòa nhà (Building Area sq ft) phục vụ trục X của Scatter Plot & Tooltip
-// Format: #,##0
-Building_Area_SqFt =
-CALCULATE(
-    SUM(dim_building[square_feet]),
-    CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
-)
 
-// Các Measure hỗ trợ hiển thị thông tin chi tiết trên Tooltip của Scatter Plot & Ranking
-Selected_Site_ID =
-CALCULATE(
-    SELECTEDVALUE(dim_site[site_id]),
-    CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
-)
+// ----------------------------------------------------------------------------
+// 3. Time Intelligence (Table: 'Energy Consumption')
+// Requires Date table marked as Date Table (Date[Date]).
+// ----------------------------------------------------------------------------
 
-Selected_Primary_Use =
-SELECTEDVALUE(dim_building[primary_use])
+// Total energy consumption in the previous month (Format: #,##0.00)
+Energy Last Month =
+CALCULATE([Total Energy], DATEADD('Date'[Date], -1, MONTH))
 
-Selected_Year_Built =
-SELECTEDVALUE(dim_building[year_built])
-
-Selected_Floor_Count =
-SELECTEDVALUE(dim_building[floor_count])
-
-// Các Measure nhãn giao diện (UI Labels) cho Header & Sidebar Trang 2
-Dashboard_Page2_Title =
-"Facility & Operational Profiling — Building Characteristics & Energy Benchmarking"
-
-Dashboard_Dataset_Badge =
-"ASHRAE 2016"
-
-Sidebar_Title_Label =
-"Filters"
-
-Reset_Filters_Label =
-"Reset Filters"
+// Month-over-Month percentage growth (Format: 0.00%)
+MoM Growth % =
+DIVIDE([Total Energy] - [Energy Last Month], [Energy Last Month])
 
 
 // ----------------------------------------------------------------------------
-// 3. Nhóm Phân tích xu hướng thời gian (Time Intelligence)
-// Yêu cầu: dim_date phải được đánh dấu là Date Table (cột dim_date[full_date]).
+// 4. Ratios & Data Quality (Table: 'Energy Consumption')
 // ----------------------------------------------------------------------------
 
-// Năng lượng tiêu thụ cùng kỳ tháng trước
-// Format: #,##0.00
-Energy_Last_Month =
-CALCULATE([Total_Energy], DATEADD(dim_date[full_date], -1, MONTH))
-
-// Tỷ lệ tăng trưởng so với tháng trước (MoM Growth)
-// Format: 0.00%
-MoM_Growth_% =
-DIVIDE([Total_Energy] - [Energy_Last_Month], [Energy_Last_Month])
-
-
-// ----------------------------------------------------------------------------
-// 4. Nhóm Tỷ trọng và Cơ cấu (Ratios)
-// ----------------------------------------------------------------------------
-
-// Tỷ trọng % tiêu thụ của nhóm tòa nhà đang chọn so với TẤT CẢ các tòa nhà
-// Format: 0.00%
-%_of_Total_Energy =
+// Share (%) of selected buildings over total energy across all buildings (Format: 0.00%)
+% of Total Energy =
 DIVIDE(
-    [Total_Energy],
-    CALCULATE([Total_Energy], REMOVEFILTERS(dim_building))
+    [Total Energy],
+    CALCULATE([Total Energy], REMOVEFILTERS(Building))
 )
 
-// Số lần đo có chỉ số bằng 0 (phát hiện bất thường / downtime)
-// Format: #,##0
-Zero_Reading_Count =
-CALCULATE(COUNTROWS(fact_energy_hourly), fact_energy_hourly[zero_reading_flag] = 1)
+// Count of zero meter readings (outage / downtime indicator) (Format: #,##0)
+Zero Reading Count =
+CALCULATE(
+    COUNTROWS('Energy Consumption'),
+    'Energy Consumption'[Zero Reading Flag] = 1
+)
 
-// Tỷ lệ tòa nhà có dữ liệu số tầng hợp lệ (Floor Data Valid %)
-// Format: 0.0%
-Floor_Data_Valid_% =
+// Percentage of active buildings with valid floor count (Format: 0.0%)
+Floor Data Valid % =
 VAR ValidBuildings =
     CALCULATE(
-        DISTINCTCOUNT(dim_building[building_key]),
-        dim_building[floor_count_missing] = 0,
-        CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+        DISTINCTCOUNT(Building[Building Key]),
+        Building[Floor Count Missing Flag] = 0,
+        CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
     )
 VAR AllBuildings =
     CALCULATE(
-        DISTINCTCOUNT(dim_building[building_key]),
-        CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+        DISTINCTCOUNT(Building[Building Key]),
+        CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
     )
 RETURN
     DIVIDE(ValidBuildings, AllBuildings, 0)
 
-// Tỷ lệ tòa nhà thiếu dữ liệu số tầng (Missing Floor Count %)
-// Format: 0.0%
-Missing_Floor_Count_% =
+// Percentage of active buildings missing floor count (Format: 0.0%)
+Missing Floor Count % =
 VAR MissingBuildings =
     CALCULATE(
-        DISTINCTCOUNT(dim_building[building_key]),
-        dim_building[floor_count_missing] = 1,
-        CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+        DISTINCTCOUNT(Building[Building Key]),
+        Building[Floor Count Missing Flag] = 1,
+        CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
     )
 VAR AllBuildings =
     CALCULATE(
-        DISTINCTCOUNT(dim_building[building_key]),
-        CROSSFILTER(fact_energy_hourly[building_key], dim_building[building_key], Both)
+        DISTINCTCOUNT(Building[Building Key]),
+        CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
     )
 RETURN
     DIVIDE(MissingBuildings, AllBuildings, 0)
 
-// Nhãn ghi chú tỷ lệ thiếu dữ liệu số tầng (Bottom Note)
-Missing_Floor_Note =
-"Missing Floor Count: " & FORMAT([Missing_Floor_Count_%], "0.0%")
+
+// ----------------------------------------------------------------------------
+// 5. Weather Analysis (Table: Weather)
+// ----------------------------------------------------------------------------
+
+// Mean outdoor air temperature in °C (Format: #,##0.0)
+Average Air Temperature =
+AVERAGE(Weather[Air Temperature (°C)])
+
+// Mean outdoor wind speed in m/s (Format: #,##0.0)
+Average Wind Speed =
+AVERAGE(Weather[Wind Speed (m/s)])
+
+// Maximum outdoor air temperature in °C (Format: #,##0.0)
+Max Air Temperature =
+MAX(Weather[Air Temperature (°C)])
+
+// Minimum outdoor air temperature in °C (Format: #,##0.0)
+Min Air Temperature =
+MIN(Weather[Air Temperature (°C)])
 
 
 // ----------------------------------------------------------------------------
-// 5. Nhóm Phân tích thời tiết & Tác động môi trường (Weather Analysis)
+// 6. Helper / UI Label Measures (Hidden from Report View & Q&A via isHidden)
 // ----------------------------------------------------------------------------
-
-// Nhiệt độ không khí trung bình (°C)
-// Format: #,##0.0
-Avg_Temperature =
-AVERAGE(fact_weather_hourly[air_temperature_c])
-
-// Tốc độ gió trung bình (m/s)
-// Format: #,##0.0
-Avg_Wind_Speed =
-AVERAGE(fact_weather_hourly[wind_speed])
+// - Building Area Measure (sq ft)
+// - Energy Per Building (legacy alias)
+// - Missing Floor Note
+// - Selected Site ID / Selected Building Type / Selected Year Built / Selected Floor Count
+// - Dashboard Page 2 Title / Dashboard Dataset Badge / Sidebar Title Label / Reset Filters Label
+// - AI Hub Page Title / AI Hub Badge / AI Smart Narrative Slot Label / AI LLM Slot Label

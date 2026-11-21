@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "slicer_meter_type",
+  "position": {
+    "x": 20,
+    "y": 258,
+    "z": 2200,
+    "height": 104,
+    "width": 248
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Meter"
+                    }
+                  },
+                  "Property": "Meter Type"
+                }
+              },
+              "queryRef": "Meter.Meter Type",
+              "nativeQueryRef": "Meter Type",
+              "displayName": "Meter Type",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fa02mtype00000000002",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Meter"
+              }
+            },
+            "Property": "Meter Type"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

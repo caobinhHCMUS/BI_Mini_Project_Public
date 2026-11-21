@@ -19,13 +19,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_meter"
+                      "Entity": "Meter"
                     }
                   },
-                  "Property": "meter_name"
+                  "Property": "Meter Type"
                 }
               },
-              "queryRef": "dim_meter.meter_name",
+              "queryRef": "Meter.Meter Type",
               "active": true
             }
           ]
@@ -49,10 +49,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_meter"
+                "Entity": "Meter"
               }
             },
-            "Property": "meter_name"
+            "Property": "Meter Type"
           }
         },
         "type": "Categorical"

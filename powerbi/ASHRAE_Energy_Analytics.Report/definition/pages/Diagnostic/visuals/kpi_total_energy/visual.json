@@ -19,14 +19,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Total_Energy"
+                  "Property": "Total Energy"
                 }
               },
-              "queryRef": "fact_energy_hourly.Total_Energy",
-              "nativeQueryRef": "Total_Energy",
+              "queryRef": "Energy Consumption.Total Energy",
+              "nativeQueryRef": "Total Energy",
               "displayName": "Total Energy (kWh equivalent)",
               "active": true
             }

@@ -19,14 +19,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "Date"
                     }
                   },
-                  "Property": "full_date"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "dim_date.full_date",
-              "nativeQueryRef": "full_date",
+              "queryRef": "Date.Date",
+              "nativeQueryRef": "Date",
               "active": true,
               "displayName": "Analysis Period"
             }
@@ -44,7 +44,7 @@
                 "From": [
                   {
                     "Name": "d",
-                    "Entity": "dim_date",
+                    "Entity": "Date",
                     "Type": 0
                   }
                 ],
@@ -62,7 +62,7 @@
                                     "Source": "d"
                                   }
                                 },
-                                "Property": "full_date"
+                                "Property": "Date"
                               }
                             },
                             "Right": {
@@ -82,7 +82,7 @@
                                     "Source": "d"
                                   }
                                 },
-                                "Property": "full_date"
+                                "Property": "Date"
                               }
                             },
                             "Right": {

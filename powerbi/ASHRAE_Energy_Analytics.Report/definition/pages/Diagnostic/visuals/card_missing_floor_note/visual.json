@@ -19,14 +19,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Missing_Floor_Note"
+                  "Property": "Missing Floor Note"
                 }
               },
-              "queryRef": "fact_energy_hourly.Missing_Floor_Note",
-              "nativeQueryRef": "Missing_Floor_Note",
+              "queryRef": "Energy Consumption.Missing Floor Note",
+              "nativeQueryRef": "Missing Floor Note",
               "displayName": "Missing Floor Count",
               "active": true
             }

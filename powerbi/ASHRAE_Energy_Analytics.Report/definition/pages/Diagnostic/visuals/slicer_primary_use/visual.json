@@ -19,14 +19,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_building"
+                      "Entity": "Building"
                     }
                   },
-                  "Property": "primary_use"
+                  "Property": "Building Type"
                 }
               },
-              "queryRef": "dim_building.primary_use",
-              "nativeQueryRef": "primary_use",
+              "queryRef": "Building.Building Type",
+              "nativeQueryRef": "Building Type",
               "displayName": "Primary Use",
               "active": true
             }
@@ -64,10 +64,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_building"
+                "Entity": "Building"
               }
             },
-            "Property": "primary_use"
+            "Property": "Building Type"
           }
         },
         "type": "Categorical"

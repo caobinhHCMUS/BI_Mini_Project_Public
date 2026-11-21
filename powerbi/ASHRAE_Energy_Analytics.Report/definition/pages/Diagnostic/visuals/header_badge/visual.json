@@ -19,14 +19,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Dashboard_Dataset_Badge"
+                  "Property": "Dashboard Dataset Badge"
                 }
               },
-              "queryRef": "fact_energy_hourly.Dashboard_Dataset_Badge",
-              "nativeQueryRef": "Dashboard_Dataset_Badge",
+              "queryRef": "Energy Consumption.Dashboard Dataset Badge",
+              "nativeQueryRef": "Dashboard Dataset Badge",
               "displayName": "ASHRAE 2016",
               "active": true
             }

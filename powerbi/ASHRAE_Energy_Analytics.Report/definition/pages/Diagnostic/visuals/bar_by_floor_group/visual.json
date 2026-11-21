@@ -19,14 +19,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_building"
+                      "Entity": "Building"
                     }
                   },
-                  "Property": "floor_group"
+                  "Property": "Floor Count Group"
                 }
               },
-              "queryRef": "dim_building.floor_group",
-              "nativeQueryRef": "floor_group",
+              "queryRef": "Building.Floor Count Group",
+              "nativeQueryRef": "Floor Count Group",
               "displayName": "By Floor Group",
               "active": true
             }
@@ -39,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Average_Consumption"
+                  "Property": "Average Consumption per Building"
                 }
               },
-              "queryRef": "fact_energy_hourly.Average_Consumption",
-              "nativeQueryRef": "Average_Consumption",
+              "queryRef": "Energy Consumption.Average Consumption per Building",
+              "nativeQueryRef": "Average Consumption per Building",
               "displayName": "Average Consumption",
               "active": true
             }
@@ -59,14 +59,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "EUI"
+                  "Property": "Energy Use Intensity (EUI)"
                 }
               },
-              "queryRef": "fact_energy_hourly.EUI",
-              "nativeQueryRef": "EUI",
+              "queryRef": "Energy Consumption.Energy Use Intensity (EUI)",
+              "nativeQueryRef": "Energy Use Intensity (EUI)",
               "displayName": "EUI"
             },
             {
@@ -74,14 +74,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Total_Buildings"
+                  "Property": "Total Buildings"
                 }
               },
-              "queryRef": "fact_energy_hourly.Total_Buildings",
-              "nativeQueryRef": "Total_Buildings",
+              "queryRef": "Energy Consumption.Total Buildings",
+              "nativeQueryRef": "Total Buildings",
               "displayName": "Total Buildings"
             },
             {
@@ -89,14 +89,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Missing_Floor_Count_%"
+                  "Property": "Missing Floor Count %"
                 }
               },
-              "queryRef": "fact_energy_hourly.Missing_Floor_Count_%",
-              "nativeQueryRef": "Missing_Floor_Count_%",
+              "queryRef": "Energy Consumption.Missing Floor Count %",
+              "nativeQueryRef": "Missing Floor Count %",
               "displayName": "Missing Floor Count (%)"
             }
           ]

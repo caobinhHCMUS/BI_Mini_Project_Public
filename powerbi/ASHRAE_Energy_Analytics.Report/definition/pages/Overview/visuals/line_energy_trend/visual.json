@@ -21,7 +21,7 @@
                     "Hierarchy": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "dim_date"
+                          "Entity": "Date"
                         }
                       },
                       "Hierarchy": "Date Hierarchy"
@@ -30,7 +30,7 @@
                   "Level": "Year"
                 }
               },
-              "queryRef": "dim_date.Date Hierarchy.Year",
+              "queryRef": "Date.Date Hierarchy.Year",
               "active": false
             },
             {
@@ -40,7 +40,7 @@
                     "Hierarchy": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "dim_date"
+                          "Entity": "Date"
                         }
                       },
                       "Hierarchy": "Date Hierarchy"
@@ -49,7 +49,7 @@
                   "Level": "Quarter"
                 }
               },
-              "queryRef": "dim_date.Date Hierarchy.Quarter",
+              "queryRef": "Date.Date Hierarchy.Quarter",
               "active": false
             },
             {
@@ -59,7 +59,7 @@
                     "Hierarchy": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "dim_date"
+                          "Entity": "Date"
                         }
                       },
                       "Hierarchy": "Date Hierarchy"
@@ -68,7 +68,7 @@
                   "Level": "Month"
                 }
               },
-              "queryRef": "dim_date.Date Hierarchy.Month",
+              "queryRef": "Date.Date Hierarchy.Month",
               "active": false
             },
             {
@@ -78,7 +78,7 @@
                     "Hierarchy": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "dim_date"
+                          "Entity": "Date"
                         }
                       },
                       "Hierarchy": "Date Hierarchy"
@@ -87,7 +87,7 @@
                   "Level": "Date"
                 }
               },
-              "queryRef": "dim_date.Date Hierarchy.Date",
+              "queryRef": "Date.Date Hierarchy.Date",
               "active": true
             }
           ]
@@ -99,13 +99,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Total_Energy"
+                  "Property": "Total Energy"
                 }
               },
-              "queryRef": "fact_energy_hourly.Total_Energy"
+              "queryRef": "Energy Consumption.Total Energy"
             }
           ]
         }

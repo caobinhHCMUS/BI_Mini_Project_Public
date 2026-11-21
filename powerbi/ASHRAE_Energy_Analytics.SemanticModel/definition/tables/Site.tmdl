@@ -1,0 +1,35 @@
+table Site
+	lineageTag: 4a030000-0000-4000-8000-000000000001
+
+	/// Surrogate key of the campus/site dimension (hidden from Report View and Q&A).
+	column 'Site Key'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 4a030000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: site_key
+
+	/// Numeric site identifier (0 to 15; hidden from Q&A so AI never sums site IDs; use Site Name for display).
+	column 'Site ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a030000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: site_id
+
+	/// Human-readable categorical campus/site label (e.g., "Site 0" through "Site 15") for Q&A, slicers, and Explain By.
+	column 'Site Name' = "Site " & Site[Site ID]
+		dataType: string
+		lineageTag: 4a030000-0000-4000-8000-000000000103
+		summarizeBy: none
+
+	partition Site = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					dds_dim_site = Source{[Schema="dds",Item="dim_site"]}[Data]
+				in
+					dds_dim_site

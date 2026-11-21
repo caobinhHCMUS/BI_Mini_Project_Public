@@ -19,13 +19,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_temperature_band"
+                      "Entity": "Temperature"
                     }
                   },
-                  "Property": "band_label"
+                  "Property": "Temperature Band"
                 }
               },
-              "queryRef": "dim_temperature_band.band_label",
+              "queryRef": "Temperature.Temperature Band",
               "active": true
             }
           ]
@@ -42,7 +42,7 @@
                 "From": [
                   {
                     "Name": "d",
-                    "Entity": "dim_temperature_band",
+                    "Entity": "Temperature",
                     "Type": 0
                   }
                 ],
@@ -58,7 +58,7 @@
                                   "Source": "d"
                                 }
                               },
-                              "Property": "band_label"
+                              "Property": "Temperature Band"
                             }
                           }
                         ],
@@ -91,10 +91,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_temperature_band"
+                "Entity": "Temperature"
               }
             },
-            "Property": "band_label"
+            "Property": "Temperature Band"
           }
         },
         "type": "Categorical"

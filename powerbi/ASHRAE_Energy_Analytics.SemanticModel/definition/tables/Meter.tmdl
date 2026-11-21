@@ -1,0 +1,45 @@
+table Meter
+	lineageTag: 4a040000-0000-4000-8000-000000000001
+
+	/// Surrogate key of the energy meter dimension (hidden from Report View and Q&A).
+	column 'Meter Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 4a040000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: meter_key
+
+	/// Technical numeric meter code (0=Electricity, 1=Chilled water, 2=Steam, 3=Hot water; hidden from Q&A).
+	column 'Meter Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a040000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: meter_code
+
+	/// Human-readable energy meter category (Electricity, Chilled water, Steam, Hot water).
+	column 'Meter Type'
+		dataType: string
+		lineageTag: 4a040000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: meter_name
+
+	/// Technical unit conversion rule metadata (hidden from Q&A to prevent NLP noise).
+	column 'Unit Conversion Note'
+		dataType: string
+		isHidden
+		lineageTag: 4a040000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: raw_unit_rule
+
+	partition Meter = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					dds_dim_meter = Source{[Schema="dds",Item="dim_meter"]}[Data]
+				in
+					dds_dim_meter

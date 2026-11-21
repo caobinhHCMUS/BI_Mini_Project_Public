@@ -19,14 +19,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_site"
+                      "Entity": "Site"
                     }
                   },
-                  "Property": "site_id"
+                  "Property": "Site ID"
                 }
               },
-              "queryRef": "dim_site.site_id",
-              "nativeQueryRef": "site_id",
+              "queryRef": "Site.Site ID",
+              "nativeQueryRef": "Site ID",
               "displayName": "Site",
               "active": true
             }
@@ -64,10 +64,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_site"
+                "Entity": "Site"
               }
             },
-            "Property": "site_id"
+            "Property": "Site ID"
           }
         },
         "type": "Categorical"

@@ -21,7 +21,7 @@
                     "Hierarchy": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "dim_building"
+                          "Entity": "Building"
                         }
                       },
                       "Hierarchy": "Building Hierarchy"
@@ -30,7 +30,7 @@
                   "Level": "Building ID"
                 }
               },
-              "queryRef": "dim_building.Building Hierarchy.Building ID",
+              "queryRef": "Building.Building Hierarchy.Building ID",
               "nativeQueryRef": "Building ID",
               "displayName": "Building ID",
               "active": true
@@ -44,14 +44,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "EUI"
+                  "Property": "Energy Use Intensity (EUI)"
                 }
               },
-              "queryRef": "fact_energy_hourly.EUI",
-              "nativeQueryRef": "EUI",
+              "queryRef": "Energy Consumption.Energy Use Intensity (EUI)",
+              "nativeQueryRef": "Energy Use Intensity (EUI)",
               "displayName": "EUI",
               "active": true
             }
@@ -64,14 +64,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Building_EUI_Rank"
+                  "Property": "Building EUI Rank"
                 }
               },
-              "queryRef": "fact_energy_hourly.Building_EUI_Rank",
-              "nativeQueryRef": "Building_EUI_Rank",
+              "queryRef": "Energy Consumption.Building EUI Rank",
+              "nativeQueryRef": "Building EUI Rank",
               "displayName": "Rank"
             },
             {
@@ -79,14 +79,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Selected_Primary_Use"
+                  "Property": "Selected Building Type"
                 }
               },
-              "queryRef": "fact_energy_hourly.Selected_Primary_Use",
-              "nativeQueryRef": "Selected_Primary_Use",
+              "queryRef": "Energy Consumption.Selected Building Type",
+              "nativeQueryRef": "Selected Building Type",
               "displayName": "Primary Use"
             },
             {
@@ -94,14 +94,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Total_Energy"
+                  "Property": "Total Energy"
                 }
               },
-              "queryRef": "fact_energy_hourly.Total_Energy",
-              "nativeQueryRef": "Total_Energy",
+              "queryRef": "Energy Consumption.Total Energy",
+              "nativeQueryRef": "Total Energy",
               "displayName": "Total Energy"
             },
             {
@@ -109,14 +109,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Building_Area_SqFt"
+                  "Property": "Building Area Measure (sq ft)"
                 }
               },
-              "queryRef": "fact_energy_hourly.Building_Area_SqFt",
-              "nativeQueryRef": "Building_Area_SqFt",
+              "queryRef": "Energy Consumption.Building Area Measure (sq ft)",
+              "nativeQueryRef": "Building Area Measure (sq ft)",
               "displayName": "Square Feet"
             }
           ]

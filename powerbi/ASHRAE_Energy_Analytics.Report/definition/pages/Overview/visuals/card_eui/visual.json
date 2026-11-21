@@ -18,13 +18,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "EUI"
+                  "Property": "Energy Use Intensity (EUI)"
                 }
               },
-              "queryRef": "fact_energy_hourly.EUI"
+              "queryRef": "Energy Consumption.Energy Use Intensity (EUI)"
             }
           ]
         }

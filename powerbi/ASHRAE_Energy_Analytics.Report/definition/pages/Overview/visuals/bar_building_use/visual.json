@@ -21,16 +21,16 @@
                     "Hierarchy": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "dim_building"
+                          "Entity": "Building"
                         }
                       },
                       "Hierarchy": "Building Hierarchy"
                     }
                   },
-                  "Level": "Primary Use"
+                  "Level": "Building Type"
                 }
               },
-              "queryRef": "dim_building.Building Hierarchy.Primary Use",
+              "queryRef": "Building.Building Hierarchy.Building Type",
               "active": true
             },
             {
@@ -40,7 +40,7 @@
                     "Hierarchy": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "dim_building"
+                          "Entity": "Building"
                         }
                       },
                       "Hierarchy": "Building Hierarchy"
@@ -49,7 +49,7 @@
                   "Level": "Building ID"
                 }
               },
-              "queryRef": "dim_building.Building Hierarchy.Building ID",
+              "queryRef": "Building.Building Hierarchy.Building ID",
               "active": false
             }
           ]
@@ -61,13 +61,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Total_Energy"
+                  "Property": "Total Energy"
                 }
               },
-              "queryRef": "fact_energy_hourly.Total_Energy"
+              "queryRef": "Energy Consumption.Total Energy"
             }
           ]
         }

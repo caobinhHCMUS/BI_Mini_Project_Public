@@ -19,14 +19,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Dashboard_Page2_Title"
+                  "Property": "Dashboard Page 2 Title"
                 }
               },
-              "queryRef": "fact_energy_hourly.Dashboard_Page2_Title",
-              "nativeQueryRef": "Dashboard_Page2_Title",
+              "queryRef": "Energy Consumption.Dashboard Page 2 Title",
+              "nativeQueryRef": "Dashboard Page 2 Title",
               "displayName": "Facility & Operational Profiling",
               "active": true
             }

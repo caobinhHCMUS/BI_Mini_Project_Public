@@ -19,14 +19,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Total_Buildings"
+                  "Property": "Total Buildings"
                 }
               },
-              "queryRef": "fact_energy_hourly.Total_Buildings",
-              "nativeQueryRef": "Total_Buildings",
+              "queryRef": "Energy Consumption.Total Buildings",
+              "nativeQueryRef": "Total Buildings",
               "displayName": "Total Buildings",
               "active": true
             }

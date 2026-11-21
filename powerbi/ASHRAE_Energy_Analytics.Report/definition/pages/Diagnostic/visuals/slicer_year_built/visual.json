@@ -19,14 +19,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_building"
+                      "Entity": "Building"
                     }
                   },
-                  "Property": "year_built"
+                  "Property": "Year Built"
                 }
               },
-              "queryRef": "dim_building.year_built",
-              "nativeQueryRef": "year_built",
+              "queryRef": "Building.Year Built",
+              "nativeQueryRef": "Year Built",
               "displayName": "Year Built",
               "active": true
             }

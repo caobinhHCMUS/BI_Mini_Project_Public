@@ -1,36 +1,35 @@
 relationship 3c1e7100-4a8e-4e11-9b10-000000000001
-	fromColumn: fact_energy_hourly.date_key
-	toColumn: dim_date.date_key
+	fromColumn: 'Energy Consumption'.'Date Key'
+	toColumn: Date.'Date Key'
 
 relationship 3c1e7100-4a8e-4e11-9b10-000000000002
-	fromColumn: fact_energy_hourly.hour_key
-	toColumn: dim_hour.hour_key
+	fromColumn: 'Energy Consumption'.'Hour Key'
+	toColumn: Hour.'Hour Key'
 
 relationship 3c1e7100-4a8e-4e11-9b10-000000000003
-	fromColumn: fact_energy_hourly.building_key
-	toColumn: dim_building.building_key
+	fromColumn: 'Energy Consumption'.'Building Key'
+	toColumn: Building.'Building Key'
 
 relationship 3c1e7100-4a8e-4e11-9b10-000000000004
-	fromColumn: fact_energy_hourly.site_key
-	toColumn: dim_site.site_key
+	fromColumn: 'Energy Consumption'.'Site Key'
+	toColumn: Site.'Site Key'
 
 relationship 3c1e7100-4a8e-4e11-9b10-000000000005
-	fromColumn: fact_energy_hourly.meter_key
-	toColumn: dim_meter.meter_key
+	fromColumn: 'Energy Consumption'.'Meter Key'
+	toColumn: Meter.'Meter Key'
 
 relationship 3c1e7100-4a8e-4e11-9b10-000000000006
-	fromColumn: fact_energy_hourly.temp_band_key
-	toColumn: dim_temperature_band.temp_band_key
+	fromColumn: 'Energy Consumption'.'Temperature Band Key'
+	toColumn: Temperature.'Temperature Band Key'
 
 relationship 3c1e7100-4a8e-4e11-9b10-000000000007
-	fromColumn: fact_weather_hourly.date_key
-	toColumn: dim_date.date_key
+	fromColumn: Weather.'Date Key'
+	toColumn: Date.'Date Key'
 
 relationship 3c1e7100-4a8e-4e11-9b10-000000000008
-	fromColumn: fact_weather_hourly.hour_key
-	toColumn: dim_hour.hour_key
+	fromColumn: Weather.'Hour Key'
+	toColumn: Hour.'Hour Key'
 
 relationship 3c1e7100-4a8e-4e11-9b10-000000000009
-	fromColumn: fact_weather_hourly.site_key
-	toColumn: dim_site.site_key
-
+	fromColumn: Weather.'Site Key'
+	toColumn: Site.'Site Key'

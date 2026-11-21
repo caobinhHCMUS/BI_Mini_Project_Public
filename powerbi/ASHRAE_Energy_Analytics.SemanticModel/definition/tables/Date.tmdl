@@ -1,0 +1,120 @@
+table Date
+	lineageTag: 4a010000-0000-4000-8000-000000000001
+	dataCategory: Time
+
+	/// Surrogate integer key in YYYYMMDD format (hidden from Report View and Q&A).
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a010000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: date_key
+
+	/// Calendar date (marked as Date Table key for Time Intelligence and Anomaly Detection).
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 4a010000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Day of the month (1 to 31).
+	column 'Day of Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a010000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	/// Numeric calendar month (1 to 12).
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a010000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: month_number
+
+	/// Calendar quarter number (1 to 4).
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a010000-0000-4000-8000-000000000105
+		summarizeBy: none
+		sourceColumn: quarter_number
+
+	/// Four-digit calendar year.
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a010000-0000-4000-8000-000000000106
+		summarizeBy: none
+		sourceColumn: year_number
+
+	/// Numeric day of week used internally to sort Day Name chronologically (hidden from Q&A).
+	column 'Day of Week Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a010000-0000-4000-8000-000000000107
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	/// Weekday name (Monday through Sunday), sorted chronologically.
+	column 'Day Name'
+		dataType: string
+		lineageTag: 4a010000-0000-4000-8000-000000000108
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: 'Day of Week Number'
+
+	/// Full English month name (e.g., January, February), sorted chronologically by Month Number.
+	column 'Month Name' = FORMAT('Date'[Date], "MMMM")
+		dataType: string
+		lineageTag: 4a010000-0000-4000-8000-000000000109
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+	/// Chronological Year-Month label (YYYY-MM) for monthly trends and LLM JSON summaries.
+	column 'Year-Month' = FORMAT('Date'[Date], "yyyy-MM")
+		dataType: string
+		lineageTag: 4a010000-0000-4000-8000-000000000110
+		summarizeBy: none
+
+	/// Distinguishes Weekday vs Weekend for Q&A and Anomaly Explain By analysis.
+	column 'Day Type' = IF('Date'[Day Name] IN {"Saturday", "Sunday"}, "Weekend", "Weekday")
+		dataType: string
+		lineageTag: 4a010000-0000-4000-8000-000000000111
+		summarizeBy: none
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 4a010000-0000-4000-8000-000000000201
+
+		level Year
+			lineageTag: 4a010000-0000-4000-8000-000000000202
+			column: Year
+
+		level Quarter
+			lineageTag: 4a010000-0000-4000-8000-000000000203
+			column: Quarter
+
+		level Month
+			lineageTag: 4a010000-0000-4000-8000-000000000204
+			column: 'Month Name'
+
+		level Date
+			lineageTag: 4a010000-0000-4000-8000-000000000205
+			column: Date
+
+	partition Date = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					dds_dim_date = Source{[Schema="dds",Item="dim_date"]}[Data],
+					TypedDate = Table.TransformColumnTypes(dds_dim_date, {{"full_date", type date}})
+				in
+					TypedDate

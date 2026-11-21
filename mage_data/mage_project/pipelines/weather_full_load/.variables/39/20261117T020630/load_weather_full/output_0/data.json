@@ -1,0 +1,1 @@
+{"context.run_id": "ad9535f8-69d6-48a8-9dcd-b9f57520d74f", "context.pipeline_name": "weather_full_load", "context.load_type": "full", "context.cet": "datetime.datetime", "batch_list": [{"batch_file": "/home/src/data/weather_batches/_full/ad9535f8-69d6-48a8-9dcd-b9f57520d74f/weather_full_00001.csv"}]}

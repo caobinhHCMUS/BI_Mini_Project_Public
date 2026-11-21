@@ -8,18 +8,17 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["SqlServerHost","SqlDatabaseName","dim_date","dim_hour","dim_site","dim_meter","dim_temperature_band","dim_building","fact_energy_hourly","fact_weather_hourly"]
+annotation PBI_QueryOrder = ["SqlServerHost","SqlDatabaseName","Date","Hour","Site","Meter","Temperature","Building","Energy Consumption","Weather"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table dim_date
-ref table dim_hour
-ref table dim_site
-ref table dim_meter
-ref table dim_temperature_band
-ref table dim_building
-ref table fact_energy_hourly
-ref table fact_weather_hourly
+ref table Date
+ref table Hour
+ref table Site
+ref table Meter
+ref table Temperature
+ref table Building
+ref table 'Energy Consumption'
+ref table Weather
 
 ref cultureInfo en-US
-

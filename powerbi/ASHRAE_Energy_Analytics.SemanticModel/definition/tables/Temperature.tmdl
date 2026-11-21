@@ -1,0 +1,47 @@
+table Temperature
+	lineageTag: 4a050000-0000-4000-8000-000000000001
+
+	/// Surrogate key of the temperature band dimension (hidden from Report View and Q&A; used to sort Temperature Band).
+	column 'Temperature Band Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 4a050000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: temp_band_key
+
+	/// Ambient outdoor temperature category linked directly to hourly energy readings (ideal for Q&A and Anomaly Explain By).
+	column 'Temperature Band'
+		dataType: string
+		lineageTag: 4a050000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: band_label
+		sortByColumn: 'Temperature Band Key'
+
+	/// Lower Celsius threshold of the temperature band (hidden from Q&A to avoid confusion with actual Air Temperature).
+	column 'Min Temperature Bound (°C)'
+		dataType: double
+		isHidden
+		formatString: #,##0.0
+		lineageTag: 4a050000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: lower_c
+
+	/// Upper Celsius threshold of the temperature band (hidden from Q&A to avoid confusion with actual Air Temperature).
+	column 'Max Temperature Bound (°C)'
+		dataType: double
+		isHidden
+		formatString: #,##0.0
+		lineageTag: 4a050000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: upper_c
+
+	partition Temperature = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					dds_dim_temperature_band = Source{[Schema="dds",Item="dim_temperature_band"]}[Data]
+				in
+					dds_dim_temperature_band

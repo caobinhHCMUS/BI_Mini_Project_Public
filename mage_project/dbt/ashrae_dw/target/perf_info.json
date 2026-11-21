@@ -1,0 +1,68 @@
+{
+    "path_count": 181,
+    "parsed_path_count": 181,
+    "static_analysis_path_count": 15,
+    "static_analysis_parsed_path_count": 9,
+    "is_partial_parse_enabled": true,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 2.2081134339996424,
+    "load_macros_elapsed": 3.905257260000326,
+    "parse_project_elapsed": 3.333192833000794,
+    "patch_sources_elapsed": 0.020770095999978366,
+    "process_manifest_elapsed": 0.1360930869996082,
+    "load_all_elapsed": 10.633061665000241,
+    "projects": [
+        {
+            "project_name": "ashrae_dw",
+            "elapsed": 3.2704089420003584,
+            "parsers": [
+                {
+                    "parser": "model",
+                    "elapsed": 1.2696408800002246,
+                    "parsed_path_count": 15
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.48599288200057345,
+                    "parsed_path_count": 2
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 1.4862081089995627,
+                    "parsed_path_count": 2
+                }
+            ],
+            "parsed_path_count": 19
+        },
+        {
+            "project_name": "dbt_sqlserver",
+            "elapsed": 0.024407310000242433,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.00046212399956857553,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
+        },
+        {
+            "project_name": "dbt_fabric",
+            "elapsed": 0.01575377200060757,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0.02143285999954969,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.0009121100001721061,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
+        }
+    ]
+}

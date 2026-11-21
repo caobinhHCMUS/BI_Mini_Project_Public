@@ -19,14 +19,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_energy_hourly"
+                      "Entity": "Energy Consumption"
                     }
                   },
-                  "Property": "Overall_EUI"
+                  "Property": "Overall EUI"
                 }
               },
-              "queryRef": "fact_energy_hourly.Overall_EUI",
-              "nativeQueryRef": "Overall_EUI",
+              "queryRef": "Energy Consumption.Overall EUI",
+              "nativeQueryRef": "Overall EUI",
               "displayName": "Overall EUI (kWh eq/sq ft)",
               "active": true
             }

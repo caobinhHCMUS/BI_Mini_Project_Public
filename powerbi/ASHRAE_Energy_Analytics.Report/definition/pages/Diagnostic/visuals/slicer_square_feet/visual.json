@@ -19,14 +19,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_building"
+                      "Entity": "Building"
                     }
                   },
-                  "Property": "square_feet"
+                  "Property": "Building Area (sq ft)"
                 }
               },
-              "queryRef": "dim_building.square_feet",
-              "nativeQueryRef": "square_feet",
+              "queryRef": "Building.Building Area (sq ft)",
+              "nativeQueryRef": "Building Area (sq ft)",
               "displayName": "Building Area (sq ft)",
               "active": true
             }
