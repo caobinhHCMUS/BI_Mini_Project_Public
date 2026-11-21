@@ -1,0 +1,138 @@
+table Weather
+	lineageTag: 4a080000-0000-4000-8000-000000000001
+
+	/// Mean outdoor air temperature in degrees Celsius.
+	measure 'Average Air Temperature' = AVERAGE(Weather[Air Temperature (°C)])
+		formatString: #,##0.0
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a080000-0000-4000-8000-000000000201
+
+	/// Mean outdoor wind speed in meters per second.
+	measure 'Average Wind Speed' = AVERAGE(Weather[Wind Speed (m/s)])
+		formatString: #,##0.0
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a080000-0000-4000-8000-000000000202
+
+	/// Peak outdoor air temperature (°C) recorded in the selected period or site.
+	measure 'Max Air Temperature' = MAX(Weather[Air Temperature (°C)])
+		formatString: #,##0.0
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a080000-0000-4000-8000-000000000203
+
+	/// Minimum outdoor air temperature (°C) recorded in the selected period or site (useful for cold-snap heating spike diagnostics).
+	measure 'Min Air Temperature' = MIN(Weather[Air Temperature (°C)])
+		formatString: #,##0.0
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a080000-0000-4000-8000-000000000204
+
+	column 'Weather Fact Key'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 4a080000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: weather_fact_key
+
+	column 'Weather Business Key'
+		dataType: string
+		isHidden
+		lineageTag: 4a080000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: weather_business_key
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a080000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column 'Hour Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a080000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: hour_key
+
+	column 'Site Key'
+		dataType: string
+		isHidden
+		lineageTag: 4a080000-0000-4000-8000-000000000105
+		summarizeBy: none
+		sourceColumn: site_key
+
+	/// Ambient air temperature in degrees Celsius.
+	column 'Air Temperature (°C)'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000106
+		summarizeBy: average
+		sourceColumn: air_temperature_c
+
+	/// Dew point temperature in degrees Celsius.
+	column 'Dew Point Temperature (°C)'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000107
+		summarizeBy: average
+		sourceColumn: dew_temperature_c
+
+	/// Sea-level atmospheric pressure in hectopascals (hPa).
+	column 'Sea Level Pressure (hPa)'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000108
+		summarizeBy: average
+		sourceColumn: sea_level_pressure
+
+	/// Wind speed in meters per second (m/s).
+	column 'Wind Speed (m/s)'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000109
+		summarizeBy: average
+		sourceColumn: wind_speed
+
+	/// Compass wind direction in degrees (0 to 360).
+	column 'Wind Direction (°)'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000110
+		summarizeBy: average
+		sourceColumn: wind_direction
+
+	/// Portion of the sky covered in clouds (oktas).
+	column 'Cloud Coverage (oktas)'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000111
+		summarizeBy: average
+		sourceColumn: cloud_coverage
+
+	/// Hourly precipitation depth in millimeters (mm).
+	column 'Hourly Precipitation (mm)'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4a080000-0000-4000-8000-000000000112
+		summarizeBy: average
+		sourceColumn: precip_depth_1_hr
+
+	/// Internal observation counter (hidden from Report View and Q&A).
+	column 'Weather Observation Count'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 4a080000-0000-4000-8000-000000000113
+		summarizeBy: sum
+		sourceColumn: weather_observation_count
+
+	partition Weather = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					dds_fact_weather_hourly = Source{[Schema="dds",Item="fact_weather_hourly"]}[Data]
+				in
+					dds_fact_weather_hourly

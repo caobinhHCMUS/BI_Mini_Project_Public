@@ -1,0 +1,337 @@
+// ============================================================================
+// ASHRAE Energy Analytics - Power BI DAX Measures (AI & Q&A Optimized Model)
+// Mapped to SQL Server DDS schema (database: bi_warehouse, schema: dds)
+// Table names refactored from technical dbt names -> natural language names:
+//   dim_building         -> Building
+//   dim_date             -> Date
+//   dim_hour             -> Hour
+//   dim_meter            -> Meter
+//   dim_site             -> Site
+//   dim_temperature_band -> Temperature
+//   fact_energy_hourly   -> 'Energy Consumption'
+//   fact_weather_hourly  -> Weather
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. Base Measures (Table: 'Energy Consumption')
+// ----------------------------------------------------------------------------
+
+// Total energy consumption across active filter context (Format: #,##0.00)
+Total Energy =
+SUM('Energy Consumption'[Raw Energy Reading])
+
+// Count of distinct buildings with recorded energy consumption (Format: #,##0)
+Total Buildings =
+DISTINCTCOUNT('Energy Consumption'[Building Key])
+
+// Total hourly meter observations in active filter context (Format: #,##0)
+Total Readings =
+COUNTROWS('Energy Consumption')
+
+
+// ----------------------------------------------------------------------------
+// 2. Building & Meter Analysis (Table: 'Energy Consumption')
+// ----------------------------------------------------------------------------
+
+// Electricity consumption (Meter Type 0 / Electricity) (Format: #,##0.00)
+Electricity Consumption =
+CALCULATE([Total Energy], Meter[Meter Code] = 0)
+
+// Chilled water cooling consumption (Meter Type 1 / Chilled water) (Format: #,##0.00)
+Chilled Water Consumption =
+CALCULATE([Total Energy], Meter[Meter Code] = 1)
+
+// Steam heating consumption (Meter Type 2 / Steam) (Format: #,##0.00)
+Steam Consumption =
+CALCULATE([Total Energy], Meter[Meter Code] = 2)
+
+// Hot water heating consumption (Meter Type 3 / Hot water) (Format: #,##0.00)
+Hot Water Consumption =
+CALCULATE([Total Energy], Meter[Meter Code] = 3)
+
+// Energy Use Intensity (EUI = Total Energy / Total Floor Area) (Format: #,##0.0000)
+Energy Use Intensity (EUI) =
+DIVIDE(
+    [Total Energy],
+    CALCULATE(
+        SUM(Building[Building Area (sq ft)]),
+        CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+    )
+)
+
+// Benchmark Overall EUI across selected buildings (Format: #,##0.0000)
+Overall EUI =
+CALCULATE(
+    [Energy Use Intensity (EUI)],
+    ALLSELECTED(Building)
+)
+
+// Total floor area (sq ft) of active buildings (Format: #,##0)
+Total Floor Area =
+CALCULATE(
+    SUM(Building[Building Area (sq ft)]),
+    CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+)
+
+// Average energy consumption per active building (Format: #,##0.00)
+Average Consumption per Building =
+DIVIDE([Total Energy], [Total Buildings])
+
+// Dense EUI rank per building (supports both Building ID and Building Name) (Format: #,##0)
+Building EUI Rank =
+IF(
+    ISINSCOPE(Building[Building ID]),
+    RANKX(
+        ALLSELECTED(Building[Building ID]),
+        [Energy Use Intensity (EUI)],
+        ,
+        DESC,
+        Dense
+    ),
+    IF(
+        ISINSCOPE(Building[Building Name]),
+        RANKX(
+            ALLSELECTED(Building[Building Name]),
+            [Energy Use Intensity (EUI)],
+            ,
+            DESC,
+            Dense
+        )
+    )
+)
+
+// Outlier flag (1 = EUI > Mean + 2 * StdDev) (Format: 0)
+Outlier Building Flag =
+VAR CurrentEUI = [Energy Use Intensity (EUI)]
+VAR AvgEUI =
+    AVERAGEX(
+        ALLSELECTED(Building[Building ID]),
+        [Energy Use Intensity (EUI)]
+    )
+VAR StdDevEUI =
+    STDEVX.P(
+        ALLSELECTED(Building[Building ID]),
+        [Energy Use Intensity (EUI)]
+    )
+RETURN
+    IF(
+        NOT ISBLANK(CurrentEUI) && CurrentEUI > AvgEUI + 2 * StdDevEUI,
+        1,
+        0
+    )
+
+
+// ----------------------------------------------------------------------------
+// 3. Time Intelligence (Table: 'Energy Consumption')
+// Requires Date table marked as Date Table (Date[Date]).
+// ----------------------------------------------------------------------------
+
+// Total energy consumption in the previous month (Format: #,##0.00)
+Energy Last Month =
+CALCULATE([Total Energy], DATEADD('Date'[Date], -1, MONTH))
+
+// Month-over-Month percentage growth (Format: 0.00%)
+MoM Growth % =
+DIVIDE([Total Energy] - [Energy Last Month], [Energy Last Month])
+
+
+// ----------------------------------------------------------------------------
+// 4. Ratios & Data Quality (Table: 'Energy Consumption')
+// ----------------------------------------------------------------------------
+
+// Share (%) of selected buildings over total energy across all buildings (Format: 0.00%)
+% of Total Energy =
+DIVIDE(
+    [Total Energy],
+    CALCULATE([Total Energy], REMOVEFILTERS(Building))
+)
+
+// Count of zero meter readings (outage / downtime indicator) (Format: #,##0)
+Zero Reading Count =
+CALCULATE(
+    COUNTROWS('Energy Consumption'),
+    'Energy Consumption'[Zero Reading Flag] = 1
+)
+
+// Percentage of active buildings with valid floor count (Format: 0.0%)
+Floor Data Valid % =
+VAR ValidBuildings =
+    CALCULATE(
+        DISTINCTCOUNT(Building[Building Key]),
+        Building[Floor Count Missing Flag] = 0,
+        CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+    )
+VAR AllBuildings =
+    CALCULATE(
+        DISTINCTCOUNT(Building[Building Key]),
+        CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+    )
+RETURN
+    DIVIDE(ValidBuildings, AllBuildings, 0)
+
+// Percentage of active buildings missing floor count (Format: 0.0%)
+Missing Floor Count % =
+VAR MissingBuildings =
+    CALCULATE(
+        DISTINCTCOUNT(Building[Building Key]),
+        Building[Floor Count Missing Flag] = 1,
+        CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+    )
+VAR AllBuildings =
+    CALCULATE(
+        DISTINCTCOUNT(Building[Building Key]),
+        CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+    )
+RETURN
+    DIVIDE(MissingBuildings, AllBuildings, 0)
+
+
+// ----------------------------------------------------------------------------
+// 5. Weather Analysis (Table: Weather)
+// ----------------------------------------------------------------------------
+
+// Mean outdoor air temperature in °C (Format: #,##0.0)
+Average Air Temperature =
+AVERAGE(Weather[Air Temperature (°C)])
+
+// Mean outdoor wind speed in m/s (Format: #,##0.0)
+Average Wind Speed =
+AVERAGE(Weather[Wind Speed (m/s)])
+
+// Maximum outdoor air temperature in °C (Format: #,##0.0)
+Max Air Temperature =
+MAX(Weather[Air Temperature (°C)])
+
+// Minimum outdoor air temperature in °C (Format: #,##0.0)
+Min Air Temperature =
+MIN(Weather[Air Temperature (°C)])
+
+// Mean hourly energy consumption (Format: #,##0.00)
+Average Hourly Energy =
+AVERAGE('Energy Consumption'[Raw Energy Reading])
+
+// Pearson correlation coefficient between hourly energy consumption and wind speed (Format: #,##0.000)
+Correlation Energy vs Wind Speed =
+VAR DayTable =
+    ADDCOLUMNS(
+        SUMMARIZE('Date', 'Date'[Date]),
+        "EnergyVal", [Total Energy],
+        "WeatherVal", CALCULATE(AVERAGE(Weather[Wind Speed (m/s)]))
+    )
+VAR CleanTable =
+    FILTER(
+        DayTable,
+        NOT ISBLANK([EnergyVal]) &&
+        NOT ISBLANK([WeatherVal])
+    )
+VAR N = COUNTROWS(CleanTable)
+VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+VAR Covariance =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+    )
+VAR VarX =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+    )
+VAR VarY =
+    SUMX(
+        CleanTable,
+        ([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+    )
+VAR Denom = SQRT(VarX * VarY)
+RETURN
+    IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+
+// Pearson correlation coefficient between hourly energy consumption and cloud coverage (Format: #,##0.000)
+Correlation Energy vs Cloud Coverage =
+VAR DayTable =
+    ADDCOLUMNS(
+        SUMMARIZE('Date', 'Date'[Date]),
+        "EnergyVal", [Total Energy],
+        "WeatherVal", CALCULATE(AVERAGE(Weather[Cloud Coverage (oktas)]))
+    )
+VAR CleanTable =
+    FILTER(
+        DayTable,
+        NOT ISBLANK([EnergyVal]) &&
+        NOT ISBLANK([WeatherVal])
+    )
+VAR N = COUNTROWS(CleanTable)
+VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+VAR Covariance =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+    )
+VAR VarX =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+    )
+VAR VarY =
+    SUMX(
+        CleanTable,
+        ([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+    )
+VAR Denom = SQRT(VarX * VarY)
+RETURN
+    IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+
+// Pearson correlation coefficient between hourly energy consumption and outdoor air temperature (Format: #,##0.000)
+Correlation Energy vs Temperature =
+VAR DayTable =
+    ADDCOLUMNS(
+        SUMMARIZE('Date', 'Date'[Date]),
+        "EnergyVal", [Total Energy],
+        "WeatherVal", CALCULATE(AVERAGE(Weather[Air Temperature (°C)]))
+    )
+VAR CleanTable =
+    FILTER(
+        DayTable,
+        NOT ISBLANK([EnergyVal]) &&
+        NOT ISBLANK([WeatherVal])
+    )
+VAR N = COUNTROWS(CleanTable)
+VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+VAR Covariance =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+    )
+VAR VarX =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+    )
+VAR VarY =
+    SUMX(
+        CleanTable,
+        ([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+    )
+VAR Denom = SQRT(VarX * VarY)
+RETURN
+    IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+
+// Wind speed sensitivity index for older Pre-1980 buildings (Format: #,##0.000)
+Older Buildings Wind Sensitivity =
+CALCULATE(
+    [Correlation Energy vs Wind Speed],
+    Building[Building Age Era] = "Pre-1980 (Older)"
+)
+
+
+// ----------------------------------------------------------------------------
+// 6. Helper / UI Label Measures (Hidden from Report View & Q&A via isHidden)
+// ----------------------------------------------------------------------------
+// - Building Area Measure (sq ft)
+// - Energy Per Building (legacy alias)
+// - Missing Floor Note
+// - Selected Site ID / Selected Building Type / Selected Year Built / Selected Floor Count
+// - Dashboard Page 2 Title / Dashboard Dataset Badge / Sidebar Title Label / Reset Filters Label
+// - AI Hub Page Title / AI Hub Badge / AI Smart Narrative Slot Label / AI LLM Slot Label

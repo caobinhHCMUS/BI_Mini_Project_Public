@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bar_by_floor_group",
+  "position": {
+    "x": 1156,
+    "y": 694,
+    "z": 5300,
+    "height": 138,
+    "width": 424
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Building"
+                    }
+                  },
+                  "Property": "Floor Count Group"
+                }
+              },
+              "queryRef": "Building.Floor Count Group",
+              "nativeQueryRef": "Floor Count Group",
+              "displayName": "By Floor Group",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Average Consumption per Building"
+                }
+              },
+              "queryRef": "Energy Consumption.Average Consumption per Building",
+              "nativeQueryRef": "Average Consumption per Building",
+              "displayName": "Average Consumption",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Energy Use Intensity (EUI)"
+                }
+              },
+              "queryRef": "Energy Consumption.Energy Use Intensity (EUI)",
+              "nativeQueryRef": "Energy Use Intensity (EUI)",
+              "displayName": "EUI"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Total Buildings"
+                }
+              },
+              "queryRef": "Energy Consumption.Total Buildings",
+              "nativeQueryRef": "Total Buildings",
+              "displayName": "Total Buildings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Missing Floor Count %"
+                }
+              },
+              "queryRef": "Energy Consumption.Missing Floor Count %",
+              "nativeQueryRef": "Missing Floor Count %",
+              "displayName": "Missing Floor Count (%)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "slicer_building_era",
+  "position": {
+    "x": 20,
+    "y": 276,
+    "z": 2200,
+    "height": 114,
+    "width": 256
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Building"
+                    }
+                  },
+                  "Property": "Building Age Era"
+                }
+              },
+              "queryRef": "Building.Building Age Era",
+              "nativeQueryRef": "Building Age Era",
+              "displayName": "Building Age Era (Pre-1980)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

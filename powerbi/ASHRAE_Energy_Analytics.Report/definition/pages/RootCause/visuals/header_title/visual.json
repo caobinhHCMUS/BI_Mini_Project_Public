@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "header_title",
+  "position": {
+    "x": 20,
+    "y": 16,
+    "z": 1000,
+    "height": 62,
+    "width": 1320
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Dashboard Page 3 Title"
+                }
+              },
+              "queryRef": "Energy Consumption.Dashboard Page 3 Title",
+              "nativeQueryRef": "Dashboard Page 3 Title",
+              "displayName": "Weather & Root Cause Analysis",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

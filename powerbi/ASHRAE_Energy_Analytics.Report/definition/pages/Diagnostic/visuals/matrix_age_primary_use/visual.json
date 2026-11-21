@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "matrix_age_primary_use",
+  "position": {
+    "x": 720,
+    "y": 548,
+    "z": 5100,
+    "height": 336,
+    "width": 420
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Building"
+                    }
+                  },
+                  "Property": "Building Age Group"
+                }
+              },
+              "queryRef": "Building.Building Age Group",
+              "nativeQueryRef": "Building Age Group",
+              "displayName": "Age Group",
+              "active": true
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Building"
+                    }
+                  },
+                  "Property": "Building Type"
+                }
+              },
+              "queryRef": "Building.Building Type",
+              "nativeQueryRef": "Building Type",
+              "displayName": "Primary Use",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Average Consumption per Building"
+                }
+              },
+              "queryRef": "Energy Consumption.Average Consumption per Building",
+              "nativeQueryRef": "Average Consumption per Building",
+              "displayName": "Average Consumption",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Energy Use Intensity (EUI)"
+                }
+              },
+              "queryRef": "Energy Consumption.Energy Use Intensity (EUI)",
+              "nativeQueryRef": "Energy Use Intensity (EUI)",
+              "displayName": "EUI",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Total Buildings"
+                }
+              },
+              "queryRef": "Energy Consumption.Total Buildings",
+              "nativeQueryRef": "Total Buildings",
+              "displayName": "Building Count",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

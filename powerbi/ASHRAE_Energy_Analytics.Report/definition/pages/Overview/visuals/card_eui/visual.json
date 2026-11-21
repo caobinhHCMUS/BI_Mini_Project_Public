@@ -1,0 +1,36 @@
+{
+  "name": "card_eui",
+  "position": {
+    "x": 640,
+    "y": 15,
+    "width": 290,
+    "height": 110,
+    "z": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Energy Use Intensity (EUI)"
+                }
+              },
+              "queryRef": "Energy Consumption.Energy Use Intensity (EUI)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json"
+}

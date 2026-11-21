@@ -1,0 +1,35 @@
+relationship 3c1e7100-4a8e-4e11-9b10-000000000001
+	fromColumn: 'Energy Consumption'.'Date Key'
+	toColumn: Date.'Date Key'
+
+relationship 3c1e7100-4a8e-4e11-9b10-000000000002
+	fromColumn: 'Energy Consumption'.'Hour Key'
+	toColumn: Hour.'Hour Key'
+
+relationship 3c1e7100-4a8e-4e11-9b10-000000000003
+	fromColumn: 'Energy Consumption'.'Building Key'
+	toColumn: Building.'Building Key'
+
+relationship 3c1e7100-4a8e-4e11-9b10-000000000004
+	fromColumn: 'Energy Consumption'.'Site Key'
+	toColumn: Site.'Site Key'
+
+relationship 3c1e7100-4a8e-4e11-9b10-000000000005
+	fromColumn: 'Energy Consumption'.'Meter Key'
+	toColumn: Meter.'Meter Key'
+
+relationship 3c1e7100-4a8e-4e11-9b10-000000000006
+	fromColumn: 'Energy Consumption'.'Temperature Band Key'
+	toColumn: Temperature.'Temperature Band Key'
+
+relationship 3c1e7100-4a8e-4e11-9b10-000000000007
+	fromColumn: Weather.'Date Key'
+	toColumn: Date.'Date Key'
+
+relationship 3c1e7100-4a8e-4e11-9b10-000000000008
+	fromColumn: Weather.'Hour Key'
+	toColumn: Hour.'Hour Key'
+
+relationship 3c1e7100-4a8e-4e11-9b10-000000000009
+	fromColumn: Weather.'Site Key'
+	toColumn: Site.'Site Key'

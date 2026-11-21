@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bar_building_use",
+  "position": {
+    "x": 20,
+    "y": 415,
+    "z": 7000,
+    "height": 285,
+    "width": 600
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Building"
+                        }
+                      },
+                      "Hierarchy": "Building Hierarchy"
+                    }
+                  },
+                  "Level": "Building Type"
+                }
+              },
+              "queryRef": "Building.Building Hierarchy.Building Type",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Building"
+                        }
+                      },
+                      "Hierarchy": "Building Hierarchy"
+                    }
+                  },
+                  "Level": "Building ID"
+                }
+              },
+              "queryRef": "Building.Building Hierarchy.Building ID",
+              "active": false
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Total Energy"
+                }
+              },
+              "queryRef": "Energy Consumption.Total Energy"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

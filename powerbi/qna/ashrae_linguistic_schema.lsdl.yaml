@@ -1,0 +1,168 @@
+# =============================================================================
+# ASHRAE Energy Analytics - Power BI Q&A Linguistic Schema (LSDL YAML)
+# =============================================================================
+# Cách dùng trong Power BI Desktop (Model View):
+#   1. Vào Model View -> tab Modeling -> Linguistic Schema -> Export linguistic schema
+#      (để kiểm tra/sao lưu schema hiện tại).
+#   2. Merge khối `Relationships` (hoặc Import trực tiếp file này nếu muốn áp dụng ngay
+#      bộ quy tắc ngữ nghĩa + điều kiện giá trị tiếng Việt & tiếng Anh).
+#   3. Hoặc mở Modeling -> Q&A Setup -> Teach Q&A để gán thủ công đúng các cụm từ dưới đây.
+#
+# Lưu ý: Toàn bộ Synonyms cấp Bảng / Cột / Measure ĐÃ được tích hợp sẵn trong
+# `ASHRAE_Energy_Analytics.SemanticModel/definition/cultures/en-US.tmdl`.
+# File LSDL YAML này bổ sung thêm Value-Level Conditional Phrasings (Noun/Adjective)
+# dạy Q&A hiểu giá trị cụ thể như:
+#   - "trường học" / "school" / "campus"  => Building[Building Type] = "Education"
+#   - "điện" / "meter type 0"             => Meter[Meter Type] = "Electricity"
+#   - "hơi nước" / "sưởi" / "meter 2"     => Meter[Meter Type] = "Steam"
+#   - "nước lạnh" / "meter 1"             => Meter[Meter Type] = "Chilled water"
+#   - "nước nóng" / "meter 3"             => Meter[Meter Type] = "Hot water"
+#   - "văn phòng"                         => Building[Building Type] = "Office"
+#   - "bệnh viện"                         => Building[Building Type] = "Healthcare"
+#   - "ký túc xá" / "khách sạn"           => Building[Building Type] = "Lodging/residential"
+#   - "bán lẻ"                            => Building[Building Type] = "Retail"
+#   - "nhà kho"                           => Building[Building Type] = "Warehouse/storage"
+# =============================================================================
+
+Version: 1.0.0
+Language: en-US
+
+Entities:
+  building:
+    Binding: {Table: Building}
+    Terms: [building, buildings, facility, facilities, tòa nhà, toa nha]
+  building.building_type:
+    Binding: {Table: Building, Column: Building Type}
+    Terms: [building type, primary use, building use, facility type, loại tòa nhà, loai toa nha, công năng]
+  building.building_name:
+    Binding: {Table: Building, Column: Building Name}
+    Terms: [building name, building, tòa nhà, mã tòa nhà]
+  meter:
+    Binding: {Table: Meter}
+    Terms: [meter, meters, energy source, công tơ, loại năng lượng]
+  meter.meter_type:
+    Binding: {Table: Meter, Column: Meter Type}
+    Terms: [meter type, energy type, meter name, loại năng lượng, loai nang luong, loại công tơ]
+  temperature.temperature_band:
+    Binding: {Table: Temperature, Column: Temperature Band}
+    Terms: [temperature band, temperature range, dải nhiệt độ, dai nhiet do]
+
+Relationships:
+  # ---------------------------------------------------------------------------
+  # 1. Value-level rules cho Building Type (Trường học, Văn phòng, Bệnh viện...)
+  # ---------------------------------------------------------------------------
+  building_is_education:
+    Binding: {Table: Building}
+    Conditions:
+      - Target: building.building_type
+        Operator: Equals
+        Value: Education
+    Phrasings:
+      - Noun:
+          Subject: building
+          Nouns: [trường học, truong hoc, school, schools, university, campus, giáo dục, giao duc]
+      - Adjective:
+          Subject: building
+          Adjectives: [educational, trường học, giáo dục]
+
+  building_is_office:
+    Binding: {Table: Building}
+    Conditions:
+      - Target: building.building_type
+        Operator: Equals
+        Value: Office
+    Phrasings:
+      - Noun:
+          Subject: building
+          Nouns: [văn phòng, van phong, công sở, office building, offices]
+
+  building_is_healthcare:
+    Binding: {Table: Building}
+    Conditions:
+      - Target: building.building_type
+        Operator: Equals
+        Value: Healthcare
+    Phrasings:
+      - Noun:
+          Subject: building
+          Nouns: [bệnh viện, benh vien, y tế, hospital, clinic, healthcare facility]
+
+  building_is_lodging:
+    Binding: {Table: Building}
+    Conditions:
+      - Target: building.building_type
+        Operator: Equals
+        Value: Lodging/residential
+    Phrasings:
+      - Noun:
+          Subject: building
+          Nouns: [ký túc xá, khách sạn, nhà ở, dorm, hotel, residential]
+
+  building_is_retail:
+    Binding: {Table: Building}
+    Conditions:
+      - Target: building.building_type
+        Operator: Equals
+        Value: Retail
+    Phrasings:
+      - Noun:
+          Subject: building
+          Nouns: [bán lẻ, cửa hàng, trung tâm thương mại, store, shop]
+
+  building_is_warehouse:
+    Binding: {Table: Building}
+    Conditions:
+      - Target: building.building_type
+        Operator: Equals
+        Value: Warehouse/storage
+    Phrasings:
+      - Noun:
+          Subject: building
+          Nouns: [nhà kho, kho bãi, storage]
+
+  # ---------------------------------------------------------------------------
+  # 2. Value-level rules cho Meter Type (Điện = Meter 0, Nước lạnh = 1, Hơi nước = 2, Nước nóng = 3)
+  # ---------------------------------------------------------------------------
+  meter_is_electricity:
+    Binding: {Table: Meter}
+    Conditions:
+      - Target: meter.meter_type
+        Operator: Equals
+        Value: Electricity
+    Phrasings:
+      - Noun:
+          Subject: meter
+          Nouns: [điện, dien, điện năng, meter type 0, meter 0, electric, power]
+
+  meter_is_chilled_water:
+    Binding: {Table: Meter}
+    Conditions:
+      - Target: meter.meter_type
+        Operator: Equals
+        Value: Chilled water
+    Phrasings:
+      - Noun:
+          Subject: meter
+          Nouns: [nước lạnh, nuoc lanh, làm mát, meter type 1, meter 1, cooling]
+
+  meter_is_steam:
+    Binding: {Table: Meter}
+    Conditions:
+      - Target: meter.meter_type
+        Operator: Equals
+        Value: Steam
+    Phrasings:
+      - Noun:
+          Subject: meter
+          Nouns: [hơi nước, hoi nuoc, sưởi, meter type 2, meter 2, heating]
+
+  meter_is_hot_water:
+    Binding: {Table: Meter}
+    Conditions:
+      - Target: meter.meter_type
+        Operator: Equals
+        Value: Hot water
+    Phrasings:
+      - Noun:
+          Subject: meter
+          Nouns: [nước nóng, nuoc nong, meter type 3, meter 3]

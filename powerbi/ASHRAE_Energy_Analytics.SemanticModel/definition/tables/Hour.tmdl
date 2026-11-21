@@ -1,0 +1,42 @@
+table Hour
+	lineageTag: 4a020000-0000-4000-8000-000000000001
+
+	/// Surrogate key of the hour dimension (hidden from Report View and Q&A).
+	column 'Hour Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 4a020000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: hour_key
+
+	/// Hour of the day (0 to 23).
+	column 'Hour of Day'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a020000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+	/// Time-of-day operational bucket (Night, Morning, Afternoon, Evening) for Q&A and Anomaly Explain By.
+	column 'Time of Day' =
+			SWITCH(
+				TRUE(),
+				Hour[Hour of Day] < 6, "Night (00-05)",
+				Hour[Hour of Day] < 12, "Morning (06-11)",
+				Hour[Hour of Day] < 18, "Afternoon (12-17)",
+				"Evening (18-23)"
+			)
+		dataType: string
+		lineageTag: 4a020000-0000-4000-8000-000000000103
+		summarizeBy: none
+
+	partition Hour = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					dds_dim_hour = Source{[Schema="dds",Item="dim_hour"]}[Data]
+				in
+					dds_dim_hour

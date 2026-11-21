@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ASHRAE_Energy_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f2a1d40-7c3e-4b92-a114-5c9e0a1b2002"
+  }
+}

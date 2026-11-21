@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bar_high_eui_ranking",
+  "position": {
+    "x": 1158,
+    "y": 204,
+    "z": 4100,
+    "height": 330,
+    "width": 422
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Building"
+                        }
+                      },
+                      "Hierarchy": "Building Hierarchy"
+                    }
+                  },
+                  "Level": "Building ID"
+                }
+              },
+              "queryRef": "Building.Building Hierarchy.Building ID",
+              "nativeQueryRef": "Building ID",
+              "displayName": "Building ID",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Energy Use Intensity (EUI)"
+                }
+              },
+              "queryRef": "Energy Consumption.Energy Use Intensity (EUI)",
+              "nativeQueryRef": "Energy Use Intensity (EUI)",
+              "displayName": "EUI",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Building EUI Rank"
+                }
+              },
+              "queryRef": "Energy Consumption.Building EUI Rank",
+              "nativeQueryRef": "Building EUI Rank",
+              "displayName": "Rank"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Selected Building Type"
+                }
+              },
+              "queryRef": "Energy Consumption.Selected Building Type",
+              "nativeQueryRef": "Selected Building Type",
+              "displayName": "Primary Use"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Total Energy"
+                }
+              },
+              "queryRef": "Energy Consumption.Total Energy",
+              "nativeQueryRef": "Total Energy",
+              "displayName": "Total Energy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Building Area Measure (sq ft)"
+                }
+              },
+              "queryRef": "Energy Consumption.Building Area Measure (sq ft)",
+              "nativeQueryRef": "Building Area Measure (sq ft)",
+              "displayName": "Square Feet"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

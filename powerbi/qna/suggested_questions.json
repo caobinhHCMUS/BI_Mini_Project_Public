@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "project": "ASHRAE Energy Analytics - Power BI AI Integration",
+    "owner": "Member 1 - Data Model & Q&A NLP",
+    "how_to_apply_in_power_bi_desktop": "Report View -> Click gear icon on Q&A Visual (or Modeling -> Q&A Setup) -> Suggest questions -> Add each question in `suggested_questions` in order -> Save."
+  },
+  "suggested_questions": [
+    {
+      "order": 1,
+      "question": "What is the total energy by building type?",
+      "expected_visual": "Clustered Bar Chart (sorted descending)",
+      "target_fields": ["Energy Consumption[Total Energy]", "Building[Building Type]"],
+      "demo_insight": "Education (~1.4B) and Office (~0.25B) dominate total energy consumption across the portfolio. Demonstrates technical column rename `primary_use` -> `Building Type`.",
+      "connects_to": ["Member 2 (Smart Narrative top segment summary)", "Member 4 (LLM JSON breakdown by Building Type)"]
+    },
+    {
+      "order": 2,
+      "question": "Show electricity consumption by building type",
+      "expected_visual": "Clustered Bar Chart",
+      "target_fields": ["Energy Consumption[Electricity Consumption]", "Building[Building Type]"],
+      "demo_insight": "Isolates Meter Type 0 (Electricity) without exposing technical `meter_code = 0`. Also verifiable via Vietnamese synonym query: `điện by building type`.",
+      "connects_to": ["Member 1 (Synonym training: điện = Meter Type 0)"]
+    },
+    {
+      "order": 3,
+      "question": "What is the total energy by date?",
+      "expected_visual": "Line Chart (daily time series)",
+      "target_fields": ["Energy Consumption[Total Energy]", "Date[Date]"],
+      "demo_insight": "Reveals the dramatic Jan 7–9 load spike (~200M/day, ~4x baseline) during the January 2016 cold wave.",
+      "connects_to": ["Member 3 (Direct bridge to Find Anomalies & Explain By)"]
+    },
+    {
+      "order": 4,
+      "question": "Top 10 buildings by Energy Use Intensity (EUI)",
+      "expected_visual": "Clustered Bar Chart of Building Name ranked by EUI",
+      "target_fields": ["Building[Building Name]", "Energy Consumption[Energy Use Intensity (EUI)]"],
+      "demo_insight": "Uses clean categorical `Building Name` (e.g. Building 1099) rather than raw integer `building_id`, proving hidden surrogate/numeric IDs eliminate AI chart confusion.",
+      "connects_to": ["Member 2 (Click top outlier building to verify Smart Narrative updates)", "Diagnostic Page Benchmarking"]
+    },
+    {
+      "order": 5,
+      "question": "Show total energy and average air temperature by temperature band",
+      "expected_visual": "Clustered Bar / Combo Chart or Table",
+      "target_fields": ["Energy Consumption[Total Energy]", "Weather[Average Air Temperature]", "Temperature[Temperature Band]"],
+      "demo_insight": "Queries across both Fact tables (`Energy Consumption` & `Weather`) cleanly via Star Schema dimensions, showing extreme consumption concentration in `Below 15C`.",
+      "connects_to": ["Member 3 (Explain By Temperature Band)", "Member 4 (LLM Energy-Weather correlation insights)"]
+    }
+  ],
+  "vietnamese_bilingual_test_queries": [
+    {
+      "question": "điện by building type",
+      "verifies": "Synonym `điện` -> `Electricity Consumption` (Meter Type 0) right out of the box from `en-US.tmdl`."
+    },
+    {
+      "question": "tổng năng lượng by loại tòa nhà",
+      "verifies": "Vietnamese synonyms `tổng năng lượng` -> `Total Energy` and `loại tòa nhà` -> `Building Type`."
+    },
+    {
+      "question": "điện for trường học by date",
+      "verifies": "After importing `ashrae_linguistic_schema.lsdl.yaml` or completing Teach Q&A (`trường học` = Education), plots daily electricity usage specifically for Education buildings."
+    }
+  ]
+}

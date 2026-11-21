@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 754.13865812882545,
+            "y": 539.279374006666
+          },
+          "nodeIndex": "Building",
+          "nodeLineageTag": "4a060000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 306.81932270361875,
+            "y": 454.81921774053473
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "4a010000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.59908254409549,
+            "y": 273.92025040301382
+          },
+          "nodeIndex": "Hour",
+          "nodeLineageTag": "4a020000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 148,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1005.181289500943,
+            "y": 307.28696185914072
+          },
+          "nodeIndex": "Meter",
+          "nodeLineageTag": "4a040000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 363.98844775072246,
+            "y": -1.509775169097793
+          },
+          "nodeIndex": "Site",
+          "nodeLineageTag": "4a030000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 148,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 855.19043487634588,
+            "y": -50
+          },
+          "nodeIndex": "Temperature",
+          "nodeLineageTag": "4a050000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 626.03393500174764,
+            "y": 181.99723652935904
+          },
+          "nodeIndex": "Energy Consumption",
+          "nodeLineageTag": "4a070000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 97.591625729938755
+          },
+          "nodeIndex": "Weather",
+          "nodeLineageTag": "4a080000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

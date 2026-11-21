@@ -1,0 +1,563 @@
+table 'Energy Consumption'
+	lineageTag: 4a070000-0000-4000-8000-000000000001
+
+	/// Total energy consumption across all selected meters and buildings (dynamically reflects active filters).
+	measure 'Total Energy' = SUM('Energy Consumption'[Raw Energy Reading])
+		formatString: #,##0.00
+		displayFolder: 1. Base Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000201
+
+	/// Count of distinct buildings with recorded energy consumption in the active filter context.
+	measure 'Total Buildings' = DISTINCTCOUNT('Energy Consumption'[Building Key])
+		formatString: #,##0
+		displayFolder: 1. Base Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000202
+
+	/// Total number of hourly meter observations in the current filter context (useful for Smart Narrative & LLM auditability).
+	measure 'Total Readings' = COUNTROWS('Energy Consumption')
+		formatString: #,##0
+		displayFolder: 1. Base Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000230
+
+	/// Mean hourly energy consumption in active filter context (ideal for heatmaps and intensity analysis).
+	measure 'Average Hourly Energy' = AVERAGE('Energy Consumption'[Raw Energy Reading])
+		formatString: #,##0.00
+		displayFolder: 1. Base Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000235
+
+	/// Electricity energy consumption (Meter Type 0 / Electricity).
+	measure 'Electricity Consumption' = CALCULATE([Total Energy], Meter[Meter Code] = 0)
+		formatString: #,##0.00
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000203
+
+	/// Chilled water cooling energy consumption (Meter Type 1 / Chilled water).
+	measure 'Chilled Water Consumption' = CALCULATE([Total Energy], Meter[Meter Code] = 1)
+		formatString: #,##0.00
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000204
+
+	/// Steam heating energy consumption (Meter Type 2 / Steam).
+	measure 'Steam Consumption' = CALCULATE([Total Energy], Meter[Meter Code] = 2)
+		formatString: #,##0.00
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000205
+
+	/// Hot water heating energy consumption (Meter Type 3 / Hot water).
+	measure 'Hot Water Consumption' = CALCULATE([Total Energy], Meter[Meter Code] = 3)
+		formatString: #,##0.00
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000206
+
+	/// Energy Use Intensity (EUI): Total Energy divided by total gross floor area (sq ft).
+	measure 'Energy Use Intensity (EUI)' =
+			DIVIDE(
+				[Total Energy],
+				CALCULATE(
+					SUM(Building[Building Area (sq ft)]),
+					CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+				)
+			)
+		formatString: #,##0.0000
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000207
+
+	/// Benchmark Overall EUI across all currently selected buildings (used for KPI cards and reference lines).
+	measure 'Overall EUI' =
+			CALCULATE(
+				[Energy Use Intensity (EUI)],
+				ALLSELECTED(Building)
+			)
+		formatString: #,##0.0000
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000213
+
+	/// Total floor area (sq ft) of buildings with recorded energy readings in the active filter context.
+	measure 'Total Floor Area' =
+			CALCULATE(
+				SUM(Building[Building Area (sq ft)]),
+				CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+			)
+		formatString: #,##0
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000214
+
+	/// Average energy consumption per active building.
+	measure 'Average Consumption per Building' = DIVIDE([Total Energy], [Total Buildings])
+		formatString: #,##0.00
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000215
+
+	/// Percentage of active buildings with valid (non-missing) floor count metadata.
+	measure 'Floor Data Valid %' =
+			VAR ValidBuildings =
+				CALCULATE(
+					DISTINCTCOUNT(Building[Building Key]),
+					Building[Floor Count Missing Flag] = 0,
+					CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+				)
+			VAR AllBuildings =
+				CALCULATE(
+					DISTINCTCOUNT(Building[Building Key]),
+					CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+				)
+			RETURN
+				DIVIDE(ValidBuildings, AllBuildings, 0)
+		formatString: 0.0%
+		displayFolder: 4. Ratios
+		lineageTag: 4a070000-0000-4000-8000-000000000216
+
+	/// Percentage of active buildings missing floor count metadata.
+	measure 'Missing Floor Count %' =
+			VAR MissingBuildings =
+				CALCULATE(
+					DISTINCTCOUNT(Building[Building Key]),
+					Building[Floor Count Missing Flag] = 1,
+					CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+				)
+			VAR AllBuildings =
+				CALCULATE(
+					DISTINCTCOUNT(Building[Building Key]),
+					CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+				)
+			RETURN
+				DIVIDE(MissingBuildings, AllBuildings, 0)
+		formatString: 0.0%
+		displayFolder: 4. Ratios
+		lineageTag: 4a070000-0000-4000-8000-000000000217
+
+	/// UI caption note displaying missing floor count percentage (hidden from Q&A).
+	measure 'Missing Floor Note' = "Missing Floor Count: " & FORMAT([Missing Floor Count %], "0.0%")
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000218
+
+	/// Dense rank of each building ordered by Energy Use Intensity (EUI) descending.
+	measure 'Building EUI Rank' =
+			IF(
+				ISINSCOPE(Building[Building ID]),
+				RANKX(
+					ALLSELECTED(Building[Building ID]),
+					[Energy Use Intensity (EUI)],
+					,
+					DESC,
+					Dense
+				),
+				IF(
+					ISINSCOPE(Building[Building Name]),
+					RANKX(
+						ALLSELECTED(Building[Building Name]),
+						[Energy Use Intensity (EUI)],
+						,
+						DESC,
+						Dense
+					)
+				)
+			)
+		formatString: #,##0
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000219
+
+	/// Flag (1 or 0) marking outlier buildings whose EUI exceeds Mean + 2 standard deviations.
+	measure 'Outlier Building Flag' =
+			VAR CurrentEUI = [Energy Use Intensity (EUI)]
+			VAR AvgEUI =
+				AVERAGEX(
+					ALLSELECTED(Building[Building ID]),
+					[Energy Use Intensity (EUI)]
+				)
+			VAR StdDevEUI =
+				STDEVX.P(
+					ALLSELECTED(Building[Building ID]),
+					[Energy Use Intensity (EUI)]
+				)
+			RETURN
+				IF(
+					NOT ISBLANK(CurrentEUI) && CurrentEUI > AvgEUI + 2 * StdDevEUI,
+					1,
+					0
+				)
+		formatString: 0
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000220
+
+	/// Helper measure for Diagnostic Scatter Plot X-axis (hidden from Q&A; use Total Floor Area instead).
+	measure 'Building Area Measure (sq ft)' =
+			CALCULATE(
+				SUM(Building[Building Area (sq ft)]),
+				CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+			)
+		isHidden
+		formatString: #,##0
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000221
+
+	/// Helper tooltip measure returning selected Site ID (hidden from Q&A).
+	measure 'Selected Site ID' =
+			CALCULATE(
+				SELECTEDVALUE(Site[Site ID]),
+				CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
+			)
+		isHidden
+		formatString: 0
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000222
+
+	/// Helper tooltip measure returning selected Building Type (hidden from Q&A).
+	measure 'Selected Building Type' = SELECTEDVALUE(Building[Building Type])
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000223
+
+	/// Helper tooltip measure returning selected Year Built (hidden from Q&A).
+	measure 'Selected Year Built' = SELECTEDVALUE(Building[Year Built])
+		isHidden
+		formatString: 0
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000224
+
+	/// Helper tooltip measure returning selected Floor Count (hidden from Q&A).
+	measure 'Selected Floor Count' = SELECTEDVALUE(Building[Floor Count])
+		isHidden
+		formatString: 0
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000225
+
+	/// UI label for Page 2 Header Title (hidden from Q&A).
+	measure 'Dashboard Page 2 Title' = "Facility & Operational Profiling — Building Characteristics & Energy Benchmarking"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000226
+
+	/// UI label for Page 2 Dataset Badge (hidden from Q&A).
+	measure 'Dashboard Dataset Badge' = "ASHRAE 2016"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000227
+
+	/// UI label for Sidebar Filters Header (hidden from Q&A).
+	measure 'Sidebar Title Label' = "Filters"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000228
+
+	/// UI label for Reset Filters button (hidden from Q&A).
+	measure 'Reset Filters Label' = "Reset Filters"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000229
+
+	/// UI label for Page 3 AI Hub Header Title (hidden from Q&A).
+	measure 'AI Hub Page Title' = "AI Energy Assistant — Natural Language Q&A & Intelligent Insights"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000231
+
+	/// UI label for Page 3 AI Hub Badge (hidden from Q&A).
+	measure 'AI Hub Badge' = "AI Q&A • ASHRAE 2016"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000232
+
+	/// UI placeholder label for Member 2 Smart Narrative integration slot (hidden from Q&A).
+	measure 'AI Smart Narrative Slot Label' = "Member 2 Integration Zone: Replace this card with Smart Narrative Visual (+ Value DAX Summary)"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000233
+
+	/// UI placeholder label for Member 4 External LLM integration slot (hidden from Q&A).
+	measure 'AI LLM Slot Label' = "Member 4 Integration Zone: Replace this card with Python Visual (Gemini / OpenAI API Grounded Insights)"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000234
+
+	/// UI label for Page 3 Root Cause Header Title (hidden from Q&A).
+	measure 'Dashboard Page 3 Title' = "Weather & Root Cause Analysis — Environmental Drivers & Consumption Dynamics"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000240
+
+	/// UI label for Page 3 Root Cause Badge (hidden from Q&A).
+	measure 'Dashboard Page 3 Badge' = "Mục 3.4.C • Weather x Building"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000241
+
+	/// Pearson correlation coefficient between hourly energy consumption and wind speed.
+	measure 'Correlation Energy vs Wind Speed' =
+			VAR DayTable =
+				ADDCOLUMNS(
+					SUMMARIZE('Date', 'Date'[Date]),
+					"EnergyVal", [Total Energy],
+					"WeatherVal", CALCULATE(AVERAGE(Weather[Wind Speed (m/s)]))
+				)
+			VAR CleanTable =
+				FILTER(
+					DayTable,
+					NOT ISBLANK([EnergyVal]) &&
+					NOT ISBLANK([WeatherVal])
+				)
+			VAR N = COUNTROWS(CleanTable)
+			VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+			VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+			VAR Covariance =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+				)
+			VAR VarX =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+				)
+			VAR VarY =
+				SUMX(
+					CleanTable,
+					([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+				)
+			VAR Denom = SQRT(VarX * VarY)
+			RETURN
+				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+		formatString: "#,##0.000"
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000236
+
+	/// Pearson correlation coefficient between hourly energy consumption and cloud coverage.
+	measure 'Correlation Energy vs Cloud Coverage' =
+			VAR DayTable =
+				ADDCOLUMNS(
+					SUMMARIZE('Date', 'Date'[Date]),
+					"EnergyVal", [Total Energy],
+					"WeatherVal", CALCULATE(AVERAGE(Weather[Cloud Coverage (oktas)]))
+				)
+			VAR CleanTable =
+				FILTER(
+					DayTable,
+					NOT ISBLANK([EnergyVal]) &&
+					NOT ISBLANK([WeatherVal])
+				)
+			VAR N = COUNTROWS(CleanTable)
+			VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+			VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+			VAR Covariance =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+				)
+			VAR VarX =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+				)
+			VAR VarY =
+				SUMX(
+					CleanTable,
+					([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+				)
+			VAR Denom = SQRT(VarX * VarY)
+			RETURN
+				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+		formatString: "#,##0.000"
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000237
+
+	/// Pearson correlation coefficient between hourly energy consumption and outdoor air temperature.
+	measure 'Correlation Energy vs Temperature' =
+			VAR DayTable =
+				ADDCOLUMNS(
+					SUMMARIZE('Date', 'Date'[Date]),
+					"EnergyVal", [Total Energy],
+					"WeatherVal", CALCULATE(AVERAGE(Weather[Air Temperature (°C)]))
+				)
+			VAR CleanTable =
+				FILTER(
+					DayTable,
+					NOT ISBLANK([EnergyVal]) &&
+					NOT ISBLANK([WeatherVal])
+				)
+			VAR N = COUNTROWS(CleanTable)
+			VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+			VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+			VAR Covariance =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+				)
+			VAR VarX =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+				)
+			VAR VarY =
+				SUMX(
+					CleanTable,
+					([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+				)
+			VAR Denom = SQRT(VarX * VarY)
+			RETURN
+				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+		formatString: "#,##0.000"
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000238
+
+	/// Wind speed sensitivity index for older Pre-1980 buildings.
+	measure 'Older Buildings Wind Sensitivity' =
+			CALCULATE(
+				[Correlation Energy vs Wind Speed],
+				Building[Building Age Era] = "Pre-1980 (Older)"
+			)
+		formatString: "#,##0.000"
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000239
+
+	/// Total energy consumption in the prior month (Time Intelligence via Date Table).
+	measure 'Energy Last Month' = CALCULATE([Total Energy], DATEADD('Date'[Date], -1, MONTH))
+		formatString: #,##0.00
+		displayFolder: 3. Time Intelligence
+		lineageTag: 4a070000-0000-4000-8000-000000000208
+
+	/// Month-over-Month percentage change in total energy consumption (+ means higher usage, - means savings).
+	measure 'MoM Growth %' = DIVIDE([Total Energy] - [Energy Last Month], [Energy Last Month])
+		formatString: 0.00%
+		displayFolder: 3. Time Intelligence
+		lineageTag: 4a070000-0000-4000-8000-000000000209
+
+	/// Share (%) of total energy consumption contributed by the selected buildings relative to all buildings.
+	measure '% of Total Energy' =
+			DIVIDE(
+				[Total Energy],
+				CALCULATE([Total Energy], REMOVEFILTERS(Building))
+			)
+		formatString: 0.00%
+		displayFolder: 4. Ratios
+		lineageTag: 4a070000-0000-4000-8000-000000000210
+
+	/// Legacy alias of Average Consumption per Building (hidden from Q&A to avoid duplicate measure ambiguity).
+	measure 'Energy Per Building' = DIVIDE([Total Energy], [Total Buildings])
+		isHidden
+		formatString: #,##0.00
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000211
+
+	/// Count of hourly meter readings equal to zero (used to detect meter outages or downtime anomalies).
+	measure 'Zero Reading Count' = CALCULATE(COUNTROWS('Energy Consumption'), 'Energy Consumption'[Zero Reading Flag] = 1)
+		formatString: #,##0
+		displayFolder: 4. Ratios
+		lineageTag: 4a070000-0000-4000-8000-000000000212
+
+	column 'Energy Fact Key'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 4a070000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: energy_fact_key
+
+	column 'Energy Business Key'
+		dataType: string
+		isHidden
+		lineageTag: 4a070000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: energy_business_key
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a070000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column 'Hour Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a070000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: hour_key
+
+	column 'Building Key'
+		dataType: string
+		isHidden
+		lineageTag: 4a070000-0000-4000-8000-000000000105
+		summarizeBy: none
+		sourceColumn: building_key
+
+	column 'Site Key'
+		dataType: string
+		isHidden
+		lineageTag: 4a070000-0000-4000-8000-000000000106
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column 'Meter Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a070000-0000-4000-8000-000000000107
+		summarizeBy: none
+		sourceColumn: meter_key
+
+	column 'Temperature Band Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a070000-0000-4000-8000-000000000108
+		summarizeBy: none
+		sourceColumn: temp_band_key
+
+	column 'Raw Energy Reading'
+		dataType: double
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 4a070000-0000-4000-8000-000000000109
+		summarizeBy: sum
+		sourceColumn: reading_raw
+
+	column 'Energy Reading (kWh Equivalent)'
+		dataType: double
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 4a070000-0000-4000-8000-000000000110
+		summarizeBy: sum
+		sourceColumn: reading_kwh_equivalent
+
+	column 'Reading Count'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 4a070000-0000-4000-8000-000000000111
+		summarizeBy: sum
+		sourceColumn: reading_count
+
+	column 'Zero Reading Flag'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a070000-0000-4000-8000-000000000112
+		summarizeBy: sum
+		sourceColumn: zero_reading_flag
+
+	column 'High Reading Flag'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a070000-0000-4000-8000-000000000113
+		summarizeBy: sum
+		sourceColumn: high_reading_flag
+
+	column 'Conversion Status'
+		dataType: string
+		isHidden
+		lineageTag: 4a070000-0000-4000-8000-000000000114
+		summarizeBy: none
+		sourceColumn: conversion_status
+
+	partition 'Energy Consumption' = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					dds_fact_energy_hourly = Source{[Schema="dds",Item="fact_energy_hourly"]}[Data]
+				in
+					dds_fact_energy_hourly
