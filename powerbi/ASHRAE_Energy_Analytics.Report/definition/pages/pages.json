@@ -4,6 +4,7 @@
     "Overview",
     "Diagnostic",
     "RootCause",
+    "AnomalyTrends",
     "AIAssistant"
   ],
   "activePageName": "RootCause"

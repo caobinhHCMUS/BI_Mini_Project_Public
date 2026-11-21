@@ -320,6 +320,10 @@ flowchart TD
 
 **Mục tiêu:** Tạo trang phân tích chuỗi thời gian chuyên sâu có phát hiện bất thường tự động (**Find anomalies**) và giải thích nguyên nhân tự động (**Explain by**), chứng minh được các đỉnh tiêu thụ đột biến (điển hình đợt lạnh 07–09/01/2016) liên quan chặt chẽ đến nhiệt độ, loại năng lượng và loại tòa nhà.
 
+**Trạng thái PBIR:** Trang `AnomalyTrends` (`Trend & Anomaly Analysis`) đã được khai báo trong report, gồm biểu đồ năng lượng theo ngày bật `Find anomalies` với `Sensitivity = 0.8`, biểu đồ tổng năng lượng theo tháng, và các biểu đồ nhiệt độ trung bình/tối thiểu cùng tốc độ gió để đối chiếu. `Explain by` dùng `Temperature[Temperature Band]`, `Building[Building Type]`, `Meter[Meter Type]`, `Site[Site Name]`, `Date[Day Type]` và `Hour[Time of Day]`. Khi mở PBIP trong Power BI Desktop, hãy kiểm tra Anomalies pane và thử chọn điểm bất thường sau khi Refresh dữ liệu.
+
+> **Giới hạn mô hình:** `Weather` là fact riêng, chỉ chia sẻ các chiều Date/Hour/Site với `Energy Consumption`; vì vậy không kéo `Weather[Air Temperature (°C)]` hoặc `Weather[Wind Speed (m/s)]` trực tiếp vào `Explain by`. `Temperature[Temperature Band]` là chiều nhiệt độ nối trực tiếp với fact năng lượng; dùng các biểu đồ thời tiết đồng hành để đối chiếu nhiệt độ/gió thực tế, không diễn giải tương quan thành quan hệ nhân quả.
+
 #### Breakdown thành 6 Task nhỏ cho Thành viên 3:
 
 - **Task 3.1 — Tạo mới Trang 4 (`Trend & Anomaly Analysis`) theo chuẩn thiết kế chung:**
