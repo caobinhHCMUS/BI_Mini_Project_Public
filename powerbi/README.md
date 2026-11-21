@@ -1,6 +1,6 @@
 # Power BI Semantic Model & DAX Measures (`feat/powerbi-3.4`)
 
-Thư mục này chứa **Power BI Project (`.pbip`)**, Semantic Model định dạng TMDL, bộ **DAX Measures** mở rộng (14 measures), **Hierarchies** đa chiều và cấu hình **02 trang Dashboard** (Overview & Diagnostic) được thiết kế cho Data Warehouse `bi_warehouse` (schema `dds` tạo bởi dbt ở thư mục `mage_project/dbt/ashrae_dw`).
+Thư mục này chứa **Power BI Project (`.pbip`)**, Semantic Model định dạng TMDL, bộ **DAX Measures** mở rộng, **Hierarchies** đa chiều và cấu hình **03 trang Dashboard** (Overview, Diagnostic, Root Cause) kèm AI Hub được thiết kế cho Data Warehouse `bi_warehouse` (schema `dds` tạo bởi dbt ở thư mục `mage_project/dbt/ashrae_dw`).
 
 ---
 
@@ -9,7 +9,10 @@ Thư mục này chứa **Power BI Project (`.pbip`)**, Semantic Model định d�
 ```text
 powerbi/
 ├── ASHRAE_Energy_Analytics.pbip                 # File mở trực tiếp bằng Power BI Desktop
-├── VIDEO_RECORDING_SCRIPT.md                    # Kịch bản quay video demo tối giản (giải thích chi tiết các thành phần)
+├── VIDEO_RECORDING_SCRIPT.md                    # Kịch bản quay video demo Dashboard 1
+├── VIDEO_RECORDING_SCRIPT_DASHBOARD_2.md        # Kịch bản quay video demo Dashboard 2
+├── VIDEO_RECORDING_SCRIPT_DASHBOARD_3.md        # Kịch bản quay video demo Dashboard 3 (The "Why")
+├── page3.pbix                                   # File PBIX nháp nhị phân Dashboard 3
 ├── ASHRAE_Energy_Analytics.Report/              # Report định dạng PBIR
 │   ├── .platform
 │   ├── definition.pbir
@@ -17,9 +20,11 @@ powerbi/
 │       ├── version.json
 │       ├── report.json
 │       └── pages/
-│           ├── pages.json                       # Khai báo thứ tự 2 trang: Overview, Diagnostic
+│           ├── pages.json                       # Khai báo thứ tự: Overview, Diagnostic, RootCause, AIAssistant
 │           ├── Overview/page.json               # Trang 1: Tổng quan (Descriptive Analytics)
-│           └── Diagnostic/page.json             # Trang 2: Chi tiết & Chẩn đoán (Diagnostic Analytics)
+│           ├── Diagnostic/page.json             # Trang 2: Chi tiết & Chẩn đoán (Diagnostic Analytics)
+│           ├── RootCause/page.json              # Trang 3: Tác động Thời tiết & Nguyên nhân gốc rễ (Root Cause Analytics)
+│           └── AIAssistant/page.json            # Trang 4: Trợ lý AI Q&A & Smart Narrative
 ├── ASHRAE_Energy_Analytics.SemanticModel/       # Semantic Model định dạng TMDL
 │   ├── .platform
 │   ├── definition.pbism
@@ -29,10 +34,18 @@ powerbi/
 │       ├── expressions.tmdl                     # Tham số SqlServerHost, SqlDatabaseName
 │       ├── relationships.tmdl                   # 9 quan hệ Star Schema giữa Fact và Dim
 │       └── tables/
-│           ├── dim_date.tmdl                    # Date Table + Date Hierarchy (Year > Quarter > Month > Date)
-│           ├── dim_hour.tmdl
-│           ├── dim_site.tmdl
-│           ├── dim_meter.tmdl
+│           ├── Date.tmdl                        # Date Table + Date Hierarchy
+│           ├── Hour.tmdl
+│           ├── Site.tmdl
+│           ├── Meter.tmdl
+│           ├── Temperature.tmdl
+│           ├── Building.tmdl                    # Building Hierarchy + Building Age Era (Pre-1980)
+│           ├── Energy Consumption.tmdl          # Chứa DAX measures năng lượng & tương quan thời tiết
+│           └── Weather.tmdl                     # Chứa DAX measures thời tiết (Nhiệt độ, Gió)
+├── dax/
+│   └── ashrae_measures.dax                      # Tập hợp mã nguồn DAX để tham khảo / copy nhanh
+└── README.md
+```
 │           ├── dim_temperature_band.tmdl
 │           ├── dim_building.tmdl                # Building Hierarchy (Primary Use > Building ID)
 │           ├── fact_energy_hourly.tmdl          # Chứa 12 DAX measures năng lượng & bất thường
@@ -155,9 +168,36 @@ Toàn bộ các measure được khai báo trong [`fact_energy_hourly.tmdl`](ASH
 
 ---
 
+### Dashboard 3 – The "Why" - Weather & Root Cause Analysis (Page 3)
+- **Mục tiêu**: Trả lời câu hỏi *"Yếu tố ngoại cảnh nào làm thay đổi hành vi tiêu thụ của các tòa nhà?"* thông qua phân tích kết hợp Đa chiều giữa Đặc tính tòa nhà (Building) và Thời tiết (Weather).
+- **Thông số Canvas**: `1600 × 900 px` (16:9 Landscape, `FitToPage`), Sidebar trái 16% (`256px`), Main Content phải 84% (`1304px`).
+- **Bố cục các vùng (Visuals)**:
+  1. *Header (`y = 16, h = 62`)*: Tiêu đề `Weather & Root Cause Analysis — Environmental Drivers & Consumption Dynamics` (`header_title`) và nhãn `Mục 3.4.C • Weather x Building` (`header_badge`).
+  2. *Left Sidebar – Synced Filters (`x = 20, w = 256`)*:
+     - Header `Filters (Synced from Page 2)` (`sidebar_header`)
+     - Filter 1 – Building Type (Synced): `Building[Building Type]` (`slicer_primary_use`)
+     - Filter 2 – Building Age Era: `Building[Building Age Era]` (`slicer_building_era`) - Hỗ trợ lọc nhanh `Pre-1980 (Older)` vs `1980 and Later (Modern)`.
+     - Filter 3 – Year Built (Synced): `Building[Year Built]` (`slicer_year_built`)
+     - Filter 4 – Meter Type: `Meter[Meter Name]` (`slicer_meter_type`)
+     - Filter 5 – Temperature Band: `Temperature[Temperature Band]` (`slicer_temp_band`)
+     - Footer: `Reset Filters` (`btn_reset_filters`)
+  3. *Row 1 – Weather & Correlation KPI Cards (`y = 90, h = 96`)*:
+     - `kpi_avg_energy`: `Average Hourly Energy`
+     - `kpi_avg_temperature`: `Average Air Temperature`
+     - `kpi_corr_wind`: `Correlation Energy vs Wind Speed` (Pearson $r$)
+     - `kpi_corr_cloud`: `Correlation Energy vs Cloud Coverage` (Pearson $r$)
+  4. *Row 2 – Core Visuals (`y = 200, h = 400`)*:
+     - `heatmap_temp_vs_hour` (62% width): Matrix Heatmap 2 chiều giữa `Hour of Day` (0-23h) và `Temperature Band`, áp dụng Conditional Formatting đổi màu theo `Average Hourly Energy`. Minh chứng kịch bản: Khối Giáo dục ngốn điện đỉnh điểm vào **10h-14h** khi nhiệt độ **> 30°C**.
+     - `bar_weather_correlation` (38% width): Clustered Bar Chart so sánh hệ số tương quan giữa Năng lượng với Nhiệt độ ngoài trời, Tốc độ gió và Độ che phủ mây.
+  5. *Row 3 – Deep-Dive Sensitivity & Impact (`y = 616, h = 264`)*:
+     - `bar_sensitivity_by_age` (50% width): Phân tích độ nhạy với gió theo `Building Age Era`. Minh chứng kịch bản: Tòa nhà cũ (Pre-1980) có hệ số tương quan gió cao hơn rõ rệt so với nhà mới do khe cửa hở làm lọt gió lạnh vào mùa đông.
+     - `scatter_weather_impact` (50% width): Scatter Plot phân tích tác động của Nhiệt độ không khí lên mức tiêu thụ của từng loại năng lượng (Electricity, Steam, Chilled Water, Hot Water).
+
+---
+
 ## 6. Hướng dẫn mở và kết nối trong Power BI Desktop
 
 1. Đảm bảo SQL Server (`bi_warehouse`) đang chạy và các pipeline `dds_full_refresh` / `dds_incremental` đã nạp xong các bảng trong schema `dds`.
 2. Mở file `powerbi/ASHRAE_Energy_Analytics.pbip` bằng **Power BI Desktop**.
 3. Nhấn **Refresh** để nạp dữ liệu từ `dds.*`, kiểm tra mục **Model view** (kiểm tra quan hệ và hierarchies) và thiết kế biểu đồ theo layout ở mục 5.
-4. Xem hướng dẫn kịch bản quay video demo tại [VIDEO_RECORDING_SCRIPT.md](VIDEO_RECORDING_SCRIPT.md).
+4. Xem hướng dẫn kịch bản quay video demo tại [VIDEO_RECORDING_SCRIPT.md](VIDEO_RECORDING_SCRIPT.md), [VIDEO_RECORDING_SCRIPT_DASHBOARD_2.md](VIDEO_RECORDING_SCRIPT_DASHBOARD_2.md), [VIDEO_RECORDING_SCRIPT_DASHBOARD_3.md](VIDEO_RECORDING_SCRIPT_DASHBOARD_3.md).

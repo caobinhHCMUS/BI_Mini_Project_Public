@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_corr_cloud",
+  "position": {
+    "x": 1274,
+    "y": 90,
+    "z": 3300,
+    "height": 96,
+    "width": 306
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Correlation Energy vs Cloud Coverage"
+                }
+              },
+              "queryRef": "Energy Consumption.Correlation Energy vs Cloud Coverage",
+              "nativeQueryRef": "Correlation Energy vs Cloud Coverage",
+              "displayName": "Corr Energy vs Cloud (r)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "sidebar_header",
+  "position": {
+    "x": 20,
+    "y": 90,
+    "z": 2000,
+    "height": 56,
+    "width": 256
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Sidebar Title Label"
+                }
+              },
+              "queryRef": "Energy Consumption.Sidebar Title Label",
+              "nativeQueryRef": "Sidebar Title Label",
+              "displayName": "Filters (Synced from Page 2)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

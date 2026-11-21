@@ -6,7 +6,11 @@
   USE [bi_warehouse];
   EXEC('create view 
 
+<<<<<<< HEAD
+    [dbt_test__audit.testview_438aefd981f0819b9cb37930b61e1dbe]
+=======
     [dbt_test__audit.testview_5eb96a25892481f23fa84238fac54763]
+>>>>>>> origin/dev
    as 
     
     
@@ -42,12 +46,20 @@ where parent.to_field is null
   from (
     select  * from 
 
+<<<<<<< HEAD
+    [dbt_test__audit.testview_438aefd981f0819b9cb37930b61e1dbe]
+=======
     [dbt_test__audit.testview_5eb96a25892481f23fa84238fac54763]
+>>>>>>> origin/dev
   
   ) dbt_internal_test;
 
   USE [bi_warehouse];
   EXEC('drop view 
 
+<<<<<<< HEAD
+    [dbt_test__audit.testview_438aefd981f0819b9cb37930b61e1dbe]
+=======
     [dbt_test__audit.testview_5eb96a25892481f23fa84238fac54763]
+>>>>>>> origin/dev
   ;')

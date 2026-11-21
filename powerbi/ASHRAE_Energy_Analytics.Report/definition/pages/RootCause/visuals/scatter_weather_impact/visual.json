@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "scatter_weather_impact",
+  "position": {
+    "x": 952,
+    "y": 616,
+    "z": 5100,
+    "height": 264,
+    "width": 628
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Date.Date",
+              "nativeQueryRef": "Date",
+              "displayName": "Observation Date",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Weather"
+                    }
+                  },
+                  "Property": "Average Air Temperature"
+                }
+              },
+              "queryRef": "Weather.Average Air Temperature",
+              "nativeQueryRef": "Average Air Temperature",
+              "displayName": "Outdoor Temperature (°C)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Average Hourly Energy"
+                }
+              },
+              "queryRef": "Energy Consumption.Average Hourly Energy",
+              "nativeQueryRef": "Average Hourly Energy",
+              "displayName": "Average Hourly Energy (kWh)",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Weather"
+                    }
+                  },
+                  "Property": "Average Wind Speed"
+                }
+              },
+              "queryRef": "Weather.Average Wind Speed",
+              "nativeQueryRef": "Average Wind Speed",
+              "displayName": "Wind Speed (m/s)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

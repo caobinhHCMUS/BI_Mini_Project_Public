@@ -206,6 +206,125 @@ MAX(Weather[Air Temperature (°C)])
 Min Air Temperature =
 MIN(Weather[Air Temperature (°C)])
 
+// Mean hourly energy consumption (Format: #,##0.00)
+Average Hourly Energy =
+AVERAGE('Energy Consumption'[Raw Energy Reading])
+
+// Pearson correlation coefficient between hourly energy consumption and wind speed (Format: #,##0.000)
+Correlation Energy vs Wind Speed =
+VAR DayTable =
+    ADDCOLUMNS(
+        SUMMARIZE('Date', 'Date'[Date]),
+        "EnergyVal", [Total Energy],
+        "WeatherVal", CALCULATE(AVERAGE(Weather[Wind Speed (m/s)]))
+    )
+VAR CleanTable =
+    FILTER(
+        DayTable,
+        NOT ISBLANK([EnergyVal]) &&
+        NOT ISBLANK([WeatherVal])
+    )
+VAR N = COUNTROWS(CleanTable)
+VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+VAR Covariance =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+    )
+VAR VarX =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+    )
+VAR VarY =
+    SUMX(
+        CleanTable,
+        ([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+    )
+VAR Denom = SQRT(VarX * VarY)
+RETURN
+    IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+
+// Pearson correlation coefficient between hourly energy consumption and cloud coverage (Format: #,##0.000)
+Correlation Energy vs Cloud Coverage =
+VAR DayTable =
+    ADDCOLUMNS(
+        SUMMARIZE('Date', 'Date'[Date]),
+        "EnergyVal", [Total Energy],
+        "WeatherVal", CALCULATE(AVERAGE(Weather[Cloud Coverage (oktas)]))
+    )
+VAR CleanTable =
+    FILTER(
+        DayTable,
+        NOT ISBLANK([EnergyVal]) &&
+        NOT ISBLANK([WeatherVal])
+    )
+VAR N = COUNTROWS(CleanTable)
+VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+VAR Covariance =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+    )
+VAR VarX =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+    )
+VAR VarY =
+    SUMX(
+        CleanTable,
+        ([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+    )
+VAR Denom = SQRT(VarX * VarY)
+RETURN
+    IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+
+// Pearson correlation coefficient between hourly energy consumption and outdoor air temperature (Format: #,##0.000)
+Correlation Energy vs Temperature =
+VAR DayTable =
+    ADDCOLUMNS(
+        SUMMARIZE('Date', 'Date'[Date]),
+        "EnergyVal", [Total Energy],
+        "WeatherVal", CALCULATE(AVERAGE(Weather[Air Temperature (°C)]))
+    )
+VAR CleanTable =
+    FILTER(
+        DayTable,
+        NOT ISBLANK([EnergyVal]) &&
+        NOT ISBLANK([WeatherVal])
+    )
+VAR N = COUNTROWS(CleanTable)
+VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+VAR Covariance =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+    )
+VAR VarX =
+    SUMX(
+        CleanTable,
+        ([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+    )
+VAR VarY =
+    SUMX(
+        CleanTable,
+        ([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+    )
+VAR Denom = SQRT(VarX * VarY)
+RETURN
+    IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+
+// Wind speed sensitivity index for older Pre-1980 buildings (Format: #,##0.000)
+Older Buildings Wind Sensitivity =
+CALCULATE(
+    [Correlation Energy vs Wind Speed],
+    Building[Building Age Era] = "Pre-1980 (Older)"
+)
+
 
 // ----------------------------------------------------------------------------
 // 6. Helper / UI Label Measures (Hidden from Report View & Q&A via isHidden)

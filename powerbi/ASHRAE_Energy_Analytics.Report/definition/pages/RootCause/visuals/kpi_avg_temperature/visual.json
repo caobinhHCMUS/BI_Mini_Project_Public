@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_avg_temperature",
+  "position": {
+    "x": 622,
+    "y": 90,
+    "z": 3100,
+    "height": 96,
+    "width": 310
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Weather"
+                    }
+                  },
+                  "Property": "Average Air Temperature"
+                }
+              },
+              "queryRef": "Weather.Average Air Temperature",
+              "nativeQueryRef": "Average Air Temperature",
+              "displayName": "Avg Air Temperature (\u00b0C)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

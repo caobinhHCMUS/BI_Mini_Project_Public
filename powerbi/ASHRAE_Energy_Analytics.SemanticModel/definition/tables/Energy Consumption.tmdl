@@ -19,6 +19,12 @@ table 'Energy Consumption'
 		displayFolder: 1. Base Measures
 		lineageTag: 4a070000-0000-4000-8000-000000000230
 
+	/// Mean hourly energy consumption in active filter context (ideal for heatmaps and intensity analysis).
+	measure 'Average Hourly Energy' = AVERAGE('Energy Consumption'[Raw Energy Reading])
+		formatString: #,##0.00
+		displayFolder: 1. Base Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000235
+
 	/// Electricity energy consumption (Meter Type 0 / Electricity).
 	measure 'Electricity Consumption' = CALCULATE([Total Energy], Meter[Meter Code] = 0)
 		formatString: #,##0.00
@@ -264,6 +270,145 @@ table 'Energy Consumption'
 		isHidden
 		displayFolder: 6. UI Labels
 		lineageTag: 4a070000-0000-4000-8000-000000000234
+
+	/// UI label for Page 3 Root Cause Header Title (hidden from Q&A).
+	measure 'Dashboard Page 3 Title' = "Weather & Root Cause Analysis — Environmental Drivers & Consumption Dynamics"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000240
+
+	/// UI label for Page 3 Root Cause Badge (hidden from Q&A).
+	measure 'Dashboard Page 3 Badge' = "Mục 3.4.C • Weather x Building"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: 4a070000-0000-4000-8000-000000000241
+
+	/// Pearson correlation coefficient between hourly energy consumption and wind speed.
+	measure 'Correlation Energy vs Wind Speed' =
+			VAR DayTable =
+				ADDCOLUMNS(
+					SUMMARIZE('Date', 'Date'[Date]),
+					"EnergyVal", [Total Energy],
+					"WeatherVal", CALCULATE(AVERAGE(Weather[Wind Speed (m/s)]))
+				)
+			VAR CleanTable =
+				FILTER(
+					DayTable,
+					NOT ISBLANK([EnergyVal]) &&
+					NOT ISBLANK([WeatherVal])
+				)
+			VAR N = COUNTROWS(CleanTable)
+			VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+			VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+			VAR Covariance =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+				)
+			VAR VarX =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+				)
+			VAR VarY =
+				SUMX(
+					CleanTable,
+					([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+				)
+			VAR Denom = SQRT(VarX * VarY)
+			RETURN
+				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+		formatString: "#,##0.000"
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000236
+
+	/// Pearson correlation coefficient between hourly energy consumption and cloud coverage.
+	measure 'Correlation Energy vs Cloud Coverage' =
+			VAR DayTable =
+				ADDCOLUMNS(
+					SUMMARIZE('Date', 'Date'[Date]),
+					"EnergyVal", [Total Energy],
+					"WeatherVal", CALCULATE(AVERAGE(Weather[Cloud Coverage (oktas)]))
+				)
+			VAR CleanTable =
+				FILTER(
+					DayTable,
+					NOT ISBLANK([EnergyVal]) &&
+					NOT ISBLANK([WeatherVal])
+				)
+			VAR N = COUNTROWS(CleanTable)
+			VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+			VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+			VAR Covariance =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+				)
+			VAR VarX =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+				)
+			VAR VarY =
+				SUMX(
+					CleanTable,
+					([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+				)
+			VAR Denom = SQRT(VarX * VarY)
+			RETURN
+				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+		formatString: "#,##0.000"
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000237
+
+	/// Pearson correlation coefficient between hourly energy consumption and outdoor air temperature.
+	measure 'Correlation Energy vs Temperature' =
+			VAR DayTable =
+				ADDCOLUMNS(
+					SUMMARIZE('Date', 'Date'[Date]),
+					"EnergyVal", [Total Energy],
+					"WeatherVal", CALCULATE(AVERAGE(Weather[Air Temperature (°C)]))
+				)
+			VAR CleanTable =
+				FILTER(
+					DayTable,
+					NOT ISBLANK([EnergyVal]) &&
+					NOT ISBLANK([WeatherVal])
+				)
+			VAR N = COUNTROWS(CleanTable)
+			VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
+			VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
+			VAR Covariance =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+				)
+			VAR VarX =
+				SUMX(
+					CleanTable,
+					([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
+				)
+			VAR VarY =
+				SUMX(
+					CleanTable,
+					([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
+				)
+			VAR Denom = SQRT(VarX * VarY)
+			RETURN
+				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+		formatString: "#,##0.000"
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000238
+
+	/// Wind speed sensitivity index for older Pre-1980 buildings.
+	measure 'Older Buildings Wind Sensitivity' =
+			CALCULATE(
+				[Correlation Energy vs Wind Speed],
+				Building[Building Age Era] = "Pre-1980 (Older)"
+			)
+		formatString: "#,##0.000"
+		displayFolder: 5. Weather Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000239
 
 	/// Total energy consumption in the prior month (Time Intelligence via Date Table).
 	measure 'Energy Last Month' = CALCULATE([Total Energy], DATEADD('Date'[Date], -1, MONTH))

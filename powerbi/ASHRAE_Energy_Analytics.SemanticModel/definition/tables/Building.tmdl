@@ -94,6 +94,18 @@ table Building
 		lineageTag: 4a060000-0000-4000-8000-000000000112
 		summarizeBy: none
 
+	/// Building age era grouping older buildings (<1980) vs modern buildings (1980+) for weather infiltration sensitivity analysis.
+	column 'Building Age Era' =
+			SWITCH(
+				TRUE(),
+				ISBLANK(Building[Year Built]), "Unknown",
+				Building[Year Built] < 1980, "Pre-1980 (Older)",
+				"1980 and Later (Modern)"
+			)
+		dataType: string
+		lineageTag: 4a060000-0000-4000-8000-000000000113
+		summarizeBy: none
+
 	hierarchy 'Building Hierarchy'
 		lineageTag: 4a060000-0000-4000-8000-000000000201
 

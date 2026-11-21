@@ -132,3 +132,15 @@ dbt test --profiles-dir .
 ```
 
 Không chạy `dbt build` hoặc `dbt test` khi ba bảng Stage chưa tồn tại. Sau khi build thành công, mở `sql/Test_DDS.sql` trong SSMS. File có sáu truy vấn được comment sẵn về số dòng DDS, grain fact, logical foreign key, measure và dữ liệu quarantine.
+
+## Kịch bản quay video demo trên MageAI
+
+Demo sử dụng ba file nguồn nhỏ trong `data/landing`: `building_demo.csv`, `train_demo.csv`, `weather_demo.csv`. Chạy pipeline bằng nút **Run** trên giao diện MageAI, không sử dụng lệnh `mage run`.
+
+Để Mage đọc dữ liệu demo, thay ba dòng `BUILDING_FILE`, `TRAIN_FILE`, `WEATHER_FILE` ở **dòng 9–11 của `.env`** bằng đường dẫn ba file `_demo.csv`, sau đó chạy:
+
+```powershell
+docker compose up -d --force-recreate mage
+```
+
+Kịch bản đầy đủ, bao gồm bốn phần quay video, dữ liệu phải sửa/thêm ở lần incremental, thao tác UI MageAI, SQL kiểm tra và kết quả mong đợi, nằm tại [Demo_script.md](Demo_script.md).

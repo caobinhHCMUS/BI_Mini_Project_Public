@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_avg_energy",
+  "position": {
+    "x": 296,
+    "y": 90,
+    "z": 3000,
+    "height": 96,
+    "width": 310
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Average Hourly Energy"
+                }
+              },
+              "queryRef": "Energy Consumption.Average Hourly Energy",
+              "nativeQueryRef": "Average Hourly Energy",
+              "displayName": "Avg Energy / Hour (Raw)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -3,7 +3,8 @@
   "pageOrder": [
     "Overview",
     "Diagnostic",
+    "RootCause",
     "AIAssistant"
   ],
-  "activePageName": "AIAssistant"
+  "activePageName": "RootCause"
 }
