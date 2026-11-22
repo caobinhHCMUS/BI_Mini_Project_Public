@@ -121,7 +121,7 @@ table Building
 		mode: import
 		source =
 				let
-					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					Source = Sql.Database(SqlServerHost, "bi_warehouse"),
 					dds_dim_building = Source{[Schema="dds",Item="dim_building"]}[Data]
 				in
 					dds_dim_building

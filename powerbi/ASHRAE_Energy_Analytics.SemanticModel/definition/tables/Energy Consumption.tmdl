@@ -707,7 +707,7 @@ table 'Energy Consumption'
 		mode: import
 		source =
 				let
-					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					Source = Sql.Database(SqlServerHost, "bi_warehouse"),
 					dds_fact_energy_hourly = Source{[Schema="dds",Item="fact_energy_hourly"]}[Data]
 				in
 					dds_fact_energy_hourly

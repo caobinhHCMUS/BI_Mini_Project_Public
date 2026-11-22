@@ -113,7 +113,7 @@ table Date
 		mode: import
 		source =
 				let
-					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					Source = Sql.Database(SqlServerHost, "bi_warehouse"),
 					dds_dim_date = Source{[Schema="dds",Item="dim_date"]}[Data],
 					TypedDate = Table.TransformColumnTypes(dds_dim_date, {{"full_date", type date}})
 				in

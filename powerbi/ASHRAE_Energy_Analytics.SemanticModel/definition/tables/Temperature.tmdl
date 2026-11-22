@@ -41,7 +41,7 @@ table Temperature
 		mode: import
 		source =
 				let
-					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					Source = Sql.Database(SqlServerHost, "bi_warehouse"),
 					dds_dim_temperature_band = Source{[Schema="dds",Item="dim_temperature_band"]}[Data]
 				in
 					dds_dim_temperature_band

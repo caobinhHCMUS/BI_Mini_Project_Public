@@ -36,7 +36,7 @@ table Hour
 		mode: import
 		source =
 				let
-					Source = Sql.Database("127.0.0.1,1433", "bi_warehouse"),
+					Source = Sql.Database(SqlServerHost, "bi_warehouse"),
 					dds_dim_hour = Source{[Schema="dds",Item="dim_hour"]}[Data]
 				in
 					dds_dim_hour
