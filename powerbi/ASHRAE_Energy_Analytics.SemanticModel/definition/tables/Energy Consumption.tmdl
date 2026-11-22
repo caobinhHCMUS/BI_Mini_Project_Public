@@ -422,6 +422,156 @@ table 'Energy Consumption'
 		displayFolder: 3. Time Intelligence
 		lineageTag: 4a070000-0000-4000-8000-000000000209
 
+	/// Average daily energy consumption over dates that contain readings in the active filter context.
+	measure 'Daily Average Energy' =
+			DIVIDE(
+				[Total Energy],
+				DISTINCTCOUNT('Energy Consumption'[Date Key])
+			)
+		formatString: #,##0.00
+		displayFolder: 7. AI Narrative Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000301
+
+	/// Total energy for the same date period one year earlier; blank for the 2016-only baseline dataset.
+	measure 'Energy Last Year' =
+			CALCULATE(
+				[Total Energy],
+				SAMEPERIODLASTYEAR('Date'[Date])
+			)
+		formatString: #,##0.00
+		displayFolder: 7. AI Narrative Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000302
+
+	/// Year-over-Year growth; returns blank when the prior-year baseline is unavailable or zero.
+	measure 'YoY Growth %' = DIVIDE([Total Energy] - [Energy Last Year], [Energy Last Year])
+		formatString: 0.00%
+		displayFolder: 7. AI Narrative Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000303
+
+	/// Vietnamese Month-over-Month status label designed for insertion as a Smart Narrative dynamic value.
+	measure 'MoM Trend Text' =
+			VAR GrowthRate = [MoM Growth %]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK([Total Energy]), "không có dữ liệu trong phạm vi lọc hiện tại",
+					ISBLANK(GrowthRate), "chưa có dữ liệu tháng trước để so sánh (tháng cơ sở)",
+					GrowthRate > 0, "tăng " & FORMAT(GrowthRate, "+0.0%") & " so với tháng trước",
+					GrowthRate < 0, "giảm " & FORMAT(ABS(GrowthRate), "0.0%") & " so với tháng trước",
+					"không đổi (0.0%) so với tháng trước"
+				)
+		displayFolder: 7. AI Narrative Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000304
+
+	/// Vietnamese Year-over-Year status label with an explicit baseline message for the 2016-only dataset.
+	measure 'YoY Trend Text' =
+			VAR GrowthRate = [YoY Growth %]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK([Total Energy]), "không có dữ liệu trong phạm vi lọc hiện tại",
+					ISBLANK(GrowthRate), "N/A (năm cơ sở 2016, không có dữ liệu cùng kỳ năm trước)",
+					GrowthRate > 0, "tăng " & FORMAT(GrowthRate, "+0.0%") & " so với cùng kỳ năm trước",
+					GrowthRate < 0, "giảm " & FORMAT(ABS(GrowthRate), "0.0%") & " so với cùng kỳ năm trước",
+					"không đổi (0.0%) so với cùng kỳ năm trước"
+				)
+		displayFolder: 7. AI Narrative Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000305
+
+	/// Human-readable scope label that detects a single selected building and includes its building type.
+	measure 'Active Scope Label' =
+			IF(
+				HASONEVALUE(Building[Building Name]),
+				SELECTEDVALUE(Building[Building Name])
+					& " ("
+					& COALESCE(SELECTEDVALUE(Building[Building Type]), "không xác định")
+					& ")",
+				FORMAT([Total Buildings], "#,##0") & " tòa nhà"
+			)
+		displayFolder: 7. AI Narrative Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000306
+
+	/// Meter type contributing the most energy in the active filter context; deterministic on ties.
+	measure 'Top Meter Type' =
+			VAR MeterTotals =
+				FILTER(
+					SUMMARIZE(
+						Meter,
+						Meter[Meter Type],
+						"EnergyValue", [Total Energy]
+					),
+					NOT ISBLANK([EnergyValue])
+				)
+			VAR TopMeter =
+				TOPN(
+					1,
+					MeterTotals,
+					[EnergyValue], DESC,
+					Meter[Meter Type], ASC
+				)
+			RETURN
+				COALESCE(MAXX(TopMeter, Meter[Meter Type]), "không có dữ liệu")
+		displayFolder: 7. AI Narrative Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000307
+
+	/// Building type contributing the most energy in the active filter context; deterministic on ties.
+	measure 'Top Building Type' =
+			VAR BuildingTypeTotals =
+				FILTER(
+					SUMMARIZE(
+						Building,
+						Building[Building Type],
+						"EnergyValue", [Total Energy]
+					),
+					NOT ISBLANK([EnergyValue])
+				)
+			VAR TopBuildingType =
+				TOPN(
+					1,
+					BuildingTypeTotals,
+					[EnergyValue], DESC,
+					Building[Building Type], ASC
+				)
+			RETURN
+				COALESCE(MAXX(TopBuildingType, Building[Building Type]), "không có dữ liệu")
+		displayFolder: 7. AI Narrative Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000308
+
+	/// Complete deterministic executive summary used by the Smart Narrative visual and as a safe fallback.
+	measure 'Smart Narrative Summary' =
+			VAR TotalEnergyValue = [Total Energy]
+			VAR AverageTemperature = [Average Air Temperature]
+			RETURN
+				IF(
+					ISBLANK(TotalEnergyValue),
+					"Không có dữ liệu năng lượng trong phạm vi bộ lọc hiện tại.",
+					"Trong giai đoạn phân tích, phạm vi đang theo dõi là "
+						& [Active Scope Label]
+						& " với tổng mức tiêu thụ đạt "
+						& FORMAT(TotalEnergyValue, "#,##0.00")
+						& " (trung bình "
+						& FORMAT([Daily Average Energy], "#,##0.00")
+						& "/ngày, cường độ EUI đạt "
+						& FORMAT([Energy Use Intensity (EUI)], "#,##0.0000")
+						& ")."
+						& UNICHAR(10) & UNICHAR(10)
+						& "So sánh chuỗi thời gian: mức tiêu thụ "
+						& [MoM Trend Text]
+						& "; YoY "
+						& [YoY Trend Text]
+						& ". Nhiệt độ không khí trung bình ghi nhận là "
+						& IF(ISBLANK(AverageTemperature), "không có dữ liệu", FORMAT(AverageTemperature, "#,##0.0") & "°C")
+						& "."
+						& UNICHAR(10) & UNICHAR(10)
+						& "Cơ cấu tiêu thụ: nguồn năng lượng dẫn đầu là "
+						& [Top Meter Type]
+						& ", và nhóm công năng tiêu thụ lớn nhất là "
+						& [Top Building Type]
+						& "."
+				)
+		displayFolder: 7. AI Narrative Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000309
+
 	/// Share (%) of total energy consumption contributed by the selected buildings relative to all buildings.
 	measure '% of Total Energy' =
 			DIVIDE(

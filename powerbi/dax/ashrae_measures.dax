@@ -136,6 +136,142 @@ DIVIDE([Total Energy] - [Energy Last Month], [Energy Last Month])
 
 
 // ----------------------------------------------------------------------------
+// 7. AI Narrative Measures (Table: 'Energy Consumption')
+// Dynamic, filter-aware values for Member 2 Smart Narrative.
+// ----------------------------------------------------------------------------
+
+// Average daily energy over dates that contain readings (Format: #,##0.00)
+Daily Average Energy =
+DIVIDE(
+    [Total Energy],
+    DISTINCTCOUNT('Energy Consumption'[Date Key])
+)
+
+// Same period in the previous year; blank for the 2016-only dataset (Format: #,##0.00)
+Energy Last Year =
+CALCULATE(
+    [Total Energy],
+    SAMEPERIODLASTYEAR('Date'[Date])
+)
+
+// Year-over-Year growth; blank without a valid previous-year baseline (Format: 0.00%)
+YoY Growth % =
+DIVIDE([Total Energy] - [Energy Last Year], [Energy Last Year])
+
+// Friendly Vietnamese Month-over-Month status
+MoM Trend Text =
+VAR GrowthRate = [MoM Growth %]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK([Total Energy]), "không có dữ liệu trong phạm vi lọc hiện tại",
+        ISBLANK(GrowthRate), "chưa có dữ liệu tháng trước để so sánh (tháng cơ sở)",
+        GrowthRate > 0, "tăng " & FORMAT(GrowthRate, "+0.0%") & " so với tháng trước",
+        GrowthRate < 0, "giảm " & FORMAT(ABS(GrowthRate), "0.0%") & " so với tháng trước",
+        "không đổi (0.0%) so với tháng trước"
+    )
+
+// Friendly YoY status with explicit baseline handling
+YoY Trend Text =
+VAR GrowthRate = [YoY Growth %]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK([Total Energy]), "không có dữ liệu trong phạm vi lọc hiện tại",
+        ISBLANK(GrowthRate), "N/A (năm cơ sở 2016, không có dữ liệu cùng kỳ năm trước)",
+        GrowthRate > 0, "tăng " & FORMAT(GrowthRate, "+0.0%") & " so với cùng kỳ năm trước",
+        GrowthRate < 0, "giảm " & FORMAT(ABS(GrowthRate), "0.0%") & " so với cùng kỳ năm trước",
+        "không đổi (0.0%) so với cùng kỳ năm trước"
+    )
+
+// Scope label: one selected building or number of active buildings
+Active Scope Label =
+IF(
+    HASONEVALUE(Building[Building Name]),
+    SELECTEDVALUE(Building[Building Name])
+        & " ("
+        & COALESCE(SELECTEDVALUE(Building[Building Type]), "không xác định")
+        & ")",
+    FORMAT([Total Buildings], "#,##0") & " tòa nhà"
+)
+
+// Leading meter type in the active filter context, deterministic on ties
+Top Meter Type =
+VAR MeterTotals =
+    FILTER(
+        SUMMARIZE(
+            Meter,
+            Meter[Meter Type],
+            "EnergyValue", [Total Energy]
+        ),
+        NOT ISBLANK([EnergyValue])
+    )
+VAR TopMeter =
+    TOPN(
+        1,
+        MeterTotals,
+        [EnergyValue], DESC,
+        Meter[Meter Type], ASC
+    )
+RETURN
+    COALESCE(MAXX(TopMeter, Meter[Meter Type]), "không có dữ liệu")
+
+// Leading building type in the active filter context, deterministic on ties
+Top Building Type =
+VAR BuildingTypeTotals =
+    FILTER(
+        SUMMARIZE(
+            Building,
+            Building[Building Type],
+            "EnergyValue", [Total Energy]
+        ),
+        NOT ISBLANK([EnergyValue])
+    )
+VAR TopBuildingType =
+    TOPN(
+        1,
+        BuildingTypeTotals,
+        [EnergyValue], DESC,
+        Building[Building Type], ASC
+    )
+RETURN
+    COALESCE(MAXX(TopBuildingType, Building[Building Type]), "không có dữ liệu")
+
+// Complete deterministic narrative; also serves as a no-AI fallback
+Smart Narrative Summary =
+VAR TotalEnergyValue = [Total Energy]
+VAR AverageTemperature = [Average Air Temperature]
+RETURN
+    IF(
+        ISBLANK(TotalEnergyValue),
+        "Không có dữ liệu năng lượng trong phạm vi bộ lọc hiện tại.",
+        "Trong giai đoạn phân tích, phạm vi đang theo dõi là "
+            & [Active Scope Label]
+            & " với tổng mức tiêu thụ đạt "
+            & FORMAT(TotalEnergyValue, "#,##0.00")
+            & " (trung bình "
+            & FORMAT([Daily Average Energy], "#,##0.00")
+            & "/ngày, cường độ EUI đạt "
+            & FORMAT([Energy Use Intensity (EUI)], "#,##0.0000")
+            & ")."
+            & UNICHAR(10) & UNICHAR(10)
+            & "So sánh chuỗi thời gian: mức tiêu thụ "
+            & [MoM Trend Text]
+            & "; YoY "
+            & [YoY Trend Text]
+            & ". Nhiệt độ không khí trung bình ghi nhận là "
+            & IF(ISBLANK(AverageTemperature), "không có dữ liệu", FORMAT(AverageTemperature, "#,##0.0") & "°C")
+            & "."
+            & UNICHAR(10) & UNICHAR(10)
+            & "Cơ cấu tiêu thụ: nguồn năng lượng dẫn đầu là "
+            & [Top Meter Type]
+            & ", và nhóm công năng tiêu thụ lớn nhất là "
+            & [Top Building Type]
+            & "."
+    )
+
+
+// ----------------------------------------------------------------------------
 // 4. Ratios & Data Quality (Table: 'Energy Consumption')
 // ----------------------------------------------------------------------------
 
