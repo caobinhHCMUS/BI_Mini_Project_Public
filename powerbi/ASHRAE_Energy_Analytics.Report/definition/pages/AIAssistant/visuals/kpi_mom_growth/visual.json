@@ -6,7 +6,8 @@
     "y": 90,
     "z": 3300,
     "height": 100,
-    "width": 312
+    "width": 312,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Energy Consumption.MoM Growth %",
               "nativeQueryRef": "MoM Growth %",
-              "displayName": "MoM Growth %",
-              "active": true
+              "active": true,
+              "displayName": "MoM Growth %"
             }
           ]
         }

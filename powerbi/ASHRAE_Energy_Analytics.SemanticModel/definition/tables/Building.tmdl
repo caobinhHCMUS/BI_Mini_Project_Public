@@ -125,3 +125,4 @@ table Building
 					dds_dim_building = Source{[Schema="dds",Item="dim_building"]}[Data]
 				in
 					dds_dim_building
+

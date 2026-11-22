@@ -27,8 +27,8 @@
               },
               "queryRef": "Site.Site ID",
               "nativeQueryRef": "Site ID",
-              "displayName": "Site",
-              "active": true
+              "active": true,
+              "displayName": "Site"
             }
           ]
         }
@@ -55,23 +55,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "f101site000000000001",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Site"
-              }
-            },
-            "Property": "Site ID"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

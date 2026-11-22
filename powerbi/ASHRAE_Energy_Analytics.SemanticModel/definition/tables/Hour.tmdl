@@ -40,3 +40,4 @@ table Hour
 					dds_dim_hour = Source{[Schema="dds",Item="dim_hour"]}[Data]
 				in
 					dds_dim_hour
+

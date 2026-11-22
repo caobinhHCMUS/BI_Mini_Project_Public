@@ -13,12 +13,24 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "building": {} },
-			        { "buildings": {} },
-			        { "facility": {} },
-			        { "facilities": {} },
-			        { "tòa nhà": {} },
-			        { "toa nha": {} }
+			        {
+			          "building": {}
+			        },
+			        {
+			          "buildings": {}
+			        },
+			        {
+			          "facility": {}
+			        },
+			        {
+			          "facilities": {}
+			        },
+			        {
+			          "tòa nhà": {}
+			        },
+			        {
+			          "toa nha": {}
+			        }
 			      ]
 			    },
 			    "building.building_type": {
@@ -30,16 +42,36 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "building type": {} },
-			        { "primary use": {} },
-			        { "building use": {} },
-			        { "facility type": {} },
-			        { "building category": {} },
-			        { "loại tòa nhà": {} },
-			        { "loai toa nha": {} },
-			        { "công năng": {} },
-			        { "cong nang": {} },
-			        { "nhóm công năng": {} }
+			        {
+			          "building type": {}
+			        },
+			        {
+			          "primary use": {}
+			        },
+			        {
+			          "building use": {}
+			        },
+			        {
+			          "facility type": {}
+			        },
+			        {
+			          "building category": {}
+			        },
+			        {
+			          "loại tòa nhà": {}
+			        },
+			        {
+			          "loai toa nha": {}
+			        },
+			        {
+			          "công năng": {}
+			        },
+			        {
+			          "cong nang": {}
+			        },
+			        {
+			          "nhóm công năng": {}
+			        }
 			      ]
 			    },
 			    "building.building_name": {
@@ -51,13 +83,27 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "building name": {} },
-			        { "building": {} },
-			        { "buildings": {} },
-			        { "tên tòa nhà": {} },
-			        { "mã tòa nhà": {} },
-			        { "tòa nhà": {} },
-			        { "toa nha": {} }
+			        {
+			          "building name": {}
+			        },
+			        {
+			          "building": {}
+			        },
+			        {
+			          "buildings": {}
+			        },
+			        {
+			          "tên tòa nhà": {}
+			        },
+			        {
+			          "mã tòa nhà": {}
+			        },
+			        {
+			          "tòa nhà": {}
+			        },
+			        {
+			          "toa nha": {}
+			        }
 			      ]
 			    },
 			    "building.building_area": {
@@ -69,14 +115,40 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "building area": {} },
-			        { "square feet": {} },
-			        { "floor area": {} },
-			        { "area": {} },
-			        { "size": {} },
-			        { "diện tích": {} },
-			        { "dien tich": {} },
-			        { "diện tích sàn": {} }
+			        {
+			          "building area": {}
+			        },
+			        {
+			          "square feet": {}
+			        },
+			        {
+			          "floor area": {}
+			        },
+			        {
+			          "area": {}
+			        },
+			        {
+			          "size": {}
+			        },
+			        {
+			          "diện tích": {}
+			        },
+			        {
+			          "dien tich": {}
+			        },
+			        {
+			          "diện tích sàn": {}
+			        },
+			        {
+			          "Building Area (sq ft)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "building.year_built": {
@@ -88,11 +160,21 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "year built": {} },
-			        { "construction year": {} },
-			        { "built year": {} },
-			        { "năm xây dựng": {} },
-			        { "nam xay dung": {} }
+			        {
+			          "year built": {}
+			        },
+			        {
+			          "construction year": {}
+			        },
+			        {
+			          "built year": {}
+			        },
+			        {
+			          "năm xây dựng": {}
+			        },
+			        {
+			          "nam xay dung": {}
+			        }
 			      ]
 			    },
 			    "building.floor_count": {
@@ -104,12 +186,24 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "floor count": {} },
-			        { "floors": {} },
-			        { "stories": {} },
-			        { "number of floors": {} },
-			        { "số tầng": {} },
-			        { "so tang": {} }
+			        {
+			          "floor count": {}
+			        },
+			        {
+			          "floors": {}
+			        },
+			        {
+			          "stories": {}
+			        },
+			        {
+			          "number of floors": {}
+			        },
+			        {
+			          "số tầng": {}
+			        },
+			        {
+			          "so tang": {}
+			        }
 			      ]
 			    },
 			    "building.age_group": {
@@ -121,11 +215,21 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "building age group": {} },
-			        { "age group": {} },
-			        { "building age": {} },
-			        { "nhóm tuổi": {} },
-			        { "tuổi tòa nhà": {} }
+			        {
+			          "building age group": {}
+			        },
+			        {
+			          "age group": {}
+			        },
+			        {
+			          "building age": {}
+			        },
+			        {
+			          "nhóm tuổi": {}
+			        },
+			        {
+			          "tuổi tòa nhà": {}
+			        }
 			      ]
 			    },
 			    "building.size_group": {
@@ -137,11 +241,31 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "building size group": {} },
-			        { "size group": {} },
-			        { "area group": {} },
-			        { "nhóm diện tích": {} },
-			        { "quy mô": {} }
+			        {
+			          "building size group": {}
+			        },
+			        {
+			          "size group": {}
+			        },
+			        {
+			          "area group": {}
+			        },
+			        {
+			          "nhóm diện tích": {}
+			        },
+			        {
+			          "quy mô": {}
+			        },
+			        {
+			          "By Area Group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "building.floor_group": {
@@ -153,9 +277,25 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "floor count group": {} },
-			        { "floor group": {} },
-			        { "nhóm số tầng": {} }
+			        {
+			          "floor count group": {}
+			        },
+			        {
+			          "floor group": {}
+			        },
+			        {
+			          "nhóm số tầng": {}
+			        },
+			        {
+			          "By Floor Group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "meter": {
@@ -166,11 +306,21 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "meter": {} },
-			        { "meters": {} },
-			        { "energy source": {} },
-			        { "công tơ": {} },
-			        { "loại năng lượng": {} }
+			        {
+			          "meter": {}
+			        },
+			        {
+			          "meters": {}
+			        },
+			        {
+			          "energy source": {}
+			        },
+			        {
+			          "công tơ": {}
+			        },
+			        {
+			          "loại năng lượng": {}
+			        }
 			      ]
 			    },
 			    "meter.meter_type": {
@@ -182,15 +332,33 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "meter type": {} },
-			        { "energy type": {} },
-			        { "meter name": {} },
-			        { "meter": {} },
-			        { "fuel type": {} },
-			        { "loại năng lượng": {} },
-			        { "loai nang luong": {} },
-			        { "loại công tơ": {} },
-			        { "nguồn năng lượng": {} }
+			        {
+			          "meter type": {}
+			        },
+			        {
+			          "energy type": {}
+			        },
+			        {
+			          "meter name": {}
+			        },
+			        {
+			          "meter": {}
+			        },
+			        {
+			          "fuel type": {}
+			        },
+			        {
+			          "loại năng lượng": {}
+			        },
+			        {
+			          "loai nang luong": {}
+			        },
+			        {
+			          "loại công tơ": {}
+			        },
+			        {
+			          "nguồn năng lượng": {}
+			        }
 			      ]
 			    },
 			    "site": {
@@ -201,12 +369,24 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "site": {} },
-			        { "sites": {} },
-			        { "campus": {} },
-			        { "location": {} },
-			        { "khu vực": {} },
-			        { "khu vuc": {} }
+			        {
+			          "site": {}
+			        },
+			        {
+			          "sites": {}
+			        },
+			        {
+			          "campus": {}
+			        },
+			        {
+			          "location": {}
+			        },
+			        {
+			          "khu vực": {}
+			        },
+			        {
+			          "khu vuc": {}
+			        }
 			      ]
 			    },
 			    "site.site_name": {
@@ -218,13 +398,27 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "site name": {} },
-			        { "site": {} },
-			        { "campus": {} },
-			        { "location": {} },
-			        { "khu vực": {} },
-			        { "khu vuc": {} },
-			        { "cơ sở": {} }
+			        {
+			          "site name": {}
+			        },
+			        {
+			          "site": {}
+			        },
+			        {
+			          "campus": {}
+			        },
+			        {
+			          "location": {}
+			        },
+			        {
+			          "khu vực": {}
+			        },
+			        {
+			          "khu vuc": {}
+			        },
+			        {
+			          "cơ sở": {}
+			        }
 			      ]
 			    },
 			    "temperature.temperature_band": {
@@ -236,12 +430,24 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "temperature band": {} },
-			        { "temperature range": {} },
-			        { "temp band": {} },
-			        { "dải nhiệt độ": {} },
-			        { "dai nhiet do": {} },
-			        { "mức nhiệt độ": {} }
+			        {
+			          "temperature band": {}
+			        },
+			        {
+			          "temperature range": {}
+			        },
+			        {
+			          "temp band": {}
+			        },
+			        {
+			          "dải nhiệt độ": {}
+			        },
+			        {
+			          "dai nhiet do": {}
+			        },
+			        {
+			          "mức nhiệt độ": {}
+			        }
 			      ]
 			    },
 			    "date.date": {
@@ -253,12 +459,34 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "date": {} },
-			        { "day": {} },
-			        { "analysis period": {} },
-			        { "ngày": {} },
-			        { "ngay": {} },
-			        { "thời gian": {} }
+			        {
+			          "date": {}
+			        },
+			        {
+			          "day": {}
+			        },
+			        {
+			          "analysis period": {}
+			        },
+			        {
+			          "ngày": {}
+			        },
+			        {
+			          "ngay": {}
+			        },
+			        {
+			          "thời gian": {}
+			        },
+			        {
+			          "Observation Date": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "date.month_name": {
@@ -270,10 +498,18 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "month": {} },
-			        { "month name": {} },
-			        { "tháng": {} },
-			        { "thang": {} }
+			        {
+			          "month": {}
+			        },
+			        {
+			          "month name": {}
+			        },
+			        {
+			          "tháng": {}
+			        },
+			        {
+			          "thang": {}
+			        }
 			      ]
 			    },
 			    "date.year_month": {
@@ -285,9 +521,25 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "year month": {} },
-			        { "year-month": {} },
-			        { "năm tháng": {} }
+			        {
+			          "year month": {}
+			        },
+			        {
+			          "year-month": {}
+			        },
+			        {
+			          "năm tháng": {}
+			        },
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "date.day_name": {
@@ -299,11 +551,21 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "day name": {} },
-			        { "day of week": {} },
-			        { "weekday": {} },
-			        { "thứ": {} },
-			        { "ngày trong tuần": {} }
+			        {
+			          "day name": {}
+			        },
+			        {
+			          "day of week": {}
+			        },
+			        {
+			          "weekday": {}
+			        },
+			        {
+			          "thứ": {}
+			        },
+			        {
+			          "ngày trong tuần": {}
+			        }
 			      ]
 			    },
 			    "date.day_type": {
@@ -315,10 +577,18 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "day type": {} },
-			        { "weekday vs weekend": {} },
-			        { "loại ngày": {} },
-			        { "cuối tuần": {} }
+			        {
+			          "day type": {}
+			        },
+			        {
+			          "weekday vs weekend": {}
+			        },
+			        {
+			          "loại ngày": {}
+			        },
+			        {
+			          "cuối tuần": {}
+			        }
 			      ]
 			    },
 			    "hour.hour_of_day": {
@@ -330,10 +600,18 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "hour": {} },
-			        { "hour of day": {} },
-			        { "giờ": {} },
-			        { "gio": {} }
+			        {
+			          "hour": {}
+			        },
+			        {
+			          "hour of day": {}
+			        },
+			        {
+			          "giờ": {}
+			        },
+			        {
+			          "gio": {}
+			        }
 			      ]
 			    },
 			    "hour.time_of_day": {
@@ -345,10 +623,18 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "time of day": {} },
-			        { "period of day": {} },
-			        { "khung giờ": {} },
-			        { "buổi": {} }
+			        {
+			          "time of day": {}
+			        },
+			        {
+			          "period of day": {}
+			        },
+			        {
+			          "khung giờ": {}
+			        },
+			        {
+			          "buổi": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.total_energy": {
@@ -360,18 +646,52 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "total energy": {} },
-			        { "energy": {} },
-			        { "energy consumption": {} },
-			        { "consumption": {} },
-			        { "energy usage": {} },
-			        { "meter reading": {} },
-			        { "tổng năng lượng": {} },
-			        { "tong nang luong": {} },
-			        { "tổng tiêu thụ": {} },
-			        { "tong tieu thu": {} },
-			        { "tiêu thụ năng lượng": {} },
-			        { "năng lượng": {} }
+			        {
+			          "total energy": {}
+			        },
+			        {
+			          "energy": {}
+			        },
+			        {
+			          "energy consumption": {}
+			        },
+			        {
+			          "consumption": {}
+			        },
+			        {
+			          "energy usage": {}
+			        },
+			        {
+			          "meter reading": {}
+			        },
+			        {
+			          "tổng năng lượng": {}
+			        },
+			        {
+			          "tong nang luong": {}
+			        },
+			        {
+			          "tổng tiêu thụ": {}
+			        },
+			        {
+			          "tong tieu thu": {}
+			        },
+			        {
+			          "tiêu thụ năng lượng": {}
+			        },
+			        {
+			          "năng lượng": {}
+			        },
+			        {
+			          "Total Energy (kWh equivalent)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "energy_consumption.total_buildings": {
@@ -383,12 +703,24 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "total buildings": {} },
-			        { "building count": {} },
-			        { "number of buildings": {} },
-			        { "số tòa nhà": {} },
-			        { "so toa nha": {} },
-			        { "số lượng tòa nhà": {} }
+			        {
+			          "total buildings": {}
+			        },
+			        {
+			          "building count": {}
+			        },
+			        {
+			          "number of buildings": {}
+			        },
+			        {
+			          "số tòa nhà": {}
+			        },
+			        {
+			          "so toa nha": {}
+			        },
+			        {
+			          "số lượng tòa nhà": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.electricity_consumption": {
@@ -400,18 +732,42 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "electricity consumption": {} },
-			        { "electricity": {} },
-			        { "electric": {} },
-			        { "power": {} },
-			        { "meter type 0": {} },
-			        { "meter 0": {} },
-			        { "điện": {} },
-			        { "dien": {} },
-			        { "điện năng": {} },
-			        { "dien nang": {} },
-			        { "tiêu thụ điện": {} },
-			        { "tieu thu dien": {} }
+			        {
+			          "electricity consumption": {}
+			        },
+			        {
+			          "electricity": {}
+			        },
+			        {
+			          "electric": {}
+			        },
+			        {
+			          "power": {}
+			        },
+			        {
+			          "meter type 0": {}
+			        },
+			        {
+			          "meter 0": {}
+			        },
+			        {
+			          "điện": {}
+			        },
+			        {
+			          "dien": {}
+			        },
+			        {
+			          "điện năng": {}
+			        },
+			        {
+			          "dien nang": {}
+			        },
+			        {
+			          "tiêu thụ điện": {}
+			        },
+			        {
+			          "tieu thu dien": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.chilled_water_consumption": {
@@ -423,14 +779,30 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "chilled water consumption": {} },
-			        { "chilled water": {} },
-			        { "cooling": {} },
-			        { "meter type 1": {} },
-			        { "meter 1": {} },
-			        { "nước lạnh": {} },
-			        { "nuoc lanh": {} },
-			        { "làm mát": {} }
+			        {
+			          "chilled water consumption": {}
+			        },
+			        {
+			          "chilled water": {}
+			        },
+			        {
+			          "cooling": {}
+			        },
+			        {
+			          "meter type 1": {}
+			        },
+			        {
+			          "meter 1": {}
+			        },
+			        {
+			          "nước lạnh": {}
+			        },
+			        {
+			          "nuoc lanh": {}
+			        },
+			        {
+			          "làm mát": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.steam_consumption": {
@@ -442,14 +814,30 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "steam consumption": {} },
-			        { "steam": {} },
-			        { "heating": {} },
-			        { "meter type 2": {} },
-			        { "meter 2": {} },
-			        { "hơi nước": {} },
-			        { "hoi nuoc": {} },
-			        { "sưởi": {} }
+			        {
+			          "steam consumption": {}
+			        },
+			        {
+			          "steam": {}
+			        },
+			        {
+			          "heating": {}
+			        },
+			        {
+			          "meter type 2": {}
+			        },
+			        {
+			          "meter 2": {}
+			        },
+			        {
+			          "hơi nước": {}
+			        },
+			        {
+			          "hoi nuoc": {}
+			        },
+			        {
+			          "sưởi": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.hot_water_consumption": {
@@ -461,12 +849,24 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "hot water consumption": {} },
-			        { "hot water": {} },
-			        { "meter type 3": {} },
-			        { "meter 3": {} },
-			        { "nước nóng": {} },
-			        { "nuoc nong": {} }
+			        {
+			          "hot water consumption": {}
+			        },
+			        {
+			          "hot water": {}
+			        },
+			        {
+			          "meter type 3": {}
+			        },
+			        {
+			          "meter 3": {}
+			        },
+			        {
+			          "nước nóng": {}
+			        },
+			        {
+			          "nuoc nong": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.eui": {
@@ -478,14 +878,40 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "EUI": {} },
-			        { "energy use intensity": {} },
-			        { "energy intensity": {} },
-			        { "intensity": {} },
-			        { "energy efficiency": {} },
-			        { "cường độ năng lượng": {} },
-			        { "cuong do nang luong": {} },
-			        { "hiệu suất năng lượng": {} }
+			        {
+			          "EUI": {}
+			        },
+			        {
+			          "energy use intensity": {}
+			        },
+			        {
+			          "energy intensity": {}
+			        },
+			        {
+			          "intensity": {}
+			        },
+			        {
+			          "energy efficiency": {}
+			        },
+			        {
+			          "cường độ năng lượng": {}
+			        },
+			        {
+			          "cuong do nang luong": {}
+			        },
+			        {
+			          "hiệu suất năng lượng": {}
+			        },
+			        {
+			          "Energy Use Intensity (EUI)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "energy_consumption.overall_eui": {
@@ -497,9 +923,25 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "overall EUI": {} },
-			        { "benchmark EUI": {} },
-			        { "EUI tổng thể": {} }
+			        {
+			          "overall EUI": {}
+			        },
+			        {
+			          "benchmark EUI": {}
+			        },
+			        {
+			          "EUI tổng thể": {}
+			        },
+			        {
+			          "Overall EUI (kWh eq/sq ft)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "energy_consumption.average_consumption": {
@@ -511,11 +953,21 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "average consumption": {} },
-			        { "energy per building": {} },
-			        { "avg consumption": {} },
-			        { "tiêu thụ trung bình": {} },
-			        { "trung bình mỗi tòa nhà": {} }
+			        {
+			          "average consumption": {}
+			        },
+			        {
+			          "energy per building": {}
+			        },
+			        {
+			          "avg consumption": {}
+			        },
+			        {
+			          "tiêu thụ trung bình": {}
+			        },
+			        {
+			          "trung bình mỗi tòa nhà": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.total_floor_area": {
@@ -527,9 +979,15 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "total floor area": {} },
-			        { "total area": {} },
-			        { "tổng diện tích": {} }
+			        {
+			          "total floor area": {}
+			        },
+			        {
+			          "total area": {}
+			        },
+			        {
+			          "tổng diện tích": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.energy_last_month": {
@@ -541,11 +999,21 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "energy last month": {} },
-			        { "last month energy": {} },
-			        { "previous month energy": {} },
-			        { "năng lượng tháng trước": {} },
-			        { "tháng trước": {} }
+			        {
+			          "energy last month": {}
+			        },
+			        {
+			          "last month energy": {}
+			        },
+			        {
+			          "previous month energy": {}
+			        },
+			        {
+			          "năng lượng tháng trước": {}
+			        },
+			        {
+			          "tháng trước": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.mom_growth": {
@@ -557,12 +1025,34 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "MoM growth": {} },
-			        { "month over month growth": {} },
-			        { "monthly growth": {} },
-			        { "growth rate": {} },
-			        { "tăng trưởng tháng": {} },
-			        { "tang truong thang": {} }
+			        {
+			          "MoM growth": {}
+			        },
+			        {
+			          "month over month growth": {}
+			        },
+			        {
+			          "monthly growth": {}
+			        },
+			        {
+			          "growth rate": {}
+			        },
+			        {
+			          "tăng trưởng tháng": {}
+			        },
+			        {
+			          "tang truong thang": {}
+			        },
+			        {
+			          "MoM Growth %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "energy_consumption.pct_of_total_energy": {
@@ -574,11 +1064,21 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "energy share": {} },
-			        { "share of energy": {} },
-			        { "percent of total energy": {} },
-			        { "tỷ trọng năng lượng": {} },
-			        { "ty trong": {} }
+			        {
+			          "energy share": {}
+			        },
+			        {
+			          "share of energy": {}
+			        },
+			        {
+			          "percent of total energy": {}
+			        },
+			        {
+			          "tỷ trọng năng lượng": {}
+			        },
+			        {
+			          "ty trong": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.zero_reading_count": {
@@ -590,11 +1090,21 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "zero readings": {} },
-			        { "zero reading count": {} },
-			        { "meter outages": {} },
-			        { "downtime": {} },
-			        { "chỉ số bằng 0": {} }
+			        {
+			          "zero readings": {}
+			        },
+			        {
+			          "zero reading count": {}
+			        },
+			        {
+			          "meter outages": {}
+			        },
+			        {
+			          "downtime": {}
+			        },
+			        {
+			          "chỉ số bằng 0": {}
+			        }
 			      ]
 			    },
 			    "energy_consumption.building_eui_rank": {
@@ -606,9 +1116,15 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "EUI rank": {} },
-			        { "rank": {} },
-			        { "xếp hạng EUI": {} }
+			        {
+			          "EUI rank": {}
+			        },
+			        {
+			          "rank": {}
+			        },
+			        {
+			          "xếp hạng EUI": {}
+			        }
 			      ]
 			    },
 			    "weather.average_air_temperature": {
@@ -620,14 +1136,60 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "average air temperature": {} },
-			        { "average temperature": {} },
-			        { "air temperature": {} },
-			        { "temperature": {} },
-			        { "temp": {} },
-			        { "nhiệt độ": {} },
-			        { "nhiet do": {} },
-			        { "nhiệt độ trung bình": {} }
+			        {
+			          "average air temperature": {}
+			        },
+			        {
+			          "average temperature": {}
+			        },
+			        {
+			          "air temperature": {}
+			        },
+			        {
+			          "temperature": {}
+			        },
+			        {
+			          "temp": {}
+			        },
+			        {
+			          "nhiệt độ": {}
+			        },
+			        {
+			          "nhiet do": {}
+			        },
+			        {
+			          "nhiệt độ trung bình": {}
+			        },
+			        {
+			          "Avg Air Temperature (°C)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Outdoor Temperature (°C)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Average Air Temperature (C)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "weather.average_wind_speed": {
@@ -639,12 +1201,44 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "average wind speed": {} },
-			        { "wind speed": {} },
-			        { "wind": {} },
-			        { "tốc độ gió": {} },
-			        { "toc do gio": {} },
-			        { "gió": {} }
+			        {
+			          "average wind speed": {}
+			        },
+			        {
+			          "wind speed": {}
+			        },
+			        {
+			          "wind": {}
+			        },
+			        {
+			          "tốc độ gió": {}
+			        },
+			        {
+			          "toc do gio": {}
+			        },
+			        {
+			          "gió": {}
+			        },
+			        {
+			          "Wind Speed (m/s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Average Wind Speed (m/s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "weather.max_air_temperature": {
@@ -656,10 +1250,18 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "max temperature": {} },
-			        { "highest temperature": {} },
-			        { "peak temperature": {} },
-			        { "nhiệt độ cao nhất": {} }
+			        {
+			          "max temperature": {}
+			        },
+			        {
+			          "highest temperature": {}
+			        },
+			        {
+			          "peak temperature": {}
+			        },
+			        {
+			          "nhiệt độ cao nhất": {}
+			        }
 			      ]
 			    },
 			    "weather.min_air_temperature": {
@@ -671,10 +1273,28 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "min temperature": {} },
-			        { "lowest temperature": {} },
-			        { "coldest temperature": {} },
-			        { "nhiệt độ thấp nhất": {} }
+			        {
+			          "min temperature": {}
+			        },
+			        {
+			          "lowest temperature": {}
+			        },
+			        {
+			          "coldest temperature": {}
+			        },
+			        {
+			          "nhiệt độ thấp nhất": {}
+			        },
+			        {
+			          "Minimum Air Temperature (C)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    },
 			    "weather.air_temperature_c": {
@@ -686,8 +1306,12 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "outdoor temperature": {} },
-			        { "celsius temperature": {} }
+			        {
+			          "outdoor temperature": {}
+			        },
+			        {
+			          "celsius temperature": {}
+			        }
 			      ]
 			    },
 			    "weather.wind_speed_ms": {
@@ -699,9 +1323,584 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        { "wind velocity": {} }
+			        {
+			          "wind velocity": {}
+			        }
+			      ]
+			    },
+			    "building.building_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Building",
+			          "ConceptualProperty": "Building ID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Building ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "building.building_age_era": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Building",
+			          "ConceptualProperty": "Building Age Era"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Building Age Era": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Building Age Era (Pre-1980)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.missing_floor_count_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Missing Floor Count %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Missing Floor Count (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.selected_building_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Selected Building Type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Primary Use": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.building_area_measure_sq_ft": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Building Area Measure (sq ft)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Square Feet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Building Area (sq ft)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.missing_floor_note": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Missing Floor Note"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Missing Floor Count": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.dashboard_dataset_badge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Dashboard Dataset Badge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ASHRAE 2016": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.dashboard_page_2_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Dashboard Page 2 Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Facility & Operational Profiling": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.floor_data_valid_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Floor Data Valid %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Floor Data Valid (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.selected_site_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Selected Site ID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Site ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.selected_year_built": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Selected Year Built"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Year Built": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.selected_floor_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Selected Floor Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Floor Count": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.outlier_building_flag": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Outlier Building Flag"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outlier Flag": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.sidebar_title_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Sidebar Title Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Filters": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Filters (Synced from Page 2)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.correlation_energy_vs_wind_speed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Correlation Energy vs Wind Speed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Wind Sensitivity (r)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Corr vs Wind Speed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Corr Energy vs Wind Speed (r)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.correlation_energy_vs_temperature": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Correlation Energy vs Temperature"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Corr vs Outdoor Temp": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.correlation_energy_vs_cloud_coverage": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Correlation Energy vs Cloud Coverage"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Corr vs Cloud Coverage": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Corr Energy vs Cloud (r)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.dashboard_page_3_badge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Dashboard Page 3 Badge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mục 3.4.C • Weather x Building": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.dashboard_page_3_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Dashboard Page 3 Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Weather & Root Cause Analysis": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.average_hourly_energy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Average Hourly Energy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Avg Energy Reading": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Avg Energy / Hour (Raw)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Average Hourly Energy (kWh)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.ai_hub_badge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "AI Hub Badge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "AI Q&A • ASHRAE 2016": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.ai_hub_page_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "AI Hub Page Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "AI Energy Assistant": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.ai_llm_slot_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "AI LLM Slot Label"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "site.site_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Site",
+			          "ConceptualProperty": "Site ID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Site": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
 			      ]
 			    }
 			  }
 			}
 		contentType: json
+

@@ -6,7 +6,8 @@
     "y": 90,
     "z": 3000,
     "height": 100,
-    "width": 312
+    "width": 312,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "card",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Energy Consumption.Total Energy",
               "nativeQueryRef": "Total Energy",
-              "displayName": "Total Energy",
-              "active": true
+              "active": true,
+              "displayName": "Total Energy"
             }
           ]
         }

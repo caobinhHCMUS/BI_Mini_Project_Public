@@ -33,3 +33,4 @@ table Site
 					dds_dim_site = Source{[Schema="dds",Item="dim_site"]}[Data]
 				in
 					dds_dim_site
+

@@ -27,8 +27,8 @@
               },
               "queryRef": "Building.Building Type",
               "nativeQueryRef": "Building Type",
-              "displayName": "Primary Use",
-              "active": true
+              "active": true,
+              "displayName": "Primary Use"
             }
           ]
         }
@@ -55,23 +55,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "f102puse000000000002",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Building"
-              }
-            },
-            "Property": "Building Type"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

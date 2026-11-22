@@ -79,7 +79,7 @@ table Date
 		sortByColumn: 'Month Number'
 
 	/// Chronological Year-Month label (YYYY-MM) for monthly trends and LLM JSON summaries.
-	column 'Year-Month' = FORMAT('Date'[Date], "yyyy-MM")
+	column Year-Month = FORMAT('Date'[Date], "yyyy-MM")
 		dataType: string
 		lineageTag: 4a010000-0000-4000-8000-000000000110
 		summarizeBy: none
@@ -118,3 +118,4 @@ table Date
 					TypedDate = Table.TransformColumnTypes(dds_dim_date, {{"full_date", type date}})
 				in
 					TypedDate
+

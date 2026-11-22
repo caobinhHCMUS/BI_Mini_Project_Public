@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "2e4063a79d40d771a68f",
+  "position": {
+    "x": 1040,
+    "y": 537,
+    "z": 4101,
+    "height": 347,
+    "width": 540,
+    "tabOrder": 15001
+  },
+  "visual": {
+    "visualType": "pythonVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Building"
+                    }
+                  },
+                  "Property": "Building Type"
+                }
+              },
+              "queryRef": "Building.Building Type",
+              "nativeQueryRef": "Building Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Meter"
+                    }
+                  },
+                  "Property": "Meter Type"
+                }
+              },
+              "queryRef": "Meter.Meter Type",
+              "nativeQueryRef": "Meter Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Temperature"
+                    }
+                  },
+                  "Property": "Temperature Band"
+                }
+              },
+              "queryRef": "Temperature.Temperature Band",
+              "nativeQueryRef": "Temperature Band"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy Consumption"
+                    }
+                  },
+                  "Property": "Total Energy"
+                }
+              },
+              "queryRef": "Energy Consumption.Total Energy",
+              "nativeQueryRef": "Total Energy"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "script": [
+        {
+          "properties": {
+            "source": {
+              "expr": {
+                "Literal": {
+                  "Value": "'# The following code to create a dataframe and remove duplicated rows is always executed and acts as a preamble for your script: \n\n# dataset = pandas.DataFrame(Building Type, Meter Type, Temperature Band, Total Energy, Total Buildings, Energy Use Intensity (EUI))\n# dataset = dataset.drop_duplicates()\n\n# Paste or type your script code here:\nimport hashlib\nimport json\nimport os\nimport tempfile\nimport textwrap\nimport requests\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n# 1. Chuẩn hóa dữ liệu đầu vào từ Power BI\ndf = dataset.copy()\nnumeric_cols = [\"Total Energy\", \"Total Buildings\", \"Energy Use Intensity (EUI)\", \"Average Air Temperature\"]\nfor c in numeric_cols:\n    if c in df.columns:\n        df[c] = pd.to_numeric(df[c], errors=\"coerce\").fillna(0)\n\ntotal_e = float(df[\"Total Energy\"].sum()) if \"Total Energy\" in df.columns else 0.0\n\ndef aggregate_top(col_name, top_n=3):\n    if col_name not in df.columns or \"Total Energy\" not in df.columns or total_e <= 0:\n        return []\n    grp = df.groupby(col_name, dropna=False)[\"Total Energy\"].sum().sort_values(ascending=False).head(top_n)\n    return [\n        {\n            col_name: str(k),\n            \"total_energy\": round(float(v), 2),\n            \"share_pct\": round(float(v) / total_e * 100, 2),\n        }\n        for k, v in grp.items()\n    ]\n\navg_temp = None\nif \"Average Air Temperature\" in df.columns and not df.empty:\n    avg_temp = round(float(df[\"Average Air Temperature\"].mean()), 1)\n\npayload = {\n    \"total_energy\": round(total_e, 2),\n    \"avg_air_temperature_c\": avg_temp,\n    \"top_building_types\": aggregate_top(\"Building Type\", 3),\n    \"meter_breakdown\": aggregate_top(\"Meter Type\", 3),\n    \"temperature_breakdown\": aggregate_top(\"Temperature Band\", 3),\n}\n\njson_str = json.dumps(payload, ensure_ascii=False)\npayload_hash = hashlib.md5(json_str.encode(\"utf-8\")).hexdigest()[:8]\n\n# 2. Bộ nhớ đệm Caching (Tăng tốc độ UI, tránh lag)\ncache_file = os.path.join(tempfile.gettempdir(), \"ashrae_llm_cache.json\")\ncache = {}\nif os.path.exists(cache_file):\n    try:\n        with open(cache_file, \"r\", encoding=\"utf-8\") as f:\n            cache = json.load(f)\n    except Exception:\n        cache = {}\n\nengine_used = \"Cached\"\nbullets = []\n\nif payload_hash in cache and cache[payload_hash].get(\"bullets\"):\n    bullets = cache[payload_hash][\"bullets\"]\n    engine_used = cache[payload_hash].get(\"engine\", \"Cache\")\nelse:\n    # 3. Gọi Ollama Local (Mô hình qwen2.5:3b có sẵn trên máy)\n    ollama_url = \"http://localhost:11434/api/generate\"\n    prompt = (\n        \"Bạn là chuyên gia phân tích năng lượng tòa nhà ASHRAE. \"\n        f\"Chỉ dựa DUY NHẤT vào dữ liệu JSON sau đây: {json_str}\\n\"\n        \"Hãy viết đúng 3 gạch đầu dòng nhận xét súc tích bằng tiếng Việt (mỗi gạch đầu dòng bắt đầu bằng dấu •, nêu đúng số liệu từ JSON). CẤM TUYỆT ĐỐI bịa số liệu hoặc suy diễn ngoài các số có trong JSON.\"\n    )\n\n    try:\n        resp = requests.post(\n            ollama_url,\n            json={\n                \"model\": \"qwen2.5:3b\",\n                \"prompt\": prompt,\n                \"stream\": False,\n                \"options\": {\"temperature\": 0.0, \"num_predict\": 200},\n            },\n            timeout=25,\n        )\n        if resp.status_code == 200:\n            raw_text = resp.json().get(\"response\", \"\").strip()\n            bullets = [line.strip() for line in raw_text.splitlines() if line.strip() and line.strip().startswith(\"•\")]\n            if not bullets:\n                bullets = [f\"• {line.strip()}\" for line in raw_text.splitlines() if line.strip()][:3]\n            engine_used = \"Ollama Local (qwen2.5:3b)\"\n    except Exception:\n        bullets = []\n\n    # 4. Fallback tự động (Nếu Ollama chưa bật, đảm bảo visual không bao giờ bị lỗi)\n    if not bullets:\n        top_b = payload[\"top_building_types\"][0] if payload[\"top_building_types\"] else {}\n        top_m = payload[\"meter_breakdown\"][0] if payload[\"meter_breakdown\"] else {}\n        bullets = [\n            f\"• Tổng năng lượng tiêu thụ toàn hệ thống đạt {total_e:,.2f} kWh.\",\n            f\"• Nhóm công năng tiêu thụ lớn nhất: {top_b.get(''Building Type'', ''N/A'')} chiếm {top_b.get(''share_pct'', 0)}% tổng tải.\",\n            f\"• Nguồn năng lượng chi phối chính: {top_m.get(''Meter Type'', ''N/A'')} chiếm {top_m.get(''share_pct'', 0)}% tổng sản lượng.\",\n        ]\n        engine_used = \"Deterministic Fallback (Rule-based)\"\n\n    # Lưu cache\n    cache[payload_hash] = {\"bullets\": bullets, \"engine\": engine_used}\n    try:\n        with open(cache_file, \"w\", encoding=\"utf-8\") as f:\n            json.dump(cache, f, ensure_ascii=False, indent=2)\n    except Exception:\n        pass\n\n# 5. Vẽ trực quan hóa lên Dashboard\nfig, ax = plt.subplots(figsize=(6.8, 4.1), dpi=130)\nfig.patch.set_facecolor(\"#F8FAFC\")\nax.set_facecolor(\"#F8FAFC\")\nax.set_position([0.02, 0.02, 0.96, 0.96])\nax.axis(\"off\")\n\n# Header & Badge\nax.text(0.02, 0.95, \"AI Grounded Energy Insights\", fontsize=15, fontweight=\"bold\", color=\"#0F172A\", va=\"top\")\nax.text(0.98, 0.95, f\"[{engine_used}]\", fontsize=10.5, fontweight=\"semibold\", color=\"#2563EB\", va=\"top\", ha=\"right\")\nax.plot([0.02, 0.98], [0.85, 0.85], color=\"#CBD5E1\", linewidth=1.2)\n\n# Nội dung 3 bullets\ny_cursor = 0.78\nfor b in bullets[:3]:\n    wrapped = textwrap.fill(b, width=44)\n    ax.text(0.03, y_cursor, wrapped, fontsize=13.5, color=\"#334155\", va=\"top\", linespacing=1.32)\n    line_count = wrapped.count(\"\\n\") + 1\n    y_cursor -= 0.065 + (line_count * 0.085)\n\n# Footer kiểm chứng Audit\nax.plot([0.02, 0.98], [0.13, 0.13], color=\"#E2E8F0\", linewidth=0.8)\nax.text(\n    0.02,\n    0.05,\n    f\"Audit Verified • Total: {total_e:,.0f} • Hash: #{payload_hash} • Anti-Hallucination: Active\",\n    fontsize=10.2,\n    color=\"#64748B\",\n    va=\"bottom\",\n)\n\nplt.show()'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Python'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

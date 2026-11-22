@@ -6,7 +6,8 @@
     "y": 90,
     "z": 2000,
     "height": 44,
-    "width": 248
+    "width": 248,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Energy Consumption.Sidebar Title Label",
               "nativeQueryRef": "Sidebar Title Label",
-              "displayName": "Filters",
-              "active": true
+              "active": true,
+              "displayName": "Filters"
             }
           ]
         }

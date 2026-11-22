@@ -6,7 +6,8 @@
     "y": 372,
     "z": 2300,
     "height": 104,
-    "width": 248
+    "width": 248,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Building.Building Name",
               "nativeQueryRef": "Building Name",
-              "displayName": "Building Name",
-              "active": true
+              "active": true,
+              "displayName": "Building Name"
             }
           ]
         }
@@ -55,23 +56,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fa03bname00000000003",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Building"
-              }
-            },
-            "Property": "Building Name"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

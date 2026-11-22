@@ -6,7 +6,8 @@
     "y": 90,
     "z": 3100,
     "height": 100,
-    "width": 312
+    "width": 312,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "card",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Energy Consumption.Total Buildings",
               "nativeQueryRef": "Total Buildings",
-              "displayName": "Total Buildings",
-              "active": true
+              "active": true,
+              "displayName": "Total Buildings"
             }
           ]
         }

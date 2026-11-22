@@ -82,23 +82,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c9877aa9c6a1b613501a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Temperature"
-              }
-            },
-            "Property": "Temperature Band"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

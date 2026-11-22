@@ -27,7 +27,7 @@
               },
               "queryRef": "Weather.Average Air Temperature",
               "nativeQueryRef": "Average Air Temperature",
-              "displayName": "Avg Air Temperature (\u00b0C)",
+              "displayName": "Avg Air Temperature (°C)",
               "active": true
             }
           ]

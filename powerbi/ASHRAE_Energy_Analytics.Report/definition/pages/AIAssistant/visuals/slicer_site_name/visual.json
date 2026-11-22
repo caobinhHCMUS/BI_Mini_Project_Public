@@ -6,7 +6,8 @@
     "y": 486,
     "z": 2400,
     "height": 104,
-    "width": 248
+    "width": 248,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Site.Site Name",
               "nativeQueryRef": "Site Name",
-              "displayName": "Site Name",
-              "active": true
+              "active": true,
+              "displayName": "Site Name"
             }
           ]
         }
@@ -55,23 +56,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fa04sname00000000004",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Site"
-              }
-            },
-            "Property": "Site Name"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

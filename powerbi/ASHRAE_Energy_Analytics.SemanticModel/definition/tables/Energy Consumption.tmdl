@@ -13,18 +13,6 @@ table 'Energy Consumption'
 		displayFolder: 1. Base Measures
 		lineageTag: 4a070000-0000-4000-8000-000000000202
 
-	/// Total number of hourly meter observations in the current filter context (useful for Smart Narrative & LLM auditability).
-	measure 'Total Readings' = COUNTROWS('Energy Consumption')
-		formatString: #,##0
-		displayFolder: 1. Base Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000230
-
-	/// Mean hourly energy consumption in active filter context (ideal for heatmaps and intensity analysis).
-	measure 'Average Hourly Energy' = AVERAGE('Energy Consumption'[Raw Energy Reading])
-		formatString: #,##0.00
-		displayFolder: 1. Base Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000235
-
 	/// Electricity energy consumption (Meter Type 0 / Electricity).
 	measure 'Electricity Consumption' = CALCULATE([Total Energy], Meter[Meter Code] = 0)
 		formatString: #,##0.00
@@ -61,6 +49,53 @@ table 'Energy Consumption'
 		formatString: #,##0.0000
 		displayFolder: 2. Building & Meter Analysis
 		lineageTag: 4a070000-0000-4000-8000-000000000207
+
+	/// Total energy consumption in the prior month (Time Intelligence via Date Table).
+	measure 'Energy Last Month' = CALCULATE([Total Energy], DATEADD('Date'[Date], -1, MONTH))
+		formatString: #,##0.00
+		displayFolder: 3. Time Intelligence
+		lineageTag: 4a070000-0000-4000-8000-000000000208
+
+	/// Month-over-Month percentage change in total energy consumption (+ means higher usage, - means savings).
+	measure 'MoM Growth %' = DIVIDE([Total Energy] - [Energy Last Month], [Energy Last Month])
+		formatString: 0.00%
+		displayFolder: 3. Time Intelligence
+		lineageTag: 4a070000-0000-4000-8000-000000000209
+
+	/// Share (%) of total energy consumption contributed by the selected buildings relative to all buildings.
+	measure '% of Total Energy' =
+			DIVIDE(
+				[Total Energy],
+				CALCULATE([Total Energy], REMOVEFILTERS(Building))
+			)
+		formatString: 0.00%
+		displayFolder: 4. Ratios
+		lineageTag: 4a070000-0000-4000-8000-000000000210
+
+	/// Legacy alias of Average Consumption per Building (hidden from Q&A to avoid duplicate measure ambiguity).
+	measure 'Energy Per Building' = DIVIDE([Total Energy], [Total Buildings])
+		formatString: #,##0.00
+		isHidden
+		displayFolder: 2. Building & Meter Analysis
+		lineageTag: 4a070000-0000-4000-8000-000000000211
+
+	/// Count of hourly meter readings equal to zero (used to detect meter outages or downtime anomalies).
+	measure 'Zero Reading Count' = CALCULATE(COUNTROWS('Energy Consumption'), 'Energy Consumption'[Zero Reading Flag] = 1)
+		formatString: #,##0
+		displayFolder: 4. Ratios
+		lineageTag: 4a070000-0000-4000-8000-000000000212
+
+	/// Total number of hourly meter observations in the current filter context (useful for Smart Narrative & LLM auditability).
+	measure 'Total Readings' = COUNTROWS('Energy Consumption')
+		formatString: #,##0
+		displayFolder: 1. Base Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000230
+
+	/// Mean hourly energy consumption in active filter context (ideal for heatmaps and intensity analysis).
+	measure 'Average Hourly Energy' = AVERAGE('Energy Consumption'[Raw Energy Reading])
+		formatString: #,##0.00
+		displayFolder: 1. Base Measures
+		lineageTag: 4a070000-0000-4000-8000-000000000235
 
 	/// Benchmark Overall EUI across all currently selected buildings (used for KPI cards and reference lines).
 	measure 'Overall EUI' =
@@ -187,8 +222,8 @@ table 'Energy Consumption'
 				SUM(Building[Building Area (sq ft)]),
 				CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
 			)
-		isHidden
 		formatString: #,##0
+		isHidden
 		displayFolder: 6. UI Labels
 		lineageTag: 4a070000-0000-4000-8000-000000000221
 
@@ -198,8 +233,8 @@ table 'Energy Consumption'
 				SELECTEDVALUE(Site[Site ID]),
 				CROSSFILTER('Energy Consumption'[Building Key], Building[Building Key], Both)
 			)
-		isHidden
 		formatString: 0
+		isHidden
 		displayFolder: 6. UI Labels
 		lineageTag: 4a070000-0000-4000-8000-000000000222
 
@@ -211,15 +246,15 @@ table 'Energy Consumption'
 
 	/// Helper tooltip measure returning selected Year Built (hidden from Q&A).
 	measure 'Selected Year Built' = SELECTEDVALUE(Building[Year Built])
-		isHidden
 		formatString: 0
+		isHidden
 		displayFolder: 6. UI Labels
 		lineageTag: 4a070000-0000-4000-8000-000000000224
 
 	/// Helper tooltip measure returning selected Floor Count (hidden from Q&A).
 	measure 'Selected Floor Count' = SELECTEDVALUE(Building[Floor Count])
-		isHidden
 		formatString: 0
+		isHidden
 		displayFolder: 6. UI Labels
 		lineageTag: 4a070000-0000-4000-8000-000000000225
 
@@ -318,7 +353,7 @@ table 'Energy Consumption'
 			VAR Denom = SQRT(VarX * VarY)
 			RETURN
 				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
-		formatString: "#,##0.000"
+		formatString: #,##0.000
 		displayFolder: 5. Weather Analysis
 		lineageTag: 4a070000-0000-4000-8000-000000000236
 
@@ -357,7 +392,7 @@ table 'Energy Consumption'
 			VAR Denom = SQRT(VarX * VarY)
 			RETURN
 				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
-		formatString: "#,##0.000"
+		formatString: #,##0.000
 		displayFolder: 5. Weather Analysis
 		lineageTag: 4a070000-0000-4000-8000-000000000237
 
@@ -396,7 +431,7 @@ table 'Energy Consumption'
 			VAR Denom = SQRT(VarX * VarY)
 			RETURN
 				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
-		formatString: "#,##0.000"
+		formatString: #,##0.000
 		displayFolder: 5. Weather Analysis
 		lineageTag: 4a070000-0000-4000-8000-000000000238
 
@@ -406,21 +441,9 @@ table 'Energy Consumption'
 				[Correlation Energy vs Wind Speed],
 				Building[Building Age Era] = "Pre-1980 (Older)"
 			)
-		formatString: "#,##0.000"
+		formatString: #,##0.000
 		displayFolder: 5. Weather Analysis
 		lineageTag: 4a070000-0000-4000-8000-000000000239
-
-	/// Total energy consumption in the prior month (Time Intelligence via Date Table).
-	measure 'Energy Last Month' = CALCULATE([Total Energy], DATEADD('Date'[Date], -1, MONTH))
-		formatString: #,##0.00
-		displayFolder: 3. Time Intelligence
-		lineageTag: 4a070000-0000-4000-8000-000000000208
-
-	/// Month-over-Month percentage change in total energy consumption (+ means higher usage, - means savings).
-	measure 'MoM Growth %' = DIVIDE([Total Energy] - [Energy Last Month], [Energy Last Month])
-		formatString: 0.00%
-		displayFolder: 3. Time Intelligence
-		lineageTag: 4a070000-0000-4000-8000-000000000209
 
 	/// Average daily energy consumption over dates that contain readings in the active filter context.
 	measure 'Daily Average Energy' =
@@ -572,29 +595,6 @@ table 'Energy Consumption'
 		displayFolder: 7. AI Narrative Measures
 		lineageTag: 4a070000-0000-4000-8000-000000000309
 
-	/// Share (%) of total energy consumption contributed by the selected buildings relative to all buildings.
-	measure '% of Total Energy' =
-			DIVIDE(
-				[Total Energy],
-				CALCULATE([Total Energy], REMOVEFILTERS(Building))
-			)
-		formatString: 0.00%
-		displayFolder: 4. Ratios
-		lineageTag: 4a070000-0000-4000-8000-000000000210
-
-	/// Legacy alias of Average Consumption per Building (hidden from Q&A to avoid duplicate measure ambiguity).
-	measure 'Energy Per Building' = DIVIDE([Total Energy], [Total Buildings])
-		isHidden
-		formatString: #,##0.00
-		displayFolder: 2. Building & Meter Analysis
-		lineageTag: 4a070000-0000-4000-8000-000000000211
-
-	/// Count of hourly meter readings equal to zero (used to detect meter outages or downtime anomalies).
-	measure 'Zero Reading Count' = CALCULATE(COUNTROWS('Energy Consumption'), 'Energy Consumption'[Zero Reading Flag] = 1)
-		formatString: #,##0
-		displayFolder: 4. Ratios
-		lineageTag: 4a070000-0000-4000-8000-000000000212
-
 	column 'Energy Fact Key'
 		dataType: string
 		isHidden
@@ -711,3 +711,4 @@ table 'Energy Consumption'
 					dds_fact_energy_hourly = Source{[Schema="dds",Item="fact_energy_hourly"]}[Data]
 				in
 					dds_fact_energy_hourly
+

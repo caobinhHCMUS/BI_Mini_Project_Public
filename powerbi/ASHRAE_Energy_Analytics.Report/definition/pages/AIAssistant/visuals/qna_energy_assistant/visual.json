@@ -2,16 +2,32 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "qna_energy_assistant",
   "position": {
-    "x": 284,
-    "y": 206,
+    "x": 210,
+    "y": 140,
     "z": 4000,
     "height": 678,
-    "width": 740
+    "width": 740,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "qnaVisual",
     "query": {
       "queryState": {}
+    },
+    "objects": {
+      "hiddenProperties": [
+        {
+          "properties": {
+            "savedUtterance": {
+              "expr": {
+                "Literal": {
+                  "Value": "' what is the total energy by building building type'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

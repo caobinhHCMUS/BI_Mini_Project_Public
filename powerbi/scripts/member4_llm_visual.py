@@ -101,11 +101,24 @@ else:
     )
 
     # 4.1 Thử nghiệm Engine 1: Ollama Local (Ưu tiên số 1 vì 100% On-premise, bảo mật tuyệt đối)
+    # Tự động chọn MODEL NHẸ NHẤT đang có sẵn trong Ollama để phản hồi nhanh nhất, không gây đơ UI
     try:
+        ollama_model = os.environ.get("OLLAMA_MODEL", "").strip()
+        if not ollama_model:
+            tags_resp = requests.get("http://localhost:11434/api/tags", timeout=3)
+            if tags_resp.status_code == 200:
+                models_list = tags_resp.json().get("models", [])
+                if models_list:
+                    # Sắp xếp các model theo dung lượng (size) tăng dần -> model nhỏ nhẹ nhất đứng đầu
+                    sorted_by_size = sorted(models_list, key=lambda m: m.get("size", float("inf")))
+                    ollama_model = sorted_by_size[0].get("name", "")
+        if not ollama_model:
+            ollama_model = "qwen2.5:3b"
+
         resp = requests.post(
             ollama_url,
             json={
-                "model": "qwen2.5:3b",
+                "model": ollama_model,
                 "prompt": prompt,
                 "stream": False,
                 "options": {"temperature": 0.0, "num_predict": 200},
@@ -114,10 +127,13 @@ else:
         )
         if resp.status_code == 200:
             raw_text = resp.json().get("response", "").strip()
+            # Loại bỏ thẻ suy nghĩ <think>...</think> nếu dùng DeepSeek-R1
+            if "<think>" in raw_text and "</think>" in raw_text:
+                raw_text = raw_text.split("</think>")[-1].strip()
             bullets = [line.strip() for line in raw_text.splitlines() if line.strip() and line.strip().startswith("•")]
             if not bullets:
                 bullets = [f"• {line.strip()}" for line in raw_text.splitlines() if line.strip()][:3]
-            engine_used = "Ollama Local (qwen2.5:3b)"
+            engine_used = f"Ollama Local ({ollama_model})"
     except Exception:
         bullets = []
 
@@ -191,33 +207,32 @@ else:
 fig, ax = plt.subplots(figsize=(6.8, 4.1), dpi=130)
 fig.patch.set_facecolor("#F8FAFC")
 ax.set_facecolor("#F8FAFC")
+ax.set_position([0.02, 0.02, 0.96, 0.96])
 ax.axis("off")
 
 # Tiêu đề Header & Badge Engine
-ax.text(0.02, 0.94, f"AI Grounded Energy Insights", fontsize=11, fontweight="bold", color="#0F172A", va="top")
-ax.text(0.98, 0.94, f"[{engine_used}]", fontsize=8.5, fontweight="semibold", color="#2563EB", va="top", ha="right")
-ax.plot([0.02, 0.98], [0.86, 0.86], color="#CBD5E1", linewidth=1.2)
+ax.text(0.02, 0.95, f"AI Grounded Energy Insights", fontsize=15, fontweight="bold", color="#0F172A", va="top")
+ax.text(0.98, 0.95, f"[{engine_used}]", fontsize=10.5, fontweight="semibold", color="#2563EB", va="top", ha="right")
+ax.plot([0.02, 0.98], [0.85, 0.85], color="#CBD5E1", linewidth=1.2)
 
 # Nội dung 3 gạch đầu dòng
-y_cursor = 0.80
+y_cursor = 0.78
 for b in bullets[:3]:
-    wrapped = textwrap.fill(b, width=58)
-    ax.text(0.03, y_cursor, wrapped, fontsize=9.2, color="#334155", va="top", linespacing=1.35)
+    wrapped = textwrap.fill(b, width=44)
+    ax.text(0.03, y_cursor, wrapped, fontsize=13.5, color="#334155", va="top", linespacing=1.32)
     line_count = wrapped.count("\n") + 1
-    y_cursor -= 0.08 + (line_count * 0.062)
+    y_cursor -= 0.065 + (line_count * 0.085)
 
 # Footer kiểm chứng (Audit Line)
-ax.plot([0.02, 0.98], [0.12, 0.12], color="#E2E8F0", linewidth=0.8)
+ax.plot([0.02, 0.98], [0.13, 0.13], color="#E2E8F0", linewidth=0.8)
 ax.text(
     0.02,
     0.05,
     f"Audit Verified • Total: {total_e:,.0f} • Hash: #{payload_hash} • Anti-Hallucination: Active",
-    fontsize=7.8,
+    fontsize=10.2,
     color="#64748B",
     va="bottom",
 )
-
-plt.tight_layout(pad=0.2)
 
 # Nếu chạy ngoài Power BI thì lưu ảnh và in kết quả, nếu chạy trong Power BI thì plt.show()
 if "dataset" in locals() and len(dataset) == 5 and "Building Type" in dataset.columns and dataset["Building Type"].iloc[0] == "Education":

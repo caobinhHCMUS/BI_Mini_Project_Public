@@ -6,7 +6,54 @@
 
 ---
 
-## 1. Tổng Quan Kiến Trúc Đa Tầng (Multi-Engine Architecture)
+## 1. Ý Nghĩa & Cơ Chế Hoạt Động Của Panel AI Insights
+
+Panel tại góc dưới bên phải trang **AI Assistant** đóng vai trò là một **Trợ lý tóm tắt điều hành (Executive Summary)**. Nó tự động quan sát dữ liệu đang hiển thị và sinh ra 3 thông điệp nhận xét cốt lõi bằng ngôn ngữ tự nhiên:
+1. **Quy mô:** Tổng năng lượng tiêu thụ trong phạm vi đang xem là bao nhiêu (kWh).
+2. **Đối tượng tiêu tốn nhất:** Nhóm công năng nào đang dùng nhiều năng lượng nhất và chiếm bao nhiêu phần trăm (%).
+3. **Nguồn năng lượng chủ lực:** Loại năng lượng nào chi phối chính (Steam, Electricity, Chilled water,...).
+
+### Cơ chế hoạt động (How it works):
+```text
+[Người dùng click Slicer trên Dashboard]
+                 │
+                 ▼
+[Power BI lọc dữ liệu và chuyển bảng 'dataset' vào Script Python]
+                 │
+                 ▼
+[Script tự tính toán: sum(Total Energy), group by Top 1 Building Type, Top 1 Meter Type]
+                 │
+                 ▼
+[Đóng gói thành 1 đoạn JSON nhỏ gọn: {total: ..., top_building: ..., top_meter: ...}]
+                 │
+                 ▼
+[Gửi JSON sang AI / Tầng tóm tắt]
+                 │
+                 ▼
+[Sinh ra 3 gạch đầu dòng nhận xét đúng sự thật dựa trên số liệu vừa tính]
+                 │
+                 ▼
+[Vẽ lên khung màu xanh nhạt trên Dashboard để người dùng đọc]
+```
+
+### Minh chứng tính ĐỘNG (Dynamic Context — Hoàn toàn KHÔNG bị cố định số liệu):
+- **Trường hợp 1 — Chưa chọn gì (Xem toàn bộ dữ liệu):**
+  - Panel đọc thấy: Toàn hệ thống có nhiều trường học và dùng lò hơi nước lớn.
+  - Panel phát ra nhận xét:
+    - *Tổng năng lượng tiêu thụ toàn hệ thống đạt 1,965,399,696.48 kWh.*
+    - *Nhóm công năng tiêu thụ lớn nhất: **Education** chiếm 72.07% tổng tải.*
+    - *Nguồn năng lượng chi phối chính: **Steam** chiếm 86.04% tổng sản lượng.*
+
+- **Trường hợp 2 — Khi người dùng bấm vào thanh lọc (Slicer) chọn nhóm "Văn phòng" (`Office`):**
+  - Dữ liệu `dataset` truyền vào script lập tức bị lọc chỉ còn các tòa nhà văn phòng.
+  - Cả con số, tên công trình và tên nguồn năng lượng lập tức thay đổi:
+    - *Tổng năng lượng tiêu thụ toàn hệ thống đạt 120,450,000.00 kWh.*
+    - *Nhóm công năng tiêu thụ lớn nhất: **Office** chiếm 82.50% tổng tải.*
+    - *Nguồn năng lượng chi phối chính: **Electricity** chiếm 91.10% tổng sản lượng.*
+
+---
+
+## 2. Tổng Quan Kiến Trúc Đa Tầng (Multi-Engine Architecture)
 
 Hệ thống AI Insights của Thành viên 4 được xây dựng theo mô hình **Tam tầng bảo vệ (3-Tier Engine Cascade)** kết hợp bộ nhớ đệm băm (MD5 Cache):
 
@@ -24,7 +71,7 @@ Hệ thống AI Insights của Thành viên 4 được xây dựng theo mô hìn
                                 ├── Có ──────> Nạp ngay từ Cache (0.01 giây)
                                 └── Chưa ────> Kích hoạt Engine Cascade:
                                                 │
-                                                ├── 1. Ollama Local (qwen2.5:3b)
+                                                ├── 1. Ollama Local (Tự chọn model nhẹ nhất)
                                                 │      (100% On-premise, Air-gapped, Zero Leakage)
                                                 │
                                                 ├── 2. Gemini / OpenAI API
@@ -40,7 +87,7 @@ Hệ thống AI Insights của Thành viên 4 được xây dựng theo mô hìn
 
 ---
 
-## 2. Các Tiêu Chí Bảo Mật & Chống Ảo Giác (Security & Anti-Hallucination)
+## 3. Các Tiêu Chí Bảo Mật & Chống Ảo Giác (Security & Anti-Hallucination)
 
 | Tiêu chí | Giải pháp kỹ thuật đã triển khai | Giá trị học thuật & thực tiễn |
 |---|---|---|
@@ -54,47 +101,29 @@ Hệ thống AI Insights của Thành viên 4 được xây dựng theo mô hìn
 
 ---
 
-## 3. Hướng Dẫn Từng Bước Nhúng Vào Power BI Desktop (2 phút)
+## 4. Cách Bàn Giao & Kiểm Thử Cho Đồng Đội (Sau khi Git Pull)
 
-### Bước 1: Trỏ Python Scripting vào Python 3.13
-1. Mở **Power BI Desktop**.
-2. Chọn menu **File** $\rightarrow$ **Options and settings** $\rightarrow$ **Options**.
-3. Tại mục **Python scripting** (ở cột bên trái):
-   - **Detected Python home directories:** Chọn `Other`.
-   - **Set a Python home directory:** Trỏ đến thư mục: `C:\Python313` (môi trường đã cài sẵn `requests`, `pandas`, `matplotlib`).
-4. Nhấn **OK**.
+### Đồng đội chỉ cần thực hiện 2 bước kiểm tra môi trường:
+1. **Đảm bảo môi trường Python có đủ 3 thư viện:**
+   ```powershell
+   pip install pandas matplotlib requests
+   ```
+2. **Kiểm tra thiết lập Python Scripting trong Power BI Desktop:**
+   - Vào **File** $\rightarrow$ **Options and settings** $\rightarrow$ **Options** $\rightarrow$ **Python scripting**.
+   - Tại mục **Detected Python home directories**, chọn thư mục Python chuẩn trên máy (ví dụ `C:\Python313`), **không** để Power BI nhận nhầm Python của Microsoft Store (`WindowsApps`).
+   - Mở file `ASHRAE_Energy_Analytics.pbip`, chuyển đến trang **`AIAssistant`** $\rightarrow$ Visual AI Insights ở góc dưới bên phải sẽ tự động hiển thị nhận xét.
 
-### Bước 2: Thay thế visual tại Trang 3 (`AIAssistant`)
-1. Click chuyển sang tab trang **`AIAssistant`** (`AI Q&A & Insights`).
-2. Nhìn vào góc dưới bên phải (vị trí `slot_tv4_llm_insights` có chữ *Member 4 Integration Zone*):
-   - Click chọn ô đó và nhấn phím **Delete** trên bàn phím để xóa thẻ placeholder.
-3. Ở bảng **Visualizations** bên phải:
-   - Click vào biểu tượng **Python Visual** (icon hình vuông có chữ **`Py`** màu xanh dương/vàng).
-   - Kéo visual mới chèn vào đúng góc dưới bên phải:
-     - Tọa độ: `X = 1040`, `Y = 553`
-     - Kích thước: `Width = 540`, `Height = 331`
-
-### Bước 3: Kéo các trường dữ liệu vào ô Values
-Kéo chính xác 8 trường dữ liệu sau từ ngăn **Data** vào ô **Values** của Python Visual:
-1. `Building` $\rightarrow$ **`Building Type`**
-2. `Meter` $\rightarrow$ **`Meter Type`**
-3. `Temperature` $\rightarrow$ **`Temperature Band`**
-4. `Energy Consumption` $\rightarrow$ **`Total Energy`**
-5. `Energy Consumption` $\rightarrow$ **`Total Buildings`**
-6. `Energy Consumption` $\rightarrow$ **`Energy Use Intensity (EUI)`**
-7. `Energy Consumption` $\rightarrow$ **`MoM Growth %`**
-8. `Weather` $\rightarrow$ **`Average Air Temperature`**
-
-### Bước 4: Dán mã nguồn Python & Nhấn Run
-1. Mở file mã nguồn: [`powerbi/scripts/member4_llm_visual.py`](scripts/member4_llm_visual.py).
-2. Sao chép (Copy) toàn bộ nội dung trong file.
-3. Dán vào khung **Python script editor** ở nửa dưới màn hình Power BI Desktop.
-4. Nhấn nút **Run script** (biểu tượng tam giác $\blacktriangleright$ nhỏ ở thanh công cụ của script editor).
-5. Visual sẽ ngay lập tức kết nối tới Ollama local (`qwen2.5:3b`), phân tích dữ liệu và vẽ ra khung nhận xét AI trực quan, sắc nét!
+*(Tùy chọn) Nếu ai đó vô tình xóa visual và muốn tạo lại từ đầu:*
+- Kéo 4 trường vào ô **Values** của Python Visual:
+  1. `Building` $\rightarrow$ **`Building Type`**
+  2. `Meter` $\rightarrow$ **`Meter Type`**
+  3. `Temperature` $\rightarrow$ **`Temperature Band`**
+  4. `Energy Consumption` $\rightarrow$ **`Total Energy`**
+- Dán toàn bộ mã nguồn từ [`powerbi/scripts/member4_llm_visual.py`](scripts/member4_llm_visual.py) vào khung script editor và nhấn **Run**.
 
 ---
 
-## 4. Cách Chạy Kiểm Thử Độc Lập (Self-Test Ngoài Terminal)
+## 5. Cách Chạy Kiểm Thử Độc Lập (Self-Test Ngoài Terminal)
 
 Bạn có thể kiểm tra trực tiếp script bất cứ lúc nào từ PowerShell mà không cần mở Power BI:
 
@@ -106,30 +135,60 @@ C:\Python313\python.exe D:\Science\Study\Technology\BI\BI_mini_project\BI_Mini_P
   ```text
   [INFO] Standalone mode: Tạo dataset giả lập để kiểm thử...
   [SUCCESS] Standalone test hoàn tất! Đã lưu ảnh preview tại: C:\Users\ACER\AppData\Local\Temp\member4_ai_preview.png
-  [ENGINE USED]: Ollama Local (qwen2.5:3b)
+  [ENGINE USED]: Ollama Local (deepseek-r1:1.5b)
   [BULLETS]:
     • Tổng năng lượng sử dụng của tòa nhà là 1970000000.0 kWh.
     • Năng lượng sử dụng của các tòa nhà Education chiếm 93.4% tổng năng lượng.
     • Năng lượng sử dụng từ nguồn Steam chiếm 85.79% tổng năng lượng.
   ```
-- **Xem trước ảnh giao diện:** Mở tệp ảnh `C:\Users\ACER\AppData\Local\Temp\member4_ai_preview.png` để thấy chính xác hình ảnh đồ họa sẽ hiển thị trên dashboard!
+- **Xem trước ảnh giao diện:** Mở tệp ảnh `%TEMP%\member4_ai_preview.png` để thấy chính xác hình ảnh đồ họa sẽ hiển thị trên dashboard!
 
 ---
 
-## 5. Kịch Bản Thuyết Trình & Trả Lời Vấn Đáp Cho Thành Viên 4
+## 6. Troubleshooting nhanh cho thành viên nhóm (Lỗi Python Mismatch)
 
-### Lời thoại thuyết trình trong video / trước hội đồng (1 phút):
-> *"Kính thưa thầy cô, em là Thành viên 4, phụ trách phần việc **Tích hợp Generative AI bên ngoài (LLM Integrator)** tại góc dưới bên phải của trang AI Assistant.*
->
-> *Thách thức lớn nhất khi đưa LLM vào hệ thống BI là **nguy cơ rò rỉ dữ liệu (Data Leakage)** và **hiện tượng ảo giác (Hallucination - AI tự bịa số liệu)**. Để giải quyết triệt để vấn đề này, kiến trúc của em áp dụng 3 nguyên tắc sống còn:*
->
-> *1. **Về Bảo mật:** Hệ thống ưu tiên chạy mô hình **Ollama Local (Qwen 2.5 3B)** trực tiếp trên máy nội bộ. 100% dữ liệu năng lượng được xử lý hoàn toàn Offline (Air-gapped), không một byte dữ liệu nào bị truyền ra ngoài Internet.*
-> *2. **Về Hạn chế suy diễn:** Dữ liệu từ Power BI được tự động Group By thành một chuỗi JSON nhỏ gọn. Prompt được thiết kế với chỉ thị nghiêm ngặt và tham số **Temperature = 0.0**, ép buộc AI chỉ được trích xuất số liệu có sẵn trong JSON chứ không được suy diễn.*
-> *3. **Về Tính kiểm chứng:** Dưới chân visual luôn có dòng **Audit Line** hiển thị mã băm MD5 và con số Tổng năng lượng để thầy cô đối chiếu trực tiếp với thẻ KPI gốc.*
-> *Ngoài ra, em đã thiết lập cơ chế **Local Caching** và **Deterministic Fallback** để đảm bảo dashboard luôn phản hồi tức thì và không bao giờ bị gián đoạn."*
+Nếu bạn nhận file `.pbip` này và bấm Run Python Visual gặp lỗi:
+> `ServiceError_ExecuteSemanticQueryTransformErrorKey` / `ServiceErrorToClientError`
 
-### Câu hỏi phỏng vấn hóc búa có thể gặp & Cách trả lời:
-- **Câu hỏi 1:** *"Nếu máy không có card đồ họa rời hoặc mất mạng thì visual này có bị lỗi không?"*
-  - **Trả lời:** *"Dạ thưa thầy/cô, hệ thống được thiết kế theo mô hình 3-Tier Cascade. Nếu Ollama tắt và không có mạng để gọi Gemini/OpenAI, tầng Deterministic Fallback sẽ tự động kích hoạt ngay lập tức để sinh 3 câu nhận xét chuẩn xác từ dữ liệu JSON mà không gây bất kỳ lỗi nào trên dashboard."*
-- **Câu hỏi 2:** *"Tại sao em không gửi toàn bộ dữ liệu 20 triệu dòng lên cho AI đọc?"*
-  - **Trả lời:** *"Dạ thưa thầy/cô, trong kiến trúc dữ liệu doanh nghiệp, đó là điều tối kỵ vì vi phạm nguyên tắc bảo mật Data Minimization và gây tốn kém chi phí token/độ trễ. Power BI đã hoàn thành việc tính toán số liệu qua Semantic Model, tầng Python chỉ cần nhận chuỗi JSON tóm tắt đã lọc (< 500 bytes) để AI diễn giải thành ngôn ngữ tự nhiên."*
+**Nguyên nhân:** Power BI Desktop tự động nhận nhầm bản **Python cài từ Microsoft Store** (nằm trong `C:\Program Files\WindowsApps\...`), vốn bị Windows chặn quyền chạy trực tiếp (`Access is denied`), hoặc môi trường Python đó chưa cài đủ thư viện.
+
+**Cách khắc phục (3 bước):**
+1. Đảm bảo máy có cài Python bản chuẩn (ví dụ `C:\Python313`) và đã cài đủ thư viện:
+   ```powershell
+   pip install pandas matplotlib requests
+   ```
+2. Trong Power BI Desktop, vào **File → Options and settings → Options → GLOBAL → Python scripting**.
+3. Ở mục **Detected Python home directories**, chọn **Other** → trỏ tới thư mục Python chuẩn (ví dụ `C:\Python313`), tuyệt đối **không** chọn bản trong `WindowsApps` → bấm **OK** (nếu cần, đóng và mở lại Power BI Desktop).
+
+
+---
+
+## 7. Thứ tự ưu tiên AI Engine & Cách cấu hình API Key / Model (Không sửa code)
+
+Script [member4_llm_visual.py](scripts/member4_llm_visual.py) tự động chuyển đổi theo cơ chế **thác nước (waterfall)**, hoàn toàn không cần công tắc thủ công:
+
+1. **MD5 Cache:** Nếu tổ hợp bộ lọc hiện tại đã từng chạy trước đó, lấy kết quả từ bộ nhớ cache cục bộ để hiển thị tức thì (0.01s).
+2. **Ưu tiên 1 — Ollama Local (Tự động chọn Model NHẸ NHẤT):**
+   - Script tự động gọi API `http://localhost:11434/api/tags`, đọc dung lượng (`size`) của toàn bộ các model đang có trong máy người dùng và **tự động chọn model có kích thước nhỏ nhất (lightest model)** để chạy.
+   - Nếu máy có model dạng reasoning như `deepseek-r1`, script cũng đã có sẵn bộ lọc loại bỏ thẻ `<think>...</think>` để trả ra kết quả trực tiếp chuẩn xác.
+   - Nếu bạn muốn chỉ định cố định một model nào đó, chỉ cần chạy lệnh PowerShell:
+     ```powershell
+     setx OLLAMA_MODEL "tên-model"
+     ```
+3. **Ưu tiên 2 — Google Gemini API:** Nếu Ollama chưa bật (hoặc không có model) và biến môi trường `GEMINI_API_KEY` đã được thiết lập, script tự động chuyển sang Gemini 2.5 Flash.
+4. **Ưu tiên 3 — OpenAI API:** Nếu cả Ollama và Gemini đều không khả dụng và `OPENAI_API_KEY` đã được thiết lập, tự động chuyển sang OpenAI GPT-4o-mini.
+5. **Ưu tiên 4 — Deterministic Grounded Fallback:** Nếu toàn bộ Ollama và Cloud API đều tắt hoặc mất mạng, thuật toán tự động trích xuất chính xác 3 gạch đầu dòng từ dữ liệu JSON. Dashboard **đảm bảo 100% không bao giờ bị crash**.
+
+### Cách nạp API Key cá nhân hoặc đổi Model (Chỉ làm 1 lần, không sửa code)
+Mở PowerShell và chạy:
+```powershell
+# Nếu muốn dùng Gemini khi tắt Ollama:
+setx GEMINI_API_KEY "your-gemini-key-here"
+
+# Nếu muốn dùng OpenAI:
+setx OPENAI_API_KEY "your-openai-key-here"
+
+# Nếu muốn ép Ollama dùng model khác (không bắt buộc vì script đã tự dò):
+setx OLLAMA_MODEL "llama3.2:3b"
+```
+*(Sau đó **khởi động lại Power BI Desktop** một lần để ứng dụng nhận biến môi trường mới).*

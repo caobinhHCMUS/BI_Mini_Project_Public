@@ -6,7 +6,8 @@
     "y": 714,
     "z": 2600,
     "height": 108,
-    "width": 248
+    "width": 248,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Date.Date",
               "nativeQueryRef": "Date",
-              "displayName": "Analysis Period",
-              "active": true
+              "active": true,
+              "displayName": "Analysis Period"
             }
           ]
         }

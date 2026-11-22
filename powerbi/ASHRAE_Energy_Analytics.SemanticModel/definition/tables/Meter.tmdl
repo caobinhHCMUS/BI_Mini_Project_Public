@@ -43,3 +43,4 @@ table Meter
 					dds_dim_meter = Source{[Schema="dds",Item="dim_meter"]}[Data]
 				in
 					dds_dim_meter
+

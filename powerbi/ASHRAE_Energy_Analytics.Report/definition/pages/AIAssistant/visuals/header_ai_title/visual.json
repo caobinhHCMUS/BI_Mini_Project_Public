@@ -6,7 +6,8 @@
     "y": 16,
     "z": 1000,
     "height": 62,
-    "width": 1320
+    "width": 1320,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "card",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Energy Consumption.AI Hub Page Title",
               "nativeQueryRef": "AI Hub Page Title",
-              "displayName": "AI Energy Assistant",
-              "active": true
+              "active": true,
+              "displayName": "AI Energy Assistant"
             }
           ]
         }

@@ -6,7 +6,8 @@
     "y": 258,
     "z": 2200,
     "height": 104,
-    "width": 248
+    "width": 248,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Meter.Meter Type",
               "nativeQueryRef": "Meter Type",
-              "displayName": "Meter Type",
-              "active": true
+              "active": true,
+              "displayName": "Meter Type"
             }
           ]
         }
@@ -55,23 +56,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fa02mtype00000000002",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Meter"
-              }
-            },
-            "Property": "Meter Type"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
