@@ -1,0 +1,279 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bar_stage_write_by_pipeline",
+  "position": {
+    "x": 284,
+    "y": 190,
+    "z": 4000,
+    "height": 248,
+    "width": 500,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "stackedBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Pipeline Name"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Pipeline Name",
+              "nativeQueryRef": "Pipeline Name",
+              "displayName": "Pipeline Name",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Inserted Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Inserted Rows",
+              "nativeQueryRef": "Stage Inserted Rows",
+              "displayName": "Inserted Rows",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Updated Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Updated Rows",
+              "nativeQueryRef": "Stage Updated Rows",
+              "displayName": "Updated Rows",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Loaded Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Loaded Rows",
+              "nativeQueryRef": "Stage Loaded Rows",
+              "displayName": "Loaded Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Source Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Source Rows",
+              "nativeQueryRef": "Stage Source Rows",
+              "displayName": "Source Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Rejected Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Rejected Rows",
+              "nativeQueryRef": "Stage Rejected Rows",
+              "displayName": "Rejected Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Update Share %"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Update Share %",
+              "nativeQueryRef": "Stage Update Share %",
+              "displayName": "Update Share %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Avg Duration (s)"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Avg Duration (s)",
+              "nativeQueryRef": "Stage Avg Duration (s)",
+              "displayName": "Avg Duration (s)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Success Rate %"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Success Rate %",
+              "nativeQueryRef": "Stage Success Rate %",
+              "displayName": "Success Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Write Breakdown by Pipeline (Inserted vs Updated Rows)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

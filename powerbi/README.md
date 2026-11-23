@@ -195,6 +195,13 @@ Toàn bộ các measure được khai báo trong [`fact_energy_hourly.tmdl`](ASH
 
 ---
 
+### Dashboard 6 & 7 – ETL Audit Dashboards (`Audit Stage ETL` & `Audit DDS ETL`)
+- **`Audit Stage ETL` (`AuditStageETL`)**: Giám sát tiến trình nạp **Raw CSV → Stage** (`stage.stg_audit_log`, `control.etl_run_log`, `control.etl_watermark`), bao gồm độ tin cậy pipeline, phễu dữ liệu (`Source → Selected → Loaded / Rejected`), tỷ trọng `Insert` vs `Update`, hiệu năng (`Duration`, `Throughput`), trạng thái Watermark và bảng Audit Trail chi tiết.
+- **`Audit DDS ETL` (`AuditDDSETL`)**: Giám sát tiến trình biến đổi **Stage → DDS/DQ** qua dbt (`dds.dds_audit_log`), tách bạch nghiêm ngặt `PIPELINE` vs `MODEL`, theo dõi biến động Fact qua SHA-256 hash diff, kiểm soát bản ghi cách ly `dq.reject_*`, ma trận đối chiếu `dds_full_refresh` vs `dds_incremental` và bảng Audit Trail chi tiết.
+- Xem đặc tả đầy đủ (Data Mapping, 57 DAX Measures, bố cục 1600×900 và hướng dẫn kiểm thử) tại [ETL_AUDIT_DASHBOARDS_GUIDE.md](ETL_AUDIT_DASHBOARDS_GUIDE.md) và mã nguồn DAX tại [dax/etl_audit_measures.dax](dax/etl_audit_measures.dax).
+
+---
+
 ## 6. Hướng dẫn mở và kết nối trong Power BI Desktop
 
 1. Đảm bảo SQL Server (`bi_warehouse`) đang chạy và các pipeline `dds_full_refresh` / `dds_incremental` đã nạp xong các bảng trong schema `dds`.

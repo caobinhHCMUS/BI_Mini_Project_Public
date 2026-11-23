@@ -1,0 +1,341 @@
+table 'Stage ETL Audit'
+	lineageTag: 4a090000-0000-4000-8000-000000000001
+
+	/// Total number of Raw-to-Stage pipeline executions recorded in stage.stg_audit_log.
+	measure 'Stage Total Runs' = COUNTROWS('Stage ETL Audit')
+		formatString: #,##0
+		displayFolder: 1. Stage Run Health
+		lineageTag: 4a090000-0000-4000-8000-000000000201
+
+	/// Count of Stage ETL runs that completed with status SUCCESS.
+	measure 'Stage Success Runs' = CALCULATE(COUNTROWS('Stage ETL Audit'), 'Stage ETL Audit'[Status] = "SUCCESS")
+		formatString: #,##0
+		displayFolder: 1. Stage Run Health
+		lineageTag: 4a090000-0000-4000-8000-000000000202
+
+	/// Count of Stage ETL runs that terminated with status FAILED.
+	measure 'Stage Failed Runs' = CALCULATE(COUNTROWS('Stage ETL Audit'), 'Stage ETL Audit'[Status] = "FAILED")
+		formatString: #,##0
+		displayFolder: 1. Stage Run Health
+		lineageTag: 4a090000-0000-4000-8000-000000000203
+
+	/// Count of Stage ETL runs currently in RUNNING state.
+	measure 'Stage Running Runs' = CALCULATE(COUNTROWS('Stage ETL Audit'), 'Stage ETL Audit'[Status] = "RUNNING")
+		formatString: #,##0
+		displayFolder: 1. Stage Run Health
+		lineageTag: 4a090000-0000-4000-8000-000000000204
+
+	/// Share of Stage ETL runs that completed successfully (Success Runs / Total Runs).
+	measure 'Stage Success Rate %' = DIVIDE([Stage Success Runs], [Stage Total Runs], 0)
+		formatString: 0.0%
+		displayFolder: 1. Stage Run Health
+		lineageTag: 4a090000-0000-4000-8000-000000000205
+
+	/// Share of Stage ETL runs that failed (Failed Runs / Total Runs).
+	measure 'Stage Failure Rate %' = DIVIDE([Stage Failed Runs], [Stage Total Runs], 0)
+		formatString: 0.0%
+		displayFolder: 1. Stage Run Health
+		lineageTag: 4a090000-0000-4000-8000-000000000206
+
+	/// Total rows written into stage tables (inserted_rows + updated_rows).
+	measure 'Stage Loaded Rows' = SUM('Stage ETL Audit'[Loaded Rows])
+		formatString: #,##0
+		displayFolder: 2. Stage Volume & Write Mix
+		lineageTag: 4a090000-0000-4000-8000-000000000207
+
+	/// Total newly inserted rows written into stage tables.
+	measure 'Stage Inserted Rows' = SUM('Stage ETL Audit'[Inserted Rows])
+		formatString: #,##0
+		displayFolder: 2. Stage Volume & Write Mix
+		lineageTag: 4a090000-0000-4000-8000-000000000208
+
+	/// Total existing stage rows updated during incremental MERGE operations (0 for full loads).
+	measure 'Stage Updated Rows' = SUM('Stage ETL Audit'[Updated Rows])
+		formatString: #,##0
+		displayFolder: 2. Stage Volume & Write Mix
+		lineageTag: 4a090000-0000-4000-8000-000000000209
+
+	/// Share of loaded stage rows that were updates rather than new inserts.
+	measure 'Stage Update Share %' = DIVIDE([Stage Updated Rows], [Stage Loaded Rows], 0)
+		formatString: 0.0%
+		displayFolder: 2. Stage Volume & Write Mix
+		lineageTag: 4a090000-0000-4000-8000-000000000210
+
+	/// Share of loaded stage rows that were newly inserted.
+	measure 'Stage Insert Share %' = DIVIDE([Stage Inserted Rows], [Stage Loaded Rows], 0)
+		formatString: 0.0%
+		displayFolder: 2. Stage Volume & Write Mix
+		lineageTag: 4a090000-0000-4000-8000-000000000211
+
+	/// Average rows loaded into stage per pipeline execution.
+	measure 'Stage Avg Rows per Run' = DIVIDE([Stage Loaded Rows], [Stage Total Runs], 0)
+		formatString: #,##0.0
+		displayFolder: 2. Stage Volume & Write Mix
+		lineageTag: 4a090000-0000-4000-8000-000000000212
+
+	/// Total raw rows scanned from source CSV files (from control.etl_run_log).
+	measure 'Stage Source Rows' = SUM('Stage Run Control'[Source Rows])
+		formatString: #,##0
+		displayFolder: 3. Stage Funnel & Quality
+		lineageTag: 4a090000-0000-4000-8000-000000000213
+
+	/// Total rows selected for staging after watermark / SHA-256 fingerprint delta filtering.
+	measure 'Stage Selected Rows' = SUM('Stage Run Control'[Selected Rows])
+		formatString: #,##0
+		displayFolder: 3. Stage Funnel & Quality
+		lineageTag: 4a090000-0000-4000-8000-000000000214
+
+	/// Total invalid source rows rejected during raw-to-stage validation.
+	measure 'Stage Rejected Rows' = SUM('Stage Run Control'[Rejected Rows])
+		formatString: #,##0
+		displayFolder: 3. Stage Funnel & Quality
+		lineageTag: 4a090000-0000-4000-8000-000000000215
+
+	/// Percentage of source rows rejected prior to stage load (Rejected Rows / Source Rows).
+	measure 'Stage Rejection Rate %' = DIVIDE([Stage Rejected Rows], [Stage Source Rows], 0)
+		formatString: 0.00%
+		displayFolder: 3. Stage Funnel & Quality
+		lineageTag: 4a090000-0000-4000-8000-000000000216
+
+	/// Percentage of source rows selected as new or changed delta rows (Selected Rows / Source Rows).
+	measure 'Stage Selection Rate %' = DIVIDE([Stage Selected Rows], [Stage Source Rows], 0)
+		formatString: 0.0%
+		displayFolder: 3. Stage Funnel & Quality
+		lineageTag: 4a090000-0000-4000-8000-000000000217
+
+	/// Ratio of loaded stage rows to selected rows (Loaded Rows / Selected Rows).
+	measure 'Stage Load Efficiency %' = DIVIDE([Stage Loaded Rows], [Stage Selected Rows], 0)
+		formatString: 0.0%
+		displayFolder: 3. Stage Funnel & Quality
+		lineageTag: 4a090000-0000-4000-8000-000000000218
+
+	/// Mean execution duration of completed Stage ETL runs in seconds.
+	measure 'Stage Avg Duration (s)' = AVERAGE('Stage ETL Audit'[Duration (Seconds)])
+		formatString: #,##0.00
+		displayFolder: 4. Stage Performance & SLA
+		lineageTag: 4a090000-0000-4000-8000-000000000219
+
+	/// Peak execution duration observed among Stage ETL runs in seconds.
+	measure 'Stage Max Duration (s)' = MAX('Stage ETL Audit'[Duration (Seconds)])
+		formatString: #,##0.00
+		displayFolder: 4. Stage Performance & SLA
+		lineageTag: 4a090000-0000-4000-8000-000000000220
+
+	/// Cumulative execution time of Stage ETL runs in seconds.
+	measure 'Stage Total Duration (s)' = SUM('Stage ETL Audit'[Duration (Seconds)])
+		formatString: #,##0.00
+		displayFolder: 4. Stage Performance & SLA
+		lineageTag: 4a090000-0000-4000-8000-000000000221
+
+	/// Effective Stage ingestion speed measured as total loaded rows per second of execution.
+	measure 'Stage Throughput (Rows/s)' = DIVIDE([Stage Loaded Rows], [Stage Total Duration (s)], 0)
+		formatString: #,##0.0
+		displayFolder: 4. Stage Performance & SLA
+		lineageTag: 4a090000-0000-4000-8000-000000000222
+
+	/// Timestamp of the most recent Stage ETL run in the active filter context.
+	measure 'Stage Last Run Time' = MAX('Stage ETL Audit'[Started At])
+		formatString: yyyy-mm-dd hh:nn:ss
+		displayFolder: 4. Stage Performance & SLA
+		lineageTag: 4a090000-0000-4000-8000-000000000223
+
+	/// Count of incremental Stage pipelines tracked in control.etl_watermark.
+	measure 'Active Watermark Pipelines' = COUNTROWS('ETL Watermark')
+		formatString: #,##0
+		displayFolder: 5. Watermark & UI Labels
+		lineageTag: 4a090000-0000-4000-8000-000000000224
+
+	/// Latest watermark extraction timestamp across tracked incremental Stage pipelines.
+	measure 'Latest Watermark CET' = MAX('ETL Watermark'[Last Successful Extraction Time])
+		formatString: yyyy-mm-dd hh:nn:ss
+		displayFolder: 5. Watermark & UI Labels
+		lineageTag: 4a090000-0000-4000-8000-000000000225
+
+	/// Header title for the Audit Stage ETL dashboard page (hidden from Q&A).
+	measure 'Stage Audit Page Title' = "Audit Stage ETL — Raw to Staging Ingestion, Quality & Performance Monitoring"
+		isHidden
+		displayFolder: 5. Watermark & UI Labels
+		lineageTag: 4a090000-0000-4000-8000-000000000226
+
+	/// Header badge for the Audit Stage ETL dashboard page (hidden from Q&A).
+	measure 'Stage Audit Badge' = "RAW → STAGE AUDIT"
+		isHidden
+		displayFolder: 5. Watermark & UI Labels
+		lineageTag: 4a090000-0000-4000-8000-000000000227
+
+	/// Filter sidebar header label for Audit Stage ETL (hidden from Q&A).
+	measure 'Stage Sidebar Label' = "Stage Filters"
+		isHidden
+		displayFolder: 5. Watermark & UI Labels
+		lineageTag: 4a090000-0000-4000-8000-000000000228
+
+	/// Surrogate identity key of each stage audit record.
+	column 'Audit ID'
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 4a090000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: audit_id
+
+	/// Unique GUID identifying a single Stage ETL pipeline execution.
+	column 'Run ID'
+		dataType: string
+		lineageTag: 4a090000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: run_id
+
+	/// Abbreviated 8-character Run ID for compact display in tables and tooltips.
+	column 'Run Short ID'
+		dataType: string
+		lineageTag: 4a090000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: run_id_short
+
+	/// Name of the Mage Stage ETL pipeline (e.g., building_full_load, train_incremental).
+	column 'Pipeline Name'
+		dataType: string
+		lineageTag: 4a090000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: pipeline_name
+
+	/// Logical ASHRAE source dataset domain (Building, Energy (Train), Weather).
+	column 'Source Domain'
+		dataType: string
+		lineageTag: 4a090000-0000-4000-8000-000000000105
+		summarizeBy: none
+		sourceColumn: source_domain
+
+	/// Execution load pattern derived from pipeline name (Full Load vs Incremental).
+	column 'Load Mode'
+		dataType: string
+		lineageTag: 4a090000-0000-4000-8000-000000000106
+		summarizeBy: none
+		sourceColumn: load_mode
+
+	/// Execution outcome status (RUNNING, SUCCESS, FAILED).
+	column Status
+		dataType: string
+		lineageTag: 4a090000-0000-4000-8000-000000000107
+		summarizeBy: none
+		sourceColumn: status
+
+	/// UTC timestamp when the Stage ETL run started.
+	column 'Started At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a090000-0000-4000-8000-000000000108
+		summarizeBy: none
+		sourceColumn: started_at
+
+	/// UTC timestamp when the Stage ETL run finished (blank while RUNNING).
+	column 'Finished At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a090000-0000-4000-8000-000000000109
+		summarizeBy: none
+		sourceColumn: finished_at
+
+	/// Calendar date of Stage ETL run execution (for date filtering and daily summaries).
+	column 'Run Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4a090000-0000-4000-8000-000000000110
+		summarizeBy: none
+		sourceColumn: run_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Chronological run label formatted as timestamp plus Audit ID, sorted by Audit ID.
+	column 'Run Label'
+		dataType: string
+		lineageTag: 4a090000-0000-4000-8000-000000000111
+		summarizeBy: none
+		sourceColumn: run_label
+		sortByColumn: 'Audit ID'
+
+	/// Execution duration of the run in fractional seconds (finished_at - started_at).
+	column 'Duration (Seconds)'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4a090000-0000-4000-8000-000000000112
+		summarizeBy: average
+		sourceColumn: duration_seconds
+
+	/// Total rows written to the stage table (inserted_rows + updated_rows).
+	column 'Loaded Rows'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a090000-0000-4000-8000-000000000113
+		summarizeBy: sum
+		sourceColumn: loaded_rows
+
+	/// Count of newly inserted rows written to the stage table.
+	column 'Inserted Rows'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a090000-0000-4000-8000-000000000114
+		summarizeBy: sum
+		sourceColumn: inserted_rows
+
+	/// Count of updated rows modified via incremental MERGE into the stage table.
+	column 'Updated Rows'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a090000-0000-4000-8000-000000000115
+		summarizeBy: sum
+		sourceColumn: updated_rows
+
+	/// Error details captured when the Stage ETL run fails (blank on SUCCESS).
+	column 'Error Message'
+		dataType: string
+		lineageTag: 4a090000-0000-4000-8000-000000000116
+		summarizeBy: none
+		sourceColumn: error_message
+
+	/// UTC timestamp of the last update to the stage audit log record.
+	column 'Updated At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a090000-0000-4000-8000-000000000117
+		summarizeBy: none
+		sourceColumn: updated_at
+
+	hierarchy 'Stage Pipeline Hierarchy'
+		lineageTag: 4a090000-0000-4000-8000-000000000301
+
+		level 'Source Domain'
+			lineageTag: 4a090000-0000-4000-8000-000000000302
+			column: 'Source Domain'
+
+		level 'Pipeline Name'
+			lineageTag: 4a090000-0000-4000-8000-000000000303
+			column: 'Pipeline Name'
+
+	partition 'Stage ETL Audit' = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(SqlServerHost, "bi_warehouse"),
+					stage_stg_audit_log = Source{[Schema="stage",Item="stg_audit_log"]}[Data],
+					TypedBase = Table.TransformColumnTypes(stage_stg_audit_log, {
+						{"audit_id", Int64.Type},
+						{"run_id", type text},
+						{"pipeline_name", type text},
+						{"status", type text},
+						{"started_at", type datetime},
+						{"finished_at", type datetime},
+						{"loaded_rows", Int64.Type},
+						{"inserted_rows", Int64.Type},
+						{"updated_rows", Int64.Type},
+						{"error_message", type text},
+						{"updated_at", type datetime}
+					}),
+					WithDuration = Table.AddColumn(TypedBase, "duration_seconds", each if [finished_at] = null or [started_at] = null then null else Duration.TotalSeconds([finished_at] - [started_at]), type number),
+					WithRunDate = Table.AddColumn(WithDuration, "run_date", each if [started_at] = null then null else DateTime.Date([started_at]), type date),
+					WithDomain = Table.AddColumn(WithRunDate, "source_domain", each if [pipeline_name] = null then "Other" else if Text.Contains(Text.Lower([pipeline_name]), "building") then "Building" else if Text.Contains(Text.Lower([pipeline_name]), "train") then "Energy (Train)" else if Text.Contains(Text.Lower([pipeline_name]), "weather") then "Weather" else "Other", type text),
+					WithLoadMode = Table.AddColumn(WithDomain, "load_mode", each if [pipeline_name] = null then "Other" else if Text.Contains(Text.Lower([pipeline_name]), "incremental") then "Incremental" else if Text.Contains(Text.Lower([pipeline_name]), "full") then "Full Load" else "Other", type text),
+					WithRunLabel = Table.AddColumn(WithLoadMode, "run_label", each (if [started_at] = null then "" else DateTime.ToText([started_at], "yy-MM-dd HH:mm:ss")) & " #" & Number.ToText([audit_id]), type text),
+					WithShortRunId = Table.AddColumn(WithRunLabel, "run_id_short", each if [run_id] = null then "" else Text.Start([run_id], 8), type text)
+				in
+					WithShortRunId

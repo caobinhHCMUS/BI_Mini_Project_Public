@@ -5,7 +5,9 @@
     "Diagnostic",
     "RootCause",
     "AnomalyTrends",
-    "AIAssistant"
+    "AIAssistant",
+    "AuditStageETL",
+    "AuditDDSETL"
   ],
   "activePageName": "AIAssistant"
 }

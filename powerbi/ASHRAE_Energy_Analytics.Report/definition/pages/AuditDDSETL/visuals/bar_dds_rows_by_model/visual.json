@@ -1,0 +1,250 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bar_dds_rows_by_model",
+  "position": {
+    "x": 284,
+    "y": 190,
+    "z": 4000,
+    "height": 248,
+    "width": 540,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Target Full Name"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Target Full Name",
+              "nativeQueryRef": "Target Full Name",
+              "displayName": "Target Object",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Model Loaded Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Model Loaded Rows",
+              "nativeQueryRef": "DDS Model Loaded Rows",
+              "displayName": "Loaded Rows",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Model Inserted Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Model Inserted Rows",
+              "nativeQueryRef": "DDS Model Inserted Rows",
+              "displayName": "Inserted Rows",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Model Updated Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Model Updated Rows",
+              "nativeQueryRef": "DDS Model Updated Rows",
+              "displayName": "Updated Rows",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Model Execution Count"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Model Execution Count",
+              "nativeQueryRef": "DDS Model Execution Count",
+              "displayName": "Model Executions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Fact Update Share %"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Fact Update Share %",
+              "nativeQueryRef": "DDS Fact Update Share %",
+              "displayName": "Fact Update Share %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Quarantine Rate %"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Quarantine Rate %",
+              "nativeQueryRef": "DDS Quarantine Rate %",
+              "displayName": "DQ Quarantine Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Row Volume by dbt Model (Loaded, Inserted & Updated)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

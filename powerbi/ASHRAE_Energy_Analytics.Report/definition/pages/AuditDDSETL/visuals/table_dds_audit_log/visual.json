@@ -1,0 +1,358 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "table_dds_audit_log",
+  "position": {
+    "x": 284,
+    "y": 670,
+    "z": 6000,
+    "height": 214,
+    "width": 1296,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Audit ID"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Audit ID",
+              "nativeQueryRef": "Audit ID",
+              "displayName": "ID",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Run Short ID"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Run Short ID",
+              "nativeQueryRef": "Run Short ID",
+              "displayName": "Run ID",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Audit Level"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Audit Level",
+              "nativeQueryRef": "Audit Level",
+              "displayName": "Level",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Pipeline Name"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Pipeline Name",
+              "nativeQueryRef": "Pipeline Name",
+              "displayName": "Pipeline",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Target Full Name"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Target Full Name",
+              "nativeQueryRef": "Target Full Name",
+              "displayName": "Target Object",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Materialization"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Materialization",
+              "nativeQueryRef": "Materialization",
+              "displayName": "Materialization",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Started At"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Started At",
+              "nativeQueryRef": "Started At",
+              "displayName": "Started At",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Duration (Seconds)"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Duration (Seconds)",
+              "nativeQueryRef": "Duration (Seconds)",
+              "displayName": "Duration (s)",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Loaded Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Loaded Rows",
+              "nativeQueryRef": "Loaded Rows",
+              "displayName": "Loaded",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Inserted Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Inserted Rows",
+              "nativeQueryRef": "Inserted Rows",
+              "displayName": "Inserted",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Updated Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Updated Rows",
+              "nativeQueryRef": "Updated Rows",
+              "displayName": "Updated",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Error Message"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Error Message",
+              "nativeQueryRef": "Error Message",
+              "displayName": "Error Message",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DDS ETL Audit"
+                  }
+                },
+                "Property": "Audit ID"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'DDS ETL Pipeline & Model Audit Trail (dds.dds_audit_log)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
