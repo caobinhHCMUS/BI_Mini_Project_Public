@@ -1,4 +1,4 @@
-expression SqlServerHost = "127.0.0.1,11433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression SqlServerHost = "127.0.0.1,1433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 0b7b7c68-2b6a-4f90-8c34-6a1f2c900001
 
 	annotation PBI_NavigationStepName = Navigation
