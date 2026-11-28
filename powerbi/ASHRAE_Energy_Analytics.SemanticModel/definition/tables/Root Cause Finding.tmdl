@@ -1,0 +1,21 @@
+table 'Root Cause Finding'
+	isHidden
+	lineageTag: 5e1c4b8a-9637-49ce-a32e-3c36a33c0001
+
+	column Finding
+		lineageTag: 5e1c4b8a-9637-49ce-a32e-3c36a33c0002
+		isNameInferred
+		sourceColumn: [Finding]
+
+	partition 'Root Cause Finding' = calculated
+		mode: import
+		source =
+				DATATABLE(
+					"Finding", STRING,
+					{
+						{"Wind Speed"},
+						{"Building Age"},
+						{"Outdoor Temperature"}
+					}
+				)
+

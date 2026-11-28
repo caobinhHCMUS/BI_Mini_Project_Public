@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "slicer_primary_use",
   "position": {
-    "x": 20,
-    "y": 154,
-    "z": 2100,
-    "height": 114,
-    "width": 256
+    "x": 12,
+    "y": 56,
+    "z": 2000,
+    "height": 110,
+    "width": 220,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,12 +28,19 @@
               },
               "queryRef": "Building.Building Type",
               "nativeQueryRef": "Building Type",
-              "displayName": "Building Type",
-              "active": true
+              "active": true,
+              "displayName": "Building Type"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

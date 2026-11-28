@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "slicer_temperature_band",
   "position": {
     "x": 20,
     "y": 490,
-    "z": 1400,
+    "z": 4000,
     "height": 104,
-    "width": 256
+    "width": 256,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Temperature.Temperature Band",
               "nativeQueryRef": "Temperature Band",
-              "displayName": "Temperature Band",
-              "active": true
+              "active": true,
+              "displayName": "Temperature Band"
             }
           ]
         }

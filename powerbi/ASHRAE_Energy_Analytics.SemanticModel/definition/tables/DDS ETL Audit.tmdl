@@ -572,3 +572,4 @@ table 'DDS ETL Audit'
 					WithRunLabel = Table.AddColumn(WithShortRunId, "run_label", each (if [started_at] = null then "" else DateTime.ToText([started_at], "yy-MM-dd HH:mm:ss")) & " (" & (if [run_id] = null then "" else Text.Start([run_id], 6)) & ")", type text)
 				in
 					WithRunLabel
+

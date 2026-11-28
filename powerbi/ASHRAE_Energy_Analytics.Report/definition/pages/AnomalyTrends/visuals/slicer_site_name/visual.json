@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "slicer_site_name",
   "position": {
     "x": 20,
     "y": 378,
-    "z": 1300,
+    "z": 3000,
     "height": 104,
-    "width": 256
+    "width": 256,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Site.Site Name",
               "nativeQueryRef": "Site Name",
-              "displayName": "Site Name",
-              "active": true
+              "active": true,
+              "displayName": "Site Name"
             }
           ]
         }

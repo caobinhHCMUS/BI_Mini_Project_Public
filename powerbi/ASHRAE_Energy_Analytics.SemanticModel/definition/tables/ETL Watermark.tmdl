@@ -46,3 +46,4 @@ table 'ETL Watermark'
 					WithStatus = Table.AddColumn(TypedBase, "watermark_status", each if [last_successful_extraction_time] <= #datetime(1900, 1, 2, 0, 0, 0) then "Initialized (Not Yet Run)" else "Active", type text)
 				in
 					WithStatus
+

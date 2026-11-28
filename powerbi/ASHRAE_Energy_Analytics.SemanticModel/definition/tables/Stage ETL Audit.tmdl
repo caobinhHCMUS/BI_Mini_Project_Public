@@ -339,3 +339,4 @@ table 'Stage ETL Audit'
 					WithShortRunId = Table.AddColumn(WithRunLabel, "run_id_short", each if [run_id] = null then "" else Text.Start([run_id], 8), type text)
 				in
 					WithShortRunId
+

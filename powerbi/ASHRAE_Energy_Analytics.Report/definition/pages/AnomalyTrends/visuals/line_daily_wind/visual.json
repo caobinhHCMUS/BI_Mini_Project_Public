@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "line_daily_wind",
   "position": {
     "x": 1146,
     "y": 530,
-    "z": 3300,
+    "z": 9000,
     "height": 310,
-    "width": 434
+    "width": 434,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "lineChart",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Date.Date",
               "nativeQueryRef": "Date",
-              "displayName": "Date",
-              "active": true
+              "active": true,
+              "displayName": "Date"
             }
           ]
         },
@@ -47,8 +48,8 @@
               },
               "queryRef": "Weather.Average Wind Speed",
               "nativeQueryRef": "Average Wind Speed",
-              "displayName": "Average Wind Speed (m/s)",
-              "active": true
+              "active": true,
+              "displayName": "Average Wind Speed (m/s)"
             }
           ]
         }

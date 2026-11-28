@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "btn_reset_filters",
   "position": {
-    "x": 20,
-    "y": 820,
-    "z": 2600,
-    "height": 50,
-    "width": 256
+    "x": 12,
+    "y": 666,
+    "z": 7000,
+    "height": 42,
+    "width": 220,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "actionButton",

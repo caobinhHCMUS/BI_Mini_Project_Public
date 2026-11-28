@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "line_daily_anomalies",
   "position": {
     "x": 296,
     "y": 90,
-    "z": 3000,
+    "z": 6000,
     "height": 420,
-    "width": 1284
+    "width": 1284,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "lineChart",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Date.Date",
               "nativeQueryRef": "Date",
-              "displayName": "Date",
-              "active": true
+              "active": true,
+              "displayName": "Date"
             }
           ]
         },
@@ -47,8 +48,8 @@
               },
               "queryRef": "Energy Consumption.Total Energy",
               "nativeQueryRef": "Total Energy",
-              "displayName": "Total Energy",
-              "active": true
+              "active": true,
+              "displayName": "Total Energy"
             }
           ]
         }

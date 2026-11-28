@@ -24,6 +24,8 @@ ref table 'Stage ETL Audit'
 ref table 'Stage Run Control'
 ref table 'ETL Watermark'
 ref table 'DDS ETL Audit'
+ref table 'Root Cause Weather Driver'
+ref table 'Root Cause Finding'
 
 ref cultureInfo en-US
 

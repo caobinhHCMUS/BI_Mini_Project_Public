@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "line_daily_temperature",
   "position": {
     "x": 716,
     "y": 530,
-    "z": 3200,
+    "z": 8000,
     "height": 310,
-    "width": 414
+    "width": 414,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "lineChart",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Date.Date",
               "nativeQueryRef": "Date",
-              "displayName": "Date",
-              "active": true
+              "active": true,
+              "displayName": "Date"
             }
           ]
         },
@@ -47,8 +48,8 @@
               },
               "queryRef": "Weather.Average Air Temperature",
               "nativeQueryRef": "Average Air Temperature",
-              "displayName": "Average Air Temperature (C)",
-              "active": true
+              "active": true,
+              "displayName": "Average Air Temperature (C)"
             },
             {
               "field": {
@@ -63,8 +64,8 @@
               },
               "queryRef": "Weather.Min Air Temperature",
               "nativeQueryRef": "Min Air Temperature",
-              "displayName": "Minimum Air Temperature (C)",
-              "active": true
+              "active": true,
+              "displayName": "Minimum Air Temperature (C)"
             }
           ]
         }

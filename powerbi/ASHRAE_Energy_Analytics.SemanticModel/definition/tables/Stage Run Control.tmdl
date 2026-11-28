@@ -154,3 +154,4 @@ table 'Stage Run Control'
 					WithFailedBlockLabel = Table.AddColumn(TypedBase, "failed_block_label", each if [failed_block] = null or Text.Trim([failed_block]) = "" then "None" else [failed_block], type text)
 				in
 					WithFailedBlockLabel
+

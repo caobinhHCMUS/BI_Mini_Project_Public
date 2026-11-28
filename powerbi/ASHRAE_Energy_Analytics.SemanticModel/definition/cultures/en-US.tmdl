@@ -476,16 +476,6 @@ cultureInfo en-US
 			        },
 			        {
 			          "thời gian": {}
-			        },
-			        {
-			          "Observation Date": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -1171,16 +1161,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Outdoor Temperature (°C)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
 			          "Average Air Temperature (C)": {
 			            "State": "Suggested",
 			            "Source": {
@@ -1662,17 +1642,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Wind Sensitivity (r)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Corr vs Wind Speed": {
+			          "Wind Sensitivity Index": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1703,7 +1673,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Corr vs Outdoor Temp": {
+			          "Corr Energy vs Temperature (r)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1721,29 +1691,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Correlation Energy vs Cloud Coverage"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Corr vs Cloud Coverage": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Corr Energy vs Cloud (r)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "energy_consumption.dashboard_page_3_badge": {
 			      "Definition": {
@@ -1752,19 +1700,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Dashboard Page 3 Badge"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Mục 3.4.C • Weather x Building": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "energy_consumption.dashboard_page_3_title": {
 			      "Definition": {
@@ -1797,6 +1733,16 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
+			          "Average Energy Consumption": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
 			          "Avg Energy Reading": {
 			            "State": "Suggested",
 			            "Source": {
@@ -1808,16 +1754,6 @@ cultureInfo en-US
 			        },
 			        {
 			          "Avg Energy / Hour (Raw)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Average Hourly Energy (kWh)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1899,6 +1835,1797 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "energy_consumption.root_cause_weather_correlation": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Root Cause Weather Correlation"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "energy_consumption.ai_smart_narrative_slot_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "AI Smart Narrative Slot Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Member 2 Integration Zone": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "root_cause_weather_driver.driver": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Root Cause Weather Driver",
+			          "ConceptualProperty": "Driver"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "stage_etl_audit.pipeline_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Pipeline Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pipeline Name": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Pipeline": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_inserted_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Inserted Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inserted Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Inserted": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_updated_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Updated Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Updated Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Updated": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_loaded_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Loaded Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Loaded Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Loaded": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_source_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Source Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Source Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Source": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_rejected_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Rejected Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rejected Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Rejected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_update_share_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Update Share %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Update Share %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_avg_duration_s": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Avg Duration (s)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Avg Duration (s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Duration (s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_success_rate_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Success Rate %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Success Rate %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Success Rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.source_domain": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Source Domain"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Source Domain": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_selected_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Selected Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Selected Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Selected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_selection_rate_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Selection Rate %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Selection Rate %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_rejection_rate_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Rejection Rate %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rejection Rate %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_load_efficiency_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Load Efficiency %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Load Efficiency %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.run_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Run Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Run": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_throughput_rows_s": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Throughput (Rows/s)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Throughput (Rows/s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Run Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_total_runs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Total Runs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Runs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Total Stage Runs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_failure_rate_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Failure Rate %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Failure Rate %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_audit_badge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Audit Badge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "RAW -> STAGE AUDIT": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_audit_page_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Audit Page Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Audit Stage ETL": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.stage_sidebar_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Stage Sidebar Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Stage Filters": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.run_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Run Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Run Date": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.load_mode": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Load Mode"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Load Mode": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Mode": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.audit_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Audit ID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.run_short_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Run Short ID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Run ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.started_at": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Started At"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Started At": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.duration_seconds": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Duration (Seconds)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Duration (s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_etl_audit.error_message": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage ETL Audit",
+			          "ConceptualProperty": "Error Message"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Error Message": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stage_run_control.failed_block_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stage Run Control",
+			          "ConceptualProperty": "Failed Block Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Failed Block": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "etl_watermark.pipeline_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ETL Watermark",
+			          "ConceptualProperty": "Pipeline Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pipeline": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "etl_watermark.watermark_status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ETL Watermark",
+			          "ConceptualProperty": "Watermark Status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "State": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "etl_watermark.last_successful_extraction_time": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ETL Watermark",
+			          "ConceptualProperty": "Last Successful Extraction Time"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "LSET (Watermark)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "etl_watermark.updated_at": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ETL Watermark",
+			          "ConceptualProperty": "Updated At"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Updated At": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.target_full_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Target Full Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target Object": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_model_loaded_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Model Loaded Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Loaded Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Loaded": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_model_inserted_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Model Inserted Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inserted Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Inserted": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_model_updated_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Model Updated Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Updated Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Updated": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_model_execution_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Model Execution Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Model Executions": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_fact_update_share_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Fact Update Share %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fact Update Share %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_quarantine_rate_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Quarantine Rate %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DQ Quarantine Rate %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.model_layer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Model Layer"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Model Layer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Layer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_models_audited": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Models Audited"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Distinct Models": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.run_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Run Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Run": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_pipeline_loaded_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Pipeline Loaded Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pipeline Loaded Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Materialized Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_avg_pipeline_duration_s": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Avg Pipeline Duration (s)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Duration (s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Avg Duration (s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_pipeline_inserted_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Pipeline Inserted Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inserted Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_pipeline_updated_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Pipeline Updated Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Updated Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_quarantine_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Quarantine Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DQ Quarantine Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_throughput_rows_s": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Throughput (Rows/s)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Throughput (Rows/s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.materialization": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Materialization"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Materialization": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_audit_badge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Audit Badge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "STAGE -> DDS AUDIT": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_audit_page_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Audit Page Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Audit DDS ETL": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_fact_updated_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Fact Updated Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fact Updated Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_pipeline_runs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Pipeline Runs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DDS Pipeline Runs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_success_rate_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Success Rate %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pipeline Success Rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.pipeline_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Pipeline Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pipeline": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "DDS Pipeline": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.dds_sidebar_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "DDS Sidebar Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DDS Filters": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.audit_level": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Audit Level"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Audit Level": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Level": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.run_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Run Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Run Date": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Run Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.target_schema": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Target Schema"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target Schema": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.audit_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Audit ID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.run_short_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Run Short ID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Run ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.started_at": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Started At"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Started At": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.duration_seconds": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Duration (Seconds)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Duration (s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.loaded_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Loaded Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Loaded": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.inserted_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Inserted Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inserted": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.updated_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Updated Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Updated": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dds_etl_audit.error_message": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DDS ETL Audit",
+			          "ConceptualProperty": "Error Message"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Error Message": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "energy_consumption.wind_sensitivity_relative_difference": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Wind Sensitivity Relative Difference"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "energy_consumption.wind_sensitivity_comparison_interpretation": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Wind Sensitivity Comparison Interpretation"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "energy_consumption.root_cause_correlation_direction": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Root Cause Correlation Direction"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "energy_consumption.root_cause_correlation_assessment": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Root Cause Correlation Assessment"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "energy_consumption.root_cause_finding_narrative": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Root Cause Finding Narrative"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "energy_consumption.root_cause_insights_section_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Energy Consumption",
+			          "ConceptualProperty": "Root Cause Insights Section Title"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "root_cause_finding.finding": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Root Cause Finding",
+			          "ConceptualProperty": "Finding"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "weather.air_temperature_rounded_c": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Weather",
+			          "ConceptualProperty": "Air Temperature Rounded (°C)"
+			        }
+			      },
+			      "State": "Generated"
 			    }
 			  }
 			}

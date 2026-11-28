@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "header_badge",
   "position": {
     "x": 1354,
@@ -27,8 +27,8 @@
               },
               "queryRef": "Energy Consumption.Dashboard Dataset Badge",
               "nativeQueryRef": "Dashboard Dataset Badge",
-              "displayName": "ASHRAE 2016",
-              "active": true
+              "active": true,
+              "displayName": "ASHRAE 2016"
             }
           ]
         }

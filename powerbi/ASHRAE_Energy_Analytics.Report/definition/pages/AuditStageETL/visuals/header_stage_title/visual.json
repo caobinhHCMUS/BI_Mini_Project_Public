@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "header_stage_title",
   "position": {
     "x": 20,
@@ -28,8 +28,8 @@
               },
               "queryRef": "Stage ETL Audit.Stage Audit Page Title",
               "nativeQueryRef": "Stage Audit Page Title",
-              "displayName": "Audit Stage ETL",
-              "active": true
+              "active": true,
+              "displayName": "Audit Stage ETL"
             }
           ]
         }

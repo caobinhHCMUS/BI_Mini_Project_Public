@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "header_dds_title",
   "position": {
     "x": 20,
@@ -28,8 +28,8 @@
               },
               "queryRef": "DDS ETL Audit.DDS Audit Page Title",
               "nativeQueryRef": "DDS Audit Page Title",
-              "displayName": "Audit DDS ETL",
-              "active": true
+              "active": true,
+              "displayName": "Audit DDS ETL"
             }
           ]
         }
