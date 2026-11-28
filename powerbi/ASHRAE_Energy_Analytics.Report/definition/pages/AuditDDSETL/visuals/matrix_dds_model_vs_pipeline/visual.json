@@ -1,0 +1,237 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "matrix_dds_model_vs_pipeline",
+  "position": {
+    "x": 956,
+    "y": 450,
+    "z": 5100,
+    "height": 208,
+    "width": 624,
+    "tabOrder": 5100
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Model Layer"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Model Layer",
+              "nativeQueryRef": "Model Layer",
+              "displayName": "Layer",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Target Full Name"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Target Full Name",
+              "nativeQueryRef": "Target Full Name",
+              "displayName": "Target Object",
+              "active": true
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Pipeline Name"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Pipeline Name",
+              "nativeQueryRef": "Pipeline Name",
+              "displayName": "Pipeline",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Model Loaded Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Model Loaded Rows",
+              "nativeQueryRef": "DDS Model Loaded Rows",
+              "displayName": "Loaded",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Model Inserted Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Model Inserted Rows",
+              "nativeQueryRef": "DDS Model Inserted Rows",
+              "displayName": "Inserted",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Model Updated Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Model Updated Rows",
+              "nativeQueryRef": "DDS Model Updated Rows",
+              "displayName": "Updated",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Model Output Matrix: Full Refresh vs Incremental'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

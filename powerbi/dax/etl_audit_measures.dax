@@ -1,0 +1,437 @@
+// ============================================================================
+// ASHRAE Energy Analytics - ETL Audit Power BI DAX Measures
+// Mapped to SQL Server audit & control tables in database: bi_warehouse
+//   stage.stg_audit_log    -> 'Stage ETL Audit'
+//   control.etl_run_log    -> 'Stage Run Control'  (1:1 via Run ID)
+//   control.etl_watermark  -> 'ETL Watermark'
+//   dds.dds_audit_log      -> 'DDS ETL Audit'
+// ============================================================================
+
+
+// ============================================================================
+// PART A: AUDIT STAGE ETL (Raw -> Stage) — Table: 'Stage ETL Audit'
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. Stage Run Health
+// ----------------------------------------------------------------------------
+
+// Total Raw-to-Stage runs (Format: #,##0)
+Stage Total Runs =
+COUNTROWS('Stage ETL Audit')
+
+// Successful Stage runs (Format: #,##0)
+Stage Success Runs =
+CALCULATE(
+    COUNTROWS('Stage ETL Audit'),
+    'Stage ETL Audit'[Status] = "SUCCESS"
+)
+
+// Failed Stage runs (Format: #,##0)
+Stage Failed Runs =
+CALCULATE(
+    COUNTROWS('Stage ETL Audit'),
+    'Stage ETL Audit'[Status] = "FAILED"
+)
+
+// In-progress Stage runs (Format: #,##0)
+Stage Running Runs =
+CALCULATE(
+    COUNTROWS('Stage ETL Audit'),
+    'Stage ETL Audit'[Status] = "RUNNING"
+)
+
+// Stage run success rate (Format: 0.0%)
+Stage Success Rate % =
+DIVIDE([Stage Success Runs], [Stage Total Runs], 0)
+
+// Stage run failure rate (Format: 0.0%)
+Stage Failure Rate % =
+DIVIDE([Stage Failed Runs], [Stage Total Runs], 0)
+
+
+// ----------------------------------------------------------------------------
+// 2. Stage Volume & Write Mix
+// ----------------------------------------------------------------------------
+
+// Total rows written into stage tables (Format: #,##0)
+Stage Loaded Rows =
+SUM('Stage ETL Audit'[Loaded Rows])
+
+// Total newly inserted rows written into stage tables (Format: #,##0)
+Stage Inserted Rows =
+SUM('Stage ETL Audit'[Inserted Rows])
+
+// Total rows updated via incremental MERGE into stage tables (Format: #,##0)
+Stage Updated Rows =
+SUM('Stage ETL Audit'[Updated Rows])
+
+// Share of loaded rows that were updates (Format: 0.0%)
+Stage Update Share % =
+DIVIDE([Stage Updated Rows], [Stage Loaded Rows], 0)
+
+// Share of loaded rows that were new inserts (Format: 0.0%)
+Stage Insert Share % =
+DIVIDE([Stage Inserted Rows], [Stage Loaded Rows], 0)
+
+// Mean loaded rows per execution (Format: #,##0.0)
+Stage Avg Rows per Run =
+DIVIDE([Stage Loaded Rows], [Stage Total Runs], 0)
+
+
+// ----------------------------------------------------------------------------
+// 3. Stage Funnel & Quality (linked via 'Stage Run Control')
+// ----------------------------------------------------------------------------
+
+// Total raw source rows scanned from CSV files (Format: #,##0)
+Stage Source Rows =
+SUM('Stage Run Control'[Source Rows])
+
+// Rows selected after watermark & SHA-256 delta check (Format: #,##0)
+Stage Selected Rows =
+SUM('Stage Run Control'[Selected Rows])
+
+// Invalid rows rejected prior to stage load (Format: #,##0)
+Stage Rejected Rows =
+SUM('Stage Run Control'[Rejected Rows])
+
+// Source rejection rate (Format: 0.00%)
+Stage Rejection Rate % =
+DIVIDE([Stage Rejected Rows], [Stage Source Rows], 0)
+
+// Delta selection rate (Format: 0.0%)
+Stage Selection Rate % =
+DIVIDE([Stage Selected Rows], [Stage Source Rows], 0)
+
+// Stage write efficiency vs selected rows (Format: 0.0%)
+Stage Load Efficiency % =
+DIVIDE([Stage Loaded Rows], [Stage Selected Rows], 0)
+
+
+// ----------------------------------------------------------------------------
+// 4. Stage Performance & SLA
+// ----------------------------------------------------------------------------
+
+// Average execution duration in seconds (Format: #,##0.00)
+Stage Avg Duration (s) =
+AVERAGE('Stage ETL Audit'[Duration (Seconds)])
+
+// Peak execution duration in seconds (Format: #,##0.00)
+Stage Max Duration (s) =
+MAX('Stage ETL Audit'[Duration (Seconds)])
+
+// Total cumulative Stage execution duration in seconds (Format: #,##0.00)
+Stage Total Duration (s) =
+SUM('Stage ETL Audit'[Duration (Seconds)])
+
+// Ingestion throughput in rows per second (Format: #,##0.0)
+Stage Throughput (Rows/s) =
+DIVIDE([Stage Loaded Rows], [Stage Total Duration (s)], 0)
+
+// Latest Stage run start timestamp (Format: yyyy-mm-dd hh:nn:ss)
+Stage Last Run Time =
+MAX('Stage ETL Audit'[Started At])
+
+
+// ----------------------------------------------------------------------------
+// 5. Watermark & UI Labels
+// ----------------------------------------------------------------------------
+
+// Number of incremental Stage pipelines tracked in control.etl_watermark (Format: #,##0)
+Active Watermark Pipelines =
+COUNTROWS('ETL Watermark')
+
+// Most recent Last Successful Extraction Time across watermarks (Format: yyyy-mm-dd hh:nn:ss)
+Latest Watermark CET =
+MAX('ETL Watermark'[Last Successful Extraction Time])
+
+
+// ============================================================================
+// PART B: AUDIT DDS ETL (Stage -> DDS) — Table: 'DDS ETL Audit'
+// Note: dds.dds_audit_log contains both Audit Level = "PIPELINE" (1 summary
+// row per dbt run) and Audit Level = "MODEL" (11 rows per dbt run).
+// Pipeline-level measures strictly scope to Audit Level = "PIPELINE", while
+// model-level measures strictly scope to Audit Level = "MODEL" via KEEPFILTERS.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. DDS Pipeline Health (Scoped to Audit Level = "PIPELINE")
+// ----------------------------------------------------------------------------
+
+// Total DDS dbt pipeline executions (Format: #,##0)
+DDS Pipeline Runs =
+CALCULATE(
+    COUNTROWS('DDS ETL Audit'),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)
+
+// Successful DDS pipeline executions (Format: #,##0)
+DDS Success Runs =
+CALCULATE(
+    COUNTROWS('DDS ETL Audit'),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    'DDS ETL Audit'[Status] = "SUCCESS",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)
+
+// Failed DDS pipeline executions (Format: #,##0)
+DDS Failed Runs =
+CALCULATE(
+    COUNTROWS('DDS ETL Audit'),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    'DDS ETL Audit'[Status] = "FAILED",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)
+
+// In-progress DDS pipeline executions (Format: #,##0)
+DDS Running Runs =
+CALCULATE(
+    COUNTROWS('DDS ETL Audit'),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    'DDS ETL Audit'[Status] = "RUNNING",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)
+
+// DDS pipeline success rate (Format: 0.0%)
+DDS Success Rate % =
+DIVIDE([DDS Success Runs], [DDS Pipeline Runs], 0)
+
+// Total materialized rows loaded across DDS pipeline runs (Format: #,##0)
+DDS Pipeline Loaded Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Loaded Rows]),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)
+
+// Total newly inserted rows across DDS pipeline runs (Format: #,##0)
+DDS Pipeline Inserted Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Inserted Rows]),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)
+
+// Total logically updated rows across DDS pipeline runs (Format: #,##0)
+DDS Pipeline Updated Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Updated Rows]),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)
+
+// Share of DDS pipeline loaded rows that were updates (Format: 0.0%)
+DDS Pipeline Update Share % =
+DIVIDE([DDS Pipeline Updated Rows], [DDS Pipeline Loaded Rows], 0)
+
+
+// ----------------------------------------------------------------------------
+// 2. DDS Model Breakdown (Scoped to Audit Level = "MODEL")
+// ----------------------------------------------------------------------------
+
+// Distinct audited dbt models (Format: #,##0)
+DDS Models Audited =
+CALCULATE(
+    DISTINCTCOUNT('DDS ETL Audit'[Model Name]),
+    KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL")
+)
+
+// Total MODEL-level audit entries (Format: #,##0)
+DDS Model Execution Count =
+CALCULATE(
+    COUNTROWS('DDS ETL Audit'),
+    KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL")
+)
+
+// Total loaded rows at MODEL level (Format: #,##0)
+DDS Model Loaded Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Loaded Rows]),
+    KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL")
+)
+
+// Total inserted rows at MODEL level (Format: #,##0)
+DDS Model Inserted Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Inserted Rows]),
+    KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL")
+)
+
+// Total updated rows at MODEL level (Format: #,##0)
+DDS Model Updated Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Updated Rows]),
+    KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL")
+)
+
+// Total rows observed in DDS dimension views (Format: #,##0)
+DDS Dimension View Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Loaded Rows]),
+    KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL"),
+    KEEPFILTERS('DDS ETL Audit'[Materialization] = "view")
+)
+
+// Total logical loaded rows across incremental fact tables (Format: #,##0)
+DDS Fact Loaded Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Loaded Rows]),
+    'DDS ETL Audit'[Audit Level] = "MODEL",
+    'DDS ETL Audit'[Materialization] = "incremental"
+)
+
+// Total inserted rows across incremental fact tables (Format: #,##0)
+DDS Fact Inserted Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Inserted Rows]),
+    'DDS ETL Audit'[Audit Level] = "MODEL",
+    'DDS ETL Audit'[Materialization] = "incremental"
+)
+
+// Total logically updated rows across incremental fact tables via SHA-256 diff (Format: #,##0)
+DDS Fact Updated Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Updated Rows]),
+    'DDS ETL Audit'[Audit Level] = "MODEL",
+    'DDS ETL Audit'[Materialization] = "incremental"
+)
+
+// Share of incremental fact mutations that were updates (Format: 0.0%)
+DDS Fact Update Share % =
+DIVIDE([DDS Fact Updated Rows], [DDS Fact Loaded Rows], 0)
+
+
+// ----------------------------------------------------------------------------
+// 3. DDS Data Quality (Quarantine)
+// ----------------------------------------------------------------------------
+
+// Total rows routed to dq.reject_* tables (Format: #,##0)
+DDS Quarantine Rows =
+CALCULATE(
+    SUM('DDS ETL Audit'[Loaded Rows]),
+    'DDS ETL Audit'[Audit Level] = "MODEL",
+    'DDS ETL Audit'[Target Schema] = "dq"
+)
+
+// Quarantine rate relative to materialized fact + reject output (Format: 0.00%)
+DDS Quarantine Rate % =
+DIVIDE([DDS Quarantine Rows], [DDS Fact Loaded Rows] + [DDS Quarantine Rows], 0)
+
+
+// ----------------------------------------------------------------------------
+// 4. DDS Performance & SLA
+// ----------------------------------------------------------------------------
+
+// Average DDS pipeline duration in seconds (Format: #,##0.00)
+DDS Avg Pipeline Duration (s) =
+CALCULATE(
+    AVERAGE('DDS ETL Audit'[Duration (Seconds)]),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)
+
+// Peak DDS pipeline duration in seconds (Format: #,##0.00)
+DDS Max Pipeline Duration (s) =
+CALCULATE(
+    MAX('DDS ETL Audit'[Duration (Seconds)]),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)
+
+// Cumulative DDS pipeline duration in seconds (Format: #,##0.00)
+DDS Total Pipeline Duration (s) =
+CALCULATE(
+    SUM('DDS ETL Audit'[Duration (Seconds)]),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)
+
+// DDS transformation throughput in rows per second (Format: #,##0.0)
+DDS Throughput (Rows/s) =
+DIVIDE([DDS Pipeline Loaded Rows], [DDS Total Pipeline Duration (s)], 0)
+
+// Most recent DDS pipeline run timestamp (Format: yyyy-mm-dd hh:nn:ss)
+DDS Last Run Time =
+CALCULATE(
+    MAX('DDS ETL Audit'[Started At]),
+    'DDS ETL Audit'[Audit Level] = "PIPELINE",
+    REMOVEFILTERS(
+        'DDS ETL Audit'[Model Layer],
+        'DDS ETL Audit'[Model Name],
+        'DDS ETL Audit'[Target Schema],
+        'DDS ETL Audit'[Target Object],
+        'DDS ETL Audit'[Target Full Name],
+        'DDS ETL Audit'[Materialization]
+    )
+)

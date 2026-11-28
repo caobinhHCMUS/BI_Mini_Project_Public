@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "kpi_avg_temperature",
   "position": {
-    "x": 622,
-    "y": 90,
-    "z": 3100,
-    "height": 96,
-    "width": 310
+    "x": 604.01215805471122,
+    "y": 80.729483282674778,
+    "z": 9000,
+    "height": 71.975683890577514,
+    "width": 277.20364741641339,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -27,12 +28,40 @@
               },
               "queryRef": "Weather.Average Air Temperature",
               "nativeQueryRef": "Average Air Temperature",
-              "displayName": "Avg Air Temperature (°C)",
-              "active": true
+              "active": true,
+              "displayName": "Avg Air Temperature (°C)"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

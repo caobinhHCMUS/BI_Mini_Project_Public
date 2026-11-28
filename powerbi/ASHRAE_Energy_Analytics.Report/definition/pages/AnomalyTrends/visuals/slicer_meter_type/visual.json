@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "slicer_meter_type",
   "position": {
     "x": 20,
     "y": 266,
-    "z": 1200,
+    "z": 2000,
     "height": 104,
-    "width": 256
+    "width": 256,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Meter.Meter Type",
               "nativeQueryRef": "Meter Type",
-              "displayName": "Meter Type",
-              "active": true
+              "active": true,
+              "displayName": "Meter Type"
             }
           ]
         }

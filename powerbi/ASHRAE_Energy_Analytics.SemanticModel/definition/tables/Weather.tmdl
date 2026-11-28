@@ -128,6 +128,12 @@ table Weather
 		summarizeBy: sum
 		sourceColumn: weather_observation_count
 
+	column 'Air Temperature Rounded (°C)' = ROUND(Weather[Air Temperature (°C)], 0)
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a080000-0000-4000-8000-000000000114
+		summarizeBy: none
+
 	partition Weather = m
 		mode: import
 		source =

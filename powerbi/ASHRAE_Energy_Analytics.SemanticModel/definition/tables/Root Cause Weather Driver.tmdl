@@ -1,0 +1,20 @@
+table 'Root Cause Weather Driver'
+	isHidden
+	lineageTag: 5f9a1d40-0c39-4a2b-8b5e-2b9c9b8a0243
+
+	column Driver
+		lineageTag: 9d92e082-07a5-4975-8292-8a65262add33
+		isNameInferred
+		sourceColumn: [Driver]
+
+	partition 'Root Cause Weather Driver' = calculated
+		mode: import
+		source =
+				DATATABLE(
+					"Driver", STRING,
+					{
+						{"Outdoor Temperature"},
+						{"Wind Speed"}
+					}
+				)
+

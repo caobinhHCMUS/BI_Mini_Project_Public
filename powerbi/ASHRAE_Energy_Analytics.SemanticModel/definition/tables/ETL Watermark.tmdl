@@ -1,0 +1,49 @@
+table 'ETL Watermark'
+	lineageTag: 4a0b0000-0000-4000-8000-000000000001
+
+	/// Name of the incremental Stage pipeline tracked by watermark control.
+	column 'Pipeline Name'
+		dataType: string
+		isKey
+		lineageTag: 4a0b0000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: pipeline_name
+
+	/// Last Successful Extraction Time (LSET) advanced after each successful incremental run.
+	column 'Last Successful Extraction Time'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a0b0000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: last_successful_extraction_time
+
+	/// UTC timestamp when the watermark row was last updated in SQL Server.
+	column 'Updated At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a0b0000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: updated_at
+
+	/// Indicates whether the watermark is still at its 1900-01-01 seed value or actively advancing.
+	column 'Watermark Status'
+		dataType: string
+		lineageTag: 4a0b0000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: watermark_status
+
+	partition 'ETL Watermark' = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(SqlServerHost, "bi_warehouse"),
+					control_etl_watermark = Source{[Schema="control",Item="etl_watermark"]}[Data],
+					TypedBase = Table.TransformColumnTypes(control_etl_watermark, {
+						{"pipeline_name", type text},
+						{"last_successful_extraction_time", type datetime},
+						{"updated_at", type datetime}
+					}),
+					WithStatus = Table.AddColumn(TypedBase, "watermark_status", each if [last_successful_extraction_time] <= #datetime(1900, 1, 2, 0, 0, 0) then "Initialized (Not Yet Run)" else "Active", type text)
+				in
+					WithStatus
+

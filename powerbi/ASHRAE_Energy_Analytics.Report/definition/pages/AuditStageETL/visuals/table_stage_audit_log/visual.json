@@ -1,0 +1,390 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "table_stage_audit_log",
+  "position": {
+    "x": 284,
+    "y": 670,
+    "z": 6000,
+    "height": 214,
+    "width": 1296,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Audit ID"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Audit ID",
+              "nativeQueryRef": "Audit ID",
+              "displayName": "ID",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Run Short ID"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Run Short ID",
+              "nativeQueryRef": "Run Short ID",
+              "displayName": "Run ID",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Pipeline Name"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Pipeline Name",
+              "nativeQueryRef": "Pipeline Name",
+              "displayName": "Pipeline",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Load Mode"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Load Mode",
+              "nativeQueryRef": "Load Mode",
+              "displayName": "Mode",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Started At"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Started At",
+              "nativeQueryRef": "Started At",
+              "displayName": "Started At",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Duration (Seconds)"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Duration (Seconds)",
+              "nativeQueryRef": "Duration (Seconds)",
+              "displayName": "Duration (s)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Source Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Source Rows",
+              "nativeQueryRef": "Stage Source Rows",
+              "displayName": "Source",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Selected Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Selected Rows",
+              "nativeQueryRef": "Stage Selected Rows",
+              "displayName": "Selected",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Loaded Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Loaded Rows",
+              "nativeQueryRef": "Stage Loaded Rows",
+              "displayName": "Loaded",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Inserted Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Inserted Rows",
+              "nativeQueryRef": "Stage Inserted Rows",
+              "displayName": "Inserted",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Updated Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Updated Rows",
+              "nativeQueryRef": "Stage Updated Rows",
+              "displayName": "Updated",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Stage Rejected Rows"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Stage Rejected Rows",
+              "nativeQueryRef": "Stage Rejected Rows",
+              "displayName": "Rejected",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage Run Control"
+                    }
+                  },
+                  "Property": "Failed Block Label"
+                }
+              },
+              "queryRef": "Stage Run Control.Failed Block Label",
+              "nativeQueryRef": "Failed Block Label",
+              "displayName": "Failed Block",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Error Message"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Error Message",
+              "nativeQueryRef": "Error Message",
+              "displayName": "Error Message",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Stage ETL Audit"
+                  }
+                },
+                "Property": "Audit ID"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stage ETL Execution Audit Trail (stage.stg_audit_log x control.etl_run_log)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

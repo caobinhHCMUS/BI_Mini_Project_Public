@@ -1,0 +1,575 @@
+table 'DDS ETL Audit'
+	lineageTag: 4a0c0000-0000-4000-8000-000000000001
+
+	/// Total Stage-to-DDS dbt pipeline executions (strictly counted at Audit Level = PIPELINE to prevent double counting).
+	measure 'DDS Pipeline Runs' =
+			CALCULATE(
+				COUNTROWS('DDS ETL Audit'),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: #,##0
+		displayFolder: 1. DDS Pipeline Health
+		lineageTag: 4a0c0000-0000-4000-8000-000000000201
+
+	/// Count of DDS pipeline executions completed with status SUCCESS.
+	measure 'DDS Success Runs' =
+			CALCULATE(
+				COUNTROWS('DDS ETL Audit'),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				'DDS ETL Audit'[Status] = "SUCCESS",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: #,##0
+		displayFolder: 1. DDS Pipeline Health
+		lineageTag: 4a0c0000-0000-4000-8000-000000000202
+
+	/// Count of DDS pipeline executions terminated with status FAILED.
+	measure 'DDS Failed Runs' =
+			CALCULATE(
+				COUNTROWS('DDS ETL Audit'),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				'DDS ETL Audit'[Status] = "FAILED",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: #,##0
+		displayFolder: 1. DDS Pipeline Health
+		lineageTag: 4a0c0000-0000-4000-8000-000000000203
+
+	/// Count of DDS pipeline executions currently in RUNNING state.
+	measure 'DDS Running Runs' =
+			CALCULATE(
+				COUNTROWS('DDS ETL Audit'),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				'DDS ETL Audit'[Status] = "RUNNING",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: #,##0
+		displayFolder: 1. DDS Pipeline Health
+		lineageTag: 4a0c0000-0000-4000-8000-000000000204
+
+	/// Percentage of DDS pipeline executions that succeeded (DDS Success Runs / DDS Pipeline Runs).
+	measure 'DDS Success Rate %' = DIVIDE([DDS Success Runs], [DDS Pipeline Runs], 0)
+		formatString: 0.0%
+		displayFolder: 1. DDS Pipeline Health
+		lineageTag: 4a0c0000-0000-4000-8000-000000000205
+
+	/// Total materialized rows loaded across DDS pipeline executions (sum of non-view models recorded at PIPELINE level).
+	measure 'DDS Pipeline Loaded Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Loaded Rows]),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: #,##0
+		displayFolder: 1. DDS Pipeline Health
+		lineageTag: 4a0c0000-0000-4000-8000-000000000206
+
+	/// Total newly inserted rows across DDS pipeline executions (recorded at PIPELINE level).
+	measure 'DDS Pipeline Inserted Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Inserted Rows]),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: #,##0
+		displayFolder: 1. DDS Pipeline Health
+		lineageTag: 4a0c0000-0000-4000-8000-000000000207
+
+	/// Total updated rows across DDS pipeline executions (recorded at PIPELINE level).
+	measure 'DDS Pipeline Updated Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Updated Rows]),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: #,##0
+		displayFolder: 1. DDS Pipeline Health
+		lineageTag: 4a0c0000-0000-4000-8000-000000000208
+
+	/// Share of DDS pipeline loaded rows that were updates rather than new inserts.
+	measure 'DDS Pipeline Update Share %' = DIVIDE([DDS Pipeline Updated Rows], [DDS Pipeline Loaded Rows], 0)
+		formatString: 0.0%
+		displayFolder: 1. DDS Pipeline Health
+		lineageTag: 4a0c0000-0000-4000-8000-000000000209
+
+	/// Distinct dbt models audited at MODEL level (expected 11: 6 dimension views, 3 DQ reject tables, 2 incremental facts).
+	measure 'DDS Models Audited' =
+			CALCULATE(
+				DISTINCTCOUNT('DDS ETL Audit'[Model Name]),
+				KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL")
+			)
+		formatString: #,##0
+		displayFolder: 2. DDS Model Breakdown
+		lineageTag: 4a0c0000-0000-4000-8000-000000000210
+
+	/// Total MODEL-level audit execution entries in the active filter context.
+	measure 'DDS Model Execution Count' =
+			CALCULATE(
+				COUNTROWS('DDS ETL Audit'),
+				KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL")
+			)
+		formatString: #,##0
+		displayFolder: 2. DDS Model Breakdown
+		lineageTag: 4a0c0000-0000-4000-8000-000000000211
+
+	/// Loaded rows at MODEL level (view row count for dimensions; inserted + updated for incremental facts; table rows for rejects).
+	measure 'DDS Model Loaded Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Loaded Rows]),
+				KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL")
+			)
+		formatString: #,##0
+		displayFolder: 2. DDS Model Breakdown
+		lineageTag: 4a0c0000-0000-4000-8000-000000000212
+
+	/// Newly inserted rows at MODEL level (0 for dimension views; new keys for facts and reject tables).
+	measure 'DDS Model Inserted Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Inserted Rows]),
+				KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL")
+			)
+		formatString: #,##0
+		displayFolder: 2. DDS Model Breakdown
+		lineageTag: 4a0c0000-0000-4000-8000-000000000213
+
+	/// Updated rows at MODEL level detected via SHA-256 pre/post snapshot hash comparison on incremental facts.
+	measure 'DDS Model Updated Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Updated Rows]),
+				KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL")
+			)
+		formatString: #,##0
+		displayFolder: 2. DDS Model Breakdown
+		lineageTag: 4a0c0000-0000-4000-8000-000000000214
+
+	/// Total rows observed across DDS dimension views (materialization = view).
+	measure 'DDS Dimension View Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Loaded Rows]),
+				KEEPFILTERS('DDS ETL Audit'[Audit Level] = "MODEL"),
+				KEEPFILTERS('DDS ETL Audit'[Materialization] = "view")
+			)
+		formatString: #,##0
+		displayFolder: 2. DDS Model Breakdown
+		lineageTag: 4a0c0000-0000-4000-8000-000000000215
+
+	/// Total logical loaded rows (inserted + updated) across incremental DDS fact tables.
+	measure 'DDS Fact Loaded Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Loaded Rows]),
+				'DDS ETL Audit'[Audit Level] = "MODEL",
+				'DDS ETL Audit'[Materialization] = "incremental"
+			)
+		formatString: #,##0
+		displayFolder: 2. DDS Model Breakdown
+		lineageTag: 4a0c0000-0000-4000-8000-000000000216
+
+	/// Total newly inserted rows across incremental DDS fact tables (fact_energy_hourly & fact_weather_hourly).
+	measure 'DDS Fact Inserted Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Inserted Rows]),
+				'DDS ETL Audit'[Audit Level] = "MODEL",
+				'DDS ETL Audit'[Materialization] = "incremental"
+			)
+		formatString: #,##0
+		displayFolder: 2. DDS Model Breakdown
+		lineageTag: 4a0c0000-0000-4000-8000-000000000217
+
+	/// Total logically updated rows across incremental DDS fact tables detected by SHA-256 hash diff.
+	measure 'DDS Fact Updated Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Updated Rows]),
+				'DDS ETL Audit'[Audit Level] = "MODEL",
+				'DDS ETL Audit'[Materialization] = "incremental"
+			)
+		formatString: #,##0
+		displayFolder: 2. DDS Model Breakdown
+		lineageTag: 4a0c0000-0000-4000-8000-000000000218
+
+	/// Percentage of incremental DDS fact mutations that were updates (Fact Updated / Fact Loaded).
+	measure 'DDS Fact Update Share %' = DIVIDE([DDS Fact Updated Rows], [DDS Fact Loaded Rows], 0)
+		formatString: 0.0%
+		displayFolder: 2. DDS Model Breakdown
+		lineageTag: 4a0c0000-0000-4000-8000-000000000219
+
+	/// Total rows routed to Data Quality quarantine tables (dq.reject_building, dq.reject_train, dq.reject_weather).
+	measure 'DDS Quarantine Rows' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Loaded Rows]),
+				'DDS ETL Audit'[Audit Level] = "MODEL",
+				'DDS ETL Audit'[Target Schema] = "dq"
+			)
+		formatString: #,##0
+		displayFolder: 3. DDS Data Quality (Quarantine)
+		lineageTag: 4a0c0000-0000-4000-8000-000000000220
+
+	/// Share of processed DDS records diverted to DQ quarantine tables (Quarantine / (Fact Loaded + Quarantine)).
+	measure 'DDS Quarantine Rate %' = DIVIDE([DDS Quarantine Rows], [DDS Fact Loaded Rows] + [DDS Quarantine Rows], 0)
+		formatString: 0.00%
+		displayFolder: 3. DDS Data Quality (Quarantine)
+		lineageTag: 4a0c0000-0000-4000-8000-000000000221
+
+	/// Mean execution duration of completed DDS dbt pipeline runs in seconds.
+	measure 'DDS Avg Pipeline Duration (s)' =
+			CALCULATE(
+				AVERAGE('DDS ETL Audit'[Duration (Seconds)]),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: #,##0.00
+		displayFolder: 4. DDS Performance & SLA
+		lineageTag: 4a0c0000-0000-4000-8000-000000000222
+
+	/// Peak execution duration observed among DDS pipeline runs in seconds.
+	measure 'DDS Max Pipeline Duration (s)' =
+			CALCULATE(
+				MAX('DDS ETL Audit'[Duration (Seconds)]),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: #,##0.00
+		displayFolder: 4. DDS Performance & SLA
+		lineageTag: 4a0c0000-0000-4000-8000-000000000223
+
+	/// Cumulative execution time of DDS pipeline runs in seconds.
+	measure 'DDS Total Pipeline Duration (s)' =
+			CALCULATE(
+				SUM('DDS ETL Audit'[Duration (Seconds)]),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: #,##0.00
+		displayFolder: 4. DDS Performance & SLA
+		lineageTag: 4a0c0000-0000-4000-8000-000000000224
+
+	/// Effective DDS transformation speed measured as pipeline loaded rows per second.
+	measure 'DDS Throughput (Rows/s)' = DIVIDE([DDS Pipeline Loaded Rows], [DDS Total Pipeline Duration (s)], 0)
+		formatString: #,##0.0
+		displayFolder: 4. DDS Performance & SLA
+		lineageTag: 4a0c0000-0000-4000-8000-000000000225
+
+	/// Timestamp of the most recent DDS pipeline execution.
+	measure 'DDS Last Run Time' =
+			CALCULATE(
+				MAX('DDS ETL Audit'[Started At]),
+				'DDS ETL Audit'[Audit Level] = "PIPELINE",
+				REMOVEFILTERS(
+					'DDS ETL Audit'[Model Layer],
+					'DDS ETL Audit'[Model Name],
+					'DDS ETL Audit'[Target Schema],
+					'DDS ETL Audit'[Target Object],
+					'DDS ETL Audit'[Target Full Name],
+					'DDS ETL Audit'[Materialization]
+				)
+			)
+		formatString: yyyy-mm-dd hh:nn:ss
+		displayFolder: 4. DDS Performance & SLA
+		lineageTag: 4a0c0000-0000-4000-8000-000000000226
+
+	/// Header title for the Audit DDS ETL dashboard page (hidden from Q&A).
+	measure 'DDS Audit Page Title' = "Audit DDS ETL — Stage to Data Warehouse (dbt) Models, Fact Mutations & DQ Quarantine"
+		isHidden
+		displayFolder: 5. DDS UI Labels
+		lineageTag: 4a0c0000-0000-4000-8000-000000000227
+
+	/// Header badge for the Audit DDS ETL dashboard page (hidden from Q&A).
+	measure 'DDS Audit Badge' = "STAGE → DDS AUDIT"
+		isHidden
+		displayFolder: 5. DDS UI Labels
+		lineageTag: 4a0c0000-0000-4000-8000-000000000228
+
+	/// Filter sidebar header label for Audit DDS ETL (hidden from Q&A).
+	measure 'DDS Sidebar Label' = "DDS Filters"
+		isHidden
+		displayFolder: 5. DDS UI Labels
+		lineageTag: 4a0c0000-0000-4000-8000-000000000229
+
+	/// Surrogate identity key of each DDS audit log row.
+	column 'Audit ID'
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 4a0c0000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: audit_id
+
+	/// Unique GUID grouping the parent PIPELINE row and all child MODEL rows of a single dbt run.
+	column 'Run ID'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: run_id
+
+	/// Abbreviated 8-character Run ID for compact display in tables and tooltips.
+	column 'Run Short ID'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: run_id_short
+
+	/// Audit granularity: PIPELINE (1 summary row per run) or MODEL (1 row per audited dbt model).
+	column 'Audit Level'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: audit_level
+
+	/// Name of the Mage DDS pipeline (dds_full_refresh or dds_incremental).
+	column 'Pipeline Name'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000105
+		summarizeBy: none
+		sourceColumn: pipeline_name
+
+	/// Execution load pattern derived from pipeline name (Full Refresh vs Incremental).
+	column 'Load Mode'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000106
+		summarizeBy: none
+		sourceColumn: load_mode
+
+	/// dbt model identifier (null for PIPELINE-level rows).
+	column 'Model Name'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000107
+		summarizeBy: none
+		sourceColumn: model_name
+
+	/// Target SQL Server schema (dds or dq; null for PIPELINE-level rows).
+	column 'Target Schema'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000108
+		summarizeBy: none
+		sourceColumn: target_schema
+
+	/// Target SQL Server table or view name (null for PIPELINE-level rows).
+	column 'Target Object'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000109
+		summarizeBy: none
+		sourceColumn: target_object
+
+	/// Fully qualified target object (schema.object for MODEL rows; pipeline_name for PIPELINE rows).
+	column 'Target Full Name'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000110
+		summarizeBy: none
+		sourceColumn: target_full_name
+
+	/// dbt materialization strategy (view, table, incremental; null for PIPELINE rows).
+	column Materialization
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000111
+		summarizeBy: none
+		sourceColumn: materialization
+
+	/// Logical warehouse layer classification (Dimension (View), Fact (Incremental), Data Quality (Reject), Pipeline Summary).
+	column 'Model Layer'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000112
+		summarizeBy: none
+		sourceColumn: model_layer
+
+	/// Execution outcome status (RUNNING, SUCCESS, FAILED).
+	column Status
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000113
+		summarizeBy: none
+		sourceColumn: status
+
+	/// UTC timestamp when the DDS dbt run started.
+	column 'Started At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a0c0000-0000-4000-8000-000000000114
+		summarizeBy: none
+		sourceColumn: started_at
+
+	/// UTC timestamp when the DDS dbt run finished (blank while RUNNING).
+	column 'Finished At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a0c0000-0000-4000-8000-000000000115
+		summarizeBy: none
+		sourceColumn: finished_at
+
+	/// Calendar date of DDS ETL run execution (for date filtering and daily summaries).
+	column 'Run Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4a0c0000-0000-4000-8000-000000000116
+		summarizeBy: none
+		sourceColumn: run_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Chronological run label formatted as yy-MM-dd HH:mm:ss plus short Run ID for run-by-run trend charts.
+	column 'Run Label'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000117
+		summarizeBy: none
+		sourceColumn: run_label
+
+	/// Execution duration of the DDS run in fractional seconds (finished_at - started_at).
+	column 'Duration (Seconds)'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4a0c0000-0000-4000-8000-000000000118
+		summarizeBy: average
+		sourceColumn: duration_seconds
+
+	/// Row count recorded for the model or pipeline summary.
+	column 'Loaded Rows'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a0c0000-0000-4000-8000-000000000119
+		summarizeBy: sum
+		sourceColumn: loaded_rows
+
+	/// Newly inserted rows recorded for tables and incremental facts (0 for views).
+	column 'Inserted Rows'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a0c0000-0000-4000-8000-000000000120
+		summarizeBy: sum
+		sourceColumn: inserted_rows
+
+	/// Logically updated rows detected via SHA-256 hash diff on incremental facts (0 for views and reject tables).
+	column 'Updated Rows'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a0c0000-0000-4000-8000-000000000121
+		summarizeBy: sum
+		sourceColumn: updated_rows
+
+	/// Error details captured when the DDS pipeline fails (blank on SUCCESS).
+	column 'Error Message'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000122
+		summarizeBy: none
+		sourceColumn: error_message
+
+	/// UTC timestamp of the last update to the DDS audit log record.
+	column 'Updated At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a0c0000-0000-4000-8000-000000000123
+		summarizeBy: none
+		sourceColumn: updated_at
+
+	hierarchy 'DDS Model Hierarchy'
+		lineageTag: 4a0c0000-0000-4000-8000-000000000301
+
+		level 'Model Layer'
+			lineageTag: 4a0c0000-0000-4000-8000-000000000302
+			column: 'Model Layer'
+
+		level 'Target Full Name'
+			lineageTag: 4a0c0000-0000-4000-8000-000000000303
+			column: 'Target Full Name'
+
+	partition 'DDS ETL Audit' = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(SqlServerHost, "bi_warehouse"),
+					dds_dds_audit_log = Source{[Schema="dds",Item="dds_audit_log"]}[Data],
+					TypedBase = Table.TransformColumnTypes(dds_dds_audit_log, {
+						{"audit_id", Int64.Type},
+						{"run_id", type text},
+						{"audit_level", type text},
+						{"pipeline_name", type text},
+						{"model_name", type text},
+						{"target_schema", type text},
+						{"target_object", type text},
+						{"materialization", type text},
+						{"status", type text},
+						{"started_at", type datetime},
+						{"finished_at", type datetime},
+						{"loaded_rows", Int64.Type},
+						{"inserted_rows", Int64.Type},
+						{"updated_rows", Int64.Type},
+						{"error_message", type text},
+						{"updated_at", type datetime}
+					}),
+					WithDuration = Table.AddColumn(TypedBase, "duration_seconds", each if [finished_at] = null or [started_at] = null then null else Duration.TotalSeconds([finished_at] - [started_at]), type number),
+					WithRunDate = Table.AddColumn(WithDuration, "run_date", each if [started_at] = null then null else DateTime.Date([started_at]), type date),
+					WithLoadMode = Table.AddColumn(WithRunDate, "load_mode", each if [pipeline_name] = null then "Other" else if Text.Contains(Text.Lower([pipeline_name]), "incremental") then "Incremental" else if Text.Contains(Text.Lower([pipeline_name]), "full") then "Full Refresh" else "Other", type text),
+					WithModelLayer = Table.AddColumn(WithLoadMode, "model_layer", each if [audit_level] = "PIPELINE" then "Pipeline Summary" else if [target_schema] = "dq" then "Data Quality (Reject)" else if [materialization] = "incremental" then "Fact (Incremental)" else if [materialization] = "view" then "Dimension (View)" else "Other Table", type text),
+					WithTargetFullName = Table.AddColumn(WithModelLayer, "target_full_name", each if [target_schema] <> null and [target_object] <> null then [target_schema] & "." & [target_object] else [pipeline_name], type text),
+					WithShortRunId = Table.AddColumn(WithTargetFullName, "run_id_short", each if [run_id] = null then "" else Text.Start([run_id], 8), type text),
+					WithRunLabel = Table.AddColumn(WithShortRunId, "run_label", each (if [started_at] = null then "" else DateTime.ToText([started_at], "yy-MM-dd HH:mm:ss")) & " (" & (if [run_id] = null then "" else Text.Start([run_id], 6)) & ")", type text)
+				in
+					WithRunLabel
+

@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "slicer_year_built",
   "position": {
-    "x": 20,
-    "y": 398,
-    "z": 2300,
+    "x": 12,
+    "y": 300,
+    "z": 4000,
     "height": 110,
-    "width": 256
+    "width": 220,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,12 +28,19 @@
               },
               "queryRef": "Building.Year Built",
               "nativeQueryRef": "Year Built",
-              "displayName": "Year Built",
-              "active": true
+              "active": true,
+              "displayName": "Year Built"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

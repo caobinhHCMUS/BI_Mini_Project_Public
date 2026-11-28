@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["SqlServerHost","SqlDatabaseName","Date","Hour","Site","Meter","Temperature","Building","Energy Consumption","Weather"]
+annotation PBI_QueryOrder = ["SqlServerHost","SqlDatabaseName","Date","Hour","Site","Meter","Temperature","Building","Energy Consumption","Weather","Stage ETL Audit","Stage Run Control","ETL Watermark","DDS ETL Audit"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -20,6 +20,12 @@ ref table Temperature
 ref table Building
 ref table 'Energy Consumption'
 ref table Weather
+ref table 'Stage ETL Audit'
+ref table 'Stage Run Control'
+ref table 'ETL Watermark'
+ref table 'DDS ETL Audit'
+ref table 'Root Cause Weather Driver'
+ref table 'Root Cause Finding'
 
 ref cultureInfo en-US
 

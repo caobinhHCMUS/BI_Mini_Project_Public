@@ -1,0 +1,270 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "combo_dds_run_trend",
+  "position": {
+    "x": 284,
+    "y": 450,
+    "z": 5000,
+    "height": 208,
+    "width": 660,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "Run Label"
+                }
+              },
+              "queryRef": "DDS ETL Audit.Run Label",
+              "nativeQueryRef": "Run Label",
+              "displayName": "Run",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Pipeline Loaded Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Pipeline Loaded Rows",
+              "nativeQueryRef": "DDS Pipeline Loaded Rows",
+              "displayName": "Pipeline Loaded Rows",
+              "active": true
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Avg Pipeline Duration (s)"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Avg Pipeline Duration (s)",
+              "nativeQueryRef": "DDS Avg Pipeline Duration (s)",
+              "displayName": "Duration (s)",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Pipeline Inserted Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Pipeline Inserted Rows",
+              "nativeQueryRef": "DDS Pipeline Inserted Rows",
+              "displayName": "Inserted Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Pipeline Updated Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Pipeline Updated Rows",
+              "nativeQueryRef": "DDS Pipeline Updated Rows",
+              "displayName": "Updated Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Quarantine Rows"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Quarantine Rows",
+              "nativeQueryRef": "DDS Quarantine Rows",
+              "displayName": "DQ Quarantine Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DDS ETL Audit"
+                    }
+                  },
+                  "Property": "DDS Throughput (Rows/s)"
+                }
+              },
+              "queryRef": "DDS ETL Audit.DDS Throughput (Rows/s)",
+              "nativeQueryRef": "DDS Throughput (Rows/s)",
+              "displayName": "Throughput (Rows/s)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DDS ETL Audit"
+                  }
+                },
+                "Property": "Run Label"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'DDS Pipeline Run Trend: Materialized Rows (Bars) vs Duration (Line)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -320,39 +320,31 @@ table 'Energy Consumption'
 
 	/// Pearson correlation coefficient between hourly energy consumption and wind speed.
 	measure 'Correlation Energy vs Wind Speed' =
-			VAR DayTable =
+			VAR DailyValues =
 				ADDCOLUMNS(
-					SUMMARIZE('Date', 'Date'[Date]),
-					"EnergyVal", [Total Energy],
-					"WeatherVal", CALCULATE(AVERAGE(Weather[Wind Speed (m/s)]))
+					VALUES('Date'[Date]),
+					"@Energy", [Total Energy],
+					"@Weather", CALCULATE(AVERAGE(Weather[Wind Speed (m/s)]))
 				)
-			VAR CleanTable =
+			VAR ValidDays =
 				FILTER(
-					DayTable,
-					NOT ISBLANK([EnergyVal]) &&
-					NOT ISBLANK([WeatherVal])
+					DailyValues,
+					NOT ISBLANK([@Energy]) &&
+					NOT ISBLANK([@Weather])
 				)
-			VAR N = COUNTROWS(CleanTable)
-			VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
-			VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
-			VAR Covariance =
+			VAR MeanEnergy = AVERAGEX(ValidDays, [@Energy])
+			VAR MeanWeather = AVERAGEX(ValidDays, [@Weather])
+			VAR CovarValue =
 				SUMX(
-					CleanTable,
-					([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+					ValidDays,
+					([@Energy] - MeanEnergy) * ([@Weather] - MeanWeather)
 				)
-			VAR VarX =
-				SUMX(
-					CleanTable,
-					([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
-				)
-			VAR VarY =
-				SUMX(
-					CleanTable,
-					([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
-				)
-			VAR Denom = SQRT(VarX * VarY)
+			VAR EnergyVariance =
+				SUMX(ValidDays, POWER([@Energy] - MeanEnergy, 2))
+			VAR WeatherVariance =
+				SUMX(ValidDays, POWER([@Weather] - MeanWeather, 2))
 			RETURN
-				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+				DIVIDE(CovarValue, SQRT(EnergyVariance * WeatherVariance))
 		formatString: #,##0.000
 		displayFolder: 5. Weather Analysis
 		lineageTag: 4a070000-0000-4000-8000-000000000236
@@ -374,7 +366,7 @@ table 'Energy Consumption'
 			VAR N = COUNTROWS(CleanTable)
 			VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
 			VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
-			VAR Covariance =
+			VAR CovarValue =
 				SUMX(
 					CleanTable,
 					([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
@@ -391,209 +383,271 @@ table 'Energy Consumption'
 				)
 			VAR Denom = SQRT(VarX * VarY)
 			RETURN
-				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(CovarValue, Denom), 0)
 		formatString: #,##0.000
 		displayFolder: 5. Weather Analysis
 		lineageTag: 4a070000-0000-4000-8000-000000000237
 
 	/// Pearson correlation coefficient between hourly energy consumption and outdoor air temperature.
 	measure 'Correlation Energy vs Temperature' =
-			VAR DayTable =
+			VAR DailyValues =
 				ADDCOLUMNS(
-					SUMMARIZE('Date', 'Date'[Date]),
-					"EnergyVal", [Total Energy],
-					"WeatherVal", CALCULATE(AVERAGE(Weather[Air Temperature (°C)]))
+					VALUES('Date'[Date]),
+					"@Energy", [Total Energy],
+					"@Weather", CALCULATE(AVERAGE(Weather[Air Temperature (°C)]))
 				)
-			VAR CleanTable =
+			VAR ValidDays =
 				FILTER(
-					DayTable,
-					NOT ISBLANK([EnergyVal]) &&
-					NOT ISBLANK([WeatherVal])
+					DailyValues,
+					NOT ISBLANK([@Energy]) &&
+					NOT ISBLANK([@Weather])
 				)
-			VAR N = COUNTROWS(CleanTable)
-			VAR MeanX = AVERAGEX(CleanTable, [WeatherVal])
-			VAR MeanY = AVERAGEX(CleanTable, [EnergyVal])
-			VAR Covariance =
+			VAR MeanEnergy = AVERAGEX(ValidDays, [@Energy])
+			VAR MeanWeather = AVERAGEX(ValidDays, [@Weather])
+			VAR CovarValue =
 				SUMX(
-					CleanTable,
-					([WeatherVal] - MeanX) * ([EnergyVal] - MeanY)
+					ValidDays,
+					([@Energy] - MeanEnergy) * ([@Weather] - MeanWeather)
 				)
-			VAR VarX =
-				SUMX(
-					CleanTable,
-					([WeatherVal] - MeanX) * ([WeatherVal] - MeanX)
-				)
-			VAR VarY =
-				SUMX(
-					CleanTable,
-					([EnergyVal] - MeanY) * ([EnergyVal] - MeanY)
-				)
-			VAR Denom = SQRT(VarX * VarY)
+			VAR EnergyVariance =
+				SUMX(ValidDays, POWER([@Energy] - MeanEnergy, 2))
+			VAR WeatherVariance =
+				SUMX(ValidDays, POWER([@Weather] - MeanWeather, 2))
 			RETURN
-				IF(N > 1 && VarX > 0 && VarY > 0 && Denom > 0, DIVIDE(Covariance, Denom), 0)
+				DIVIDE(CovarValue, SQRT(EnergyVariance * WeatherVariance))
 		formatString: #,##0.000
 		displayFolder: 5. Weather Analysis
 		lineageTag: 4a070000-0000-4000-8000-000000000238
+
+	/// Selects the weather correlation corresponding to the Root Cause comparison category.
+	measure 'Root Cause Weather Correlation' =
+			SWITCH(
+				SELECTEDVALUE('Root Cause Weather Driver'[Driver]),
+				"Outdoor Temperature", [Correlation Energy vs Temperature],
+				"Wind Speed", [Correlation Energy vs Wind Speed]
+			)
+		formatString: #,##0.000
+		isHidden
+		displayFolder: 5. Weather Analysis
+		lineageTag: 5f9a1d40-0c39-4a2b-8b5e-2b9c9b8a0242
 
 	/// Wind speed sensitivity index for older Pre-1980 buildings.
 	measure 'Older Buildings Wind Sensitivity' =
 			CALCULATE(
 				[Correlation Energy vs Wind Speed],
-				Building[Building Age Era] = "Pre-1980 (Older)"
+				KEEPFILTERS(Building[Building Age Era] = "Pre-1980 (Older)")
 			)
 		formatString: #,##0.000
 		displayFolder: 5. Weather Analysis
 		lineageTag: 4a070000-0000-4000-8000-000000000239
 
-	/// Average daily energy consumption over dates that contain readings in the active filter context.
-	measure 'Daily Average Energy' =
-			DIVIDE(
-				[Total Energy],
-				DISTINCTCOUNT('Energy Consumption'[Date Key])
-			)
-		formatString: #,##0.00
-		displayFolder: 7. AI Narrative Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000301
-
-	/// Total energy for the same date period one year earlier; blank for the 2016-only baseline dataset.
-	measure 'Energy Last Year' =
+	/// Wind sensitivity index for modern buildings, respecting the selected building era.
+	measure 'Modern Buildings Wind Sensitivity' =
 			CALCULATE(
-				[Total Energy],
-				SAMEPERIODLASTYEAR('Date'[Date])
+				[Correlation Energy vs Wind Speed],
+				KEEPFILTERS(Building[Building Age Era] = "1980 and Later (Modern)")
 			)
-		formatString: #,##0.00
-		displayFolder: 7. AI Narrative Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000302
+		formatString: #,##0.000
+		displayFolder: 5. Weather Analysis
+		lineageTag: e0a41139-bb22-48f2-a4eb-7d7c03000001
 
-	/// Year-over-Year growth; returns blank when the prior-year baseline is unavailable or zero.
-	measure 'YoY Growth %' = DIVIDE([Total Energy] - [Energy Last Year], [Energy Last Year])
-		formatString: 0.00%
-		displayFolder: 7. AI Narrative Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000303
-
-	/// Vietnamese Month-over-Month status label designed for insertion as a Smart Narrative dynamic value.
-	measure 'MoM Trend Text' =
-			VAR GrowthRate = [MoM Growth %]
-			RETURN
-				SWITCH(
-					TRUE(),
-					ISBLANK([Total Energy]), "không có dữ liệu trong phạm vi lọc hiện tại",
-					ISBLANK(GrowthRate), "chưa có dữ liệu tháng trước để so sánh (tháng cơ sở)",
-					GrowthRate > 0, "tăng " & FORMAT(GrowthRate, "+0.0%") & " so với tháng trước",
-					GrowthRate < 0, "giảm " & FORMAT(ABS(GrowthRate), "0.0%") & " so với tháng trước",
-					"không đổi (0.0%) so với tháng trước"
+	/// Relative difference in absolute wind sensitivity between older and modern buildings.
+	measure 'Wind Sensitivity Relative Difference' =
+			VAR SelectedEras =
+				COUNTROWS(
+					FILTER(
+						ALLSELECTED(Building[Building Age Era]),
+						Building[Building Age Era] IN {
+							"1980 and Later (Modern)",
+							"Pre-1980 (Older)"
+						}
+					)
 				)
-		displayFolder: 7. AI Narrative Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000304
-
-	/// Vietnamese Year-over-Year status label with an explicit baseline message for the 2016-only dataset.
-	measure 'YoY Trend Text' =
-			VAR GrowthRate = [YoY Growth %]
-			RETURN
-				SWITCH(
-					TRUE(),
-					ISBLANK([Total Energy]), "không có dữ liệu trong phạm vi lọc hiện tại",
-					ISBLANK(GrowthRate), "N/A (năm cơ sở 2016, không có dữ liệu cùng kỳ năm trước)",
-					GrowthRate > 0, "tăng " & FORMAT(GrowthRate, "+0.0%") & " so với cùng kỳ năm trước",
-					GrowthRate < 0, "giảm " & FORMAT(ABS(GrowthRate), "0.0%") & " so với cùng kỳ năm trước",
-					"không đổi (0.0%) so với cùng kỳ năm trước"
+			VAR OlderSensitivity =
+				CALCULATE(
+					[Correlation Energy vs Wind Speed],
+					REMOVEFILTERS(Building[Building Age Era]),
+					Building[Building Age Era] = "Pre-1980 (Older)"
 				)
-		displayFolder: 7. AI Narrative Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000305
-
-	/// Human-readable scope label that detects a single selected building and includes its building type.
-	measure 'Active Scope Label' =
-			IF(
-				HASONEVALUE(Building[Building Name]),
-				SELECTEDVALUE(Building[Building Name])
-					& " ("
-					& COALESCE(SELECTEDVALUE(Building[Building Type]), "không xác định")
-					& ")",
-				FORMAT([Total Buildings], "#,##0") & " tòa nhà"
-			)
-		displayFolder: 7. AI Narrative Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000306
-
-	/// Meter type contributing the most energy in the active filter context; deterministic on ties.
-	measure 'Top Meter Type' =
-			VAR MeterTotals =
-				FILTER(
-					SUMMARIZE(
-						Meter,
-						Meter[Meter Type],
-						"EnergyValue", [Total Energy]
-					),
-					NOT ISBLANK([EnergyValue])
+			VAR ModernSensitivity =
+				CALCULATE(
+					[Correlation Energy vs Wind Speed],
+					REMOVEFILTERS(Building[Building Age Era]),
+					Building[Building Age Era] = "1980 and Later (Modern)"
 				)
-			VAR TopMeter =
-				TOPN(
-					1,
-					MeterTotals,
-					[EnergyValue], DESC,
-					Meter[Meter Type], ASC
-				)
-			RETURN
-				COALESCE(MAXX(TopMeter, Meter[Meter Type]), "không có dữ liệu")
-		displayFolder: 7. AI Narrative Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000307
-
-	/// Building type contributing the most energy in the active filter context; deterministic on ties.
-	measure 'Top Building Type' =
-			VAR BuildingTypeTotals =
-				FILTER(
-					SUMMARIZE(
-						Building,
-						Building[Building Type],
-						"EnergyValue", [Total Energy]
-					),
-					NOT ISBLANK([EnergyValue])
-				)
-			VAR TopBuildingType =
-				TOPN(
-					1,
-					BuildingTypeTotals,
-					[EnergyValue], DESC,
-					Building[Building Type], ASC
-				)
-			RETURN
-				COALESCE(MAXX(TopBuildingType, Building[Building Type]), "không có dữ liệu")
-		displayFolder: 7. AI Narrative Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000308
-
-	/// Complete deterministic executive summary used by the Smart Narrative visual and as a safe fallback.
-	measure 'Smart Narrative Summary' =
-			VAR TotalEnergyValue = [Total Energy]
-			VAR AverageTemperature = [Average Air Temperature]
 			RETURN
 				IF(
-					ISBLANK(TotalEnergyValue),
-					"Không có dữ liệu năng lượng trong phạm vi bộ lọc hiện tại.",
-					"Trong giai đoạn phân tích, phạm vi đang theo dõi là "
-						& [Active Scope Label]
-						& " với tổng mức tiêu thụ đạt "
-						& FORMAT(TotalEnergyValue, "#,##0.00")
-						& " (trung bình "
-						& FORMAT([Daily Average Energy], "#,##0.00")
-						& "/ngày, cường độ EUI đạt "
-						& FORMAT([Energy Use Intensity (EUI)], "#,##0.0000")
-						& ")."
-						& UNICHAR(10) & UNICHAR(10)
-						& "So sánh chuỗi thời gian: mức tiêu thụ "
-						& [MoM Trend Text]
-						& "; YoY "
-						& [YoY Trend Text]
-						& ". Nhiệt độ không khí trung bình ghi nhận là "
-						& IF(ISBLANK(AverageTemperature), "không có dữ liệu", FORMAT(AverageTemperature, "#,##0.0") & "°C")
-						& "."
-						& UNICHAR(10) & UNICHAR(10)
-						& "Cơ cấu tiêu thụ: nguồn năng lượng dẫn đầu là "
-						& [Top Meter Type]
-						& ", và nhóm công năng tiêu thụ lớn nhất là "
-						& [Top Building Type]
-						& "."
+					SelectedEras = 2 && NOT ISBLANK(OlderSensitivity) &&
+						NOT ISBLANK(ModernSensitivity) && ABS(ModernSensitivity) > 0,
+					DIVIDE(ABS(OlderSensitivity) - ABS(ModernSensitivity), ABS(ModernSensitivity))
 				)
-		displayFolder: 7. AI Narrative Measures
-		lineageTag: 4a070000-0000-4000-8000-000000000309
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5. Weather Analysis
+		lineageTag: e0a41139-bb22-48f2-a4eb-7d7c03000002
+
+	/// Flags the building era with the highest absolute wind sensitivity in the current selection.
+	measure 'Wind Sensitivity Is Highest' =
+			VAR CurrentSensitivity = [Correlation Energy vs Wind Speed]
+			VAR SelectedEras =
+				COUNTROWS(
+					FILTER(
+						ALLSELECTED(Building[Building Age Era]),
+						Building[Building Age Era] IN {
+							"1980 and Later (Modern)",
+							"Pre-1980 (Older)"
+						}
+					)
+				)
+			VAR OlderSensitivity =
+				CALCULATE(
+					[Correlation Energy vs Wind Speed],
+					REMOVEFILTERS(Building[Building Age Era]),
+					Building[Building Age Era] = "Pre-1980 (Older)"
+				)
+			VAR ModernSensitivity =
+				CALCULATE(
+					[Correlation Energy vs Wind Speed],
+					REMOVEFILTERS(Building[Building Age Era]),
+					Building[Building Age Era] = "1980 and Later (Modern)"
+				)
+			VAR HighestSensitivity =
+				MAX(
+					ABS(OlderSensitivity),
+					ABS(ModernSensitivity)
+				)
+			RETURN
+				IF(
+					SelectedEras = 2 && NOT ISBLANK(CurrentSensitivity) &&
+						ABS(CurrentSensitivity) >= HighestSensitivity,
+					1,
+					0
+				)
+		formatString: 0
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: e0a41139-bb22-48f2-a4eb-7d7c03000008
+
+	/// Dynamic direction label for the selected environmental driver's correlation.
+	measure 'Root Cause Correlation Direction' =
+			VAR CorrelationValue = [Root Cause Weather Correlation]
+			RETURN
+				IF(
+					ISBLANK(CorrelationValue),
+					"No data",
+					IF(CorrelationValue < 0, "Negative", "Positive")
+				)
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: e0a41139-bb22-48f2-a4eb-7d7c03000003
+
+	/// Describes correlation strength without implying a causal relationship.
+	measure 'Root Cause Correlation Assessment' =
+			VAR CorrelationValue = [Root Cause Weather Correlation]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(CorrelationValue), "Insufficient data",
+					ABS(CorrelationValue) >= 0.7, "Strong association",
+					ABS(CorrelationValue) >= 0.3, "Moderate association",
+					"Weak association"
+				)
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: e0a41139-bb22-48f2-a4eb-7d7c03000004
+
+	/// Dynamic interpretation of the wind sensitivity comparison.
+	measure 'Wind Sensitivity Comparison Interpretation' =
+			VAR RelativeDifference = [Wind Sensitivity Relative Difference]
+			RETURN
+				IF(
+					ISBLANK(RelativeDifference),
+					"Select both building eras to compare sensitivity.",
+					IF(
+						RelativeDifference > 0,
+						"Pre-1980 buildings show " & FORMAT(RelativeDifference, "0.0%") &
+							" higher absolute wind sensitivity. This is an observed association, not proof of causation.",
+						IF(
+							RelativeDifference < 0,
+							"Modern buildings show " & FORMAT(ABS(RelativeDifference), "0.0%") &
+								" higher absolute wind sensitivity. This is an observed association, not proof of causation.",
+							"Both eras show the same absolute wind sensitivity index. This is an observed association, not proof of causation."
+						)
+					)
+				)
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: e0a41139-bb22-48f2-a4eb-7d7c03000005
+
+	/// Static section heading for the Root Cause Insights panel.
+	measure 'Root Cause Insights Section Title' = "Root Cause Insights & Findings"
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: e0a41139-bb22-48f2-a4eb-7d7c03000006
+
+	/// Dynamic narrative for the three evidence-based root cause findings.
+	measure 'Root Cause Finding Narrative' =
+			VAR FindingName = SELECTEDVALUE('Root Cause Finding'[Finding])
+			VAR WindCorrelation = [Correlation Energy vs Wind Speed]
+			VAR TemperatureCorrelation = [Correlation Energy vs Temperature]
+			VAR OlderSensitivity = [Older Buildings Wind Sensitivity]
+			VAR ModernSensitivity = [Modern Buildings Wind Sensitivity]
+			RETURN
+				SWITCH(
+					FindingName,
+					"Wind Speed",
+						"OBSERVATION | r = " &
+							IF(
+								ISBLANK(WindCorrelation),
+								"n/a",
+								FORMAT(WindCorrelation, "+0.000;-0.000;0.000")
+							) &
+							UNICHAR(10) &
+							IF(
+								ISBLANK(WindCorrelation),
+								"Insufficient data to assess the selected wind/energy relationship.",
+								SWITCH(
+									TRUE(),
+									WindCorrelation <= -0.7, "Strong negative association with energy consumption.",
+									WindCorrelation < 0, "Negative association with energy consumption.",
+									WindCorrelation >= 0.7, "Strong positive association with energy consumption.",
+									"Positive association with energy consumption."
+								)
+							) &
+							UNICHAR(10) &
+							"Correlation describes association; it does not establish causation.",
+					"Building Age",
+						"OBSERVATION | Older " &
+							IF(ISBLANK(OlderSensitivity), "n/a", FORMAT(OlderSensitivity, "0.000")) &
+							" vs. modern " &
+							IF(ISBLANK(ModernSensitivity), "n/a", FORMAT(ModernSensitivity, "0.000")) &
+							UNICHAR(10) & [Wind Sensitivity Comparison Interpretation],
+					"Outdoor Temperature",
+						"OBSERVATION | r = " &
+							IF(
+								ISBLANK(TemperatureCorrelation),
+								"n/a",
+								FORMAT(TemperatureCorrelation, "+0.000;-0.000;0.000")
+							) &
+							UNICHAR(10) &
+							IF(
+								ISBLANK(TemperatureCorrelation),
+								"Insufficient data to assess the selected temperature/energy relationship.",
+								IF(
+									TemperatureCorrelation > 0,
+									"Positive association with energy consumption.",
+									IF(
+										TemperatureCorrelation < 0,
+										"Negative association with energy consumption.",
+										"No linear association in the current selection."
+									)
+								)
+							) &
+							UNICHAR(10) &
+							"INVESTIGATION | Compare consumption across temperature bands and meter types; correlation alone is not causal evidence."
+				)
+		isHidden
+		displayFolder: 6. UI Labels
+		lineageTag: e0a41139-bb22-48f2-a4eb-7d7c03000007
 
 	column 'Energy Fact Key'
 		dataType: string

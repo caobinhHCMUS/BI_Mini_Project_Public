@@ -185,13 +185,20 @@ Toàn bộ các measure được khai báo trong [`fact_energy_hourly.tmdl`](ASH
      - `kpi_avg_energy`: `Average Hourly Energy`
      - `kpi_avg_temperature`: `Average Air Temperature`
      - `kpi_corr_wind`: `Correlation Energy vs Wind Speed` (Pearson $r$)
-     - `kpi_corr_cloud`: `Correlation Energy vs Cloud Coverage` (Pearson $r$)
-  4. *Row 2 – Core Visuals (`y = 200, h = 400`)*:
-     - `heatmap_temp_vs_hour` (62% width): Matrix Heatmap 2 chiều giữa `Hour of Day` (0-23h) và `Temperature Band`, áp dụng Conditional Formatting đổi màu theo `Average Hourly Energy`. Minh chứng kịch bản: Khối Giáo dục ngốn điện đỉnh điểm vào **10h-14h** khi nhiệt độ **> 30°C**.
-     - `bar_weather_correlation` (38% width): Clustered Bar Chart so sánh hệ số tương quan giữa Năng lượng với Nhiệt độ ngoài trời, Tốc độ gió và Độ che phủ mây.
-  5. *Row 3 – Deep-Dive Sensitivity & Impact (`y = 616, h = 264`)*:
-     - `bar_sensitivity_by_age` (50% width): Phân tích độ nhạy với gió theo `Building Age Era`. Minh chứng kịch bản: Tòa nhà cũ (Pre-1980) có hệ số tương quan gió cao hơn rõ rệt so với nhà mới do khe cửa hở làm lọt gió lạnh vào mùa đông.
-     - `scatter_weather_impact` (50% width): Scatter Plot phân tích tác động của Nhiệt độ không khí lên mức tiêu thụ của từng loại năng lượng (Electricity, Steam, Chilled Water, Hot Water).
+     - `kpi_corr_temperature`: `Correlation Energy vs Temperature` (Pearson $r$)
+  4. *Row 2 – Energy Matrix (`y = 200, h = 300`, full main-content width)*:
+     - `heatmap_temp_vs_hour`: Matrix giữa `Temperature Band` và toàn bộ `Hour of Day` (0-23h), hiển thị `Average Hourly Energy`.
+  5. *Row 3 – Weather & Root-Cause Charts (`y = 516, h = 348`, three columns)*:
+     - `bar_weather_correlation` (31% width): Clustered Bar Chart so sánh hệ số tương quan giữa Năng lượng với Nhiệt độ ngoài trời và Tốc độ gió. Không phân tích độ che phủ mây vì cột này thiếu gần một nửa dữ liệu trong file nguồn.
+     - `bar_sensitivity_by_age` (31% width): Phân tích độ nhạy với gió theo `Building Age Era`.
+     - `scatter_weather_impact` (35% width): Scatter Plot phân tích tác động của Nhiệt độ không khí lên mức tiêu thụ theo loại công tơ (Electricity, Steam, Chilled Water, Hot Water).
+
+---
+
+### Dashboard 6 & 7 – ETL Audit Dashboards (`Audit Stage ETL` & `Audit DDS ETL`)
+- **`Audit Stage ETL` (`AuditStageETL`)**: Giám sát tiến trình nạp **Raw CSV → Stage** (`stage.stg_audit_log`, `control.etl_run_log`, `control.etl_watermark`), bao gồm độ tin cậy pipeline, phễu dữ liệu (`Source → Selected → Loaded / Rejected`), tỷ trọng `Insert` vs `Update`, hiệu năng (`Duration`, `Throughput`), trạng thái Watermark và bảng Audit Trail chi tiết.
+- **`Audit DDS ETL` (`AuditDDSETL`)**: Giám sát tiến trình biến đổi **Stage → DDS/DQ** qua dbt (`dds.dds_audit_log`), tách bạch nghiêm ngặt `PIPELINE` vs `MODEL`, theo dõi biến động Fact qua SHA-256 hash diff, kiểm soát bản ghi cách ly `dq.reject_*`, ma trận đối chiếu `dds_full_refresh` vs `dds_incremental` và bảng Audit Trail chi tiết.
+- Xem đặc tả đầy đủ (Data Mapping, 57 DAX Measures, bố cục 1600×900 và hướng dẫn kiểm thử) tại [ETL_AUDIT_DASHBOARDS_GUIDE.md](ETL_AUDIT_DASHBOARDS_GUIDE.md) và mã nguồn DAX tại [dax/etl_audit_measures.dax](dax/etl_audit_measures.dax).
 
 ---
 

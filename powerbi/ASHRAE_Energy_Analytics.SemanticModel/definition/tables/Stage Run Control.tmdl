@@ -1,0 +1,157 @@
+table 'Stage Run Control'
+	lineageTag: 4a0a0000-0000-4000-8000-000000000001
+
+	/// Unique GUID matching stage.stg_audit_log.run_id (1:1 run control metadata).
+	column 'Run ID'
+		dataType: string
+		isKey
+		lineageTag: 4a0a0000-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: run_id
+
+	/// Pipeline name mirrored from control.etl_run_log (hidden; use Stage ETL Audit[Pipeline Name]).
+	column 'Control Pipeline Name'
+		dataType: string
+		isHidden
+		lineageTag: 4a0a0000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: pipeline_name
+
+	/// Execution load type recorded in control.etl_run_log (full or incremental).
+	column 'Load Type'
+		dataType: string
+		lineageTag: 4a0a0000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: load_type
+
+	/// Status mirrored from control.etl_run_log (hidden; use Stage ETL Audit[Status]).
+	column 'Control Status'
+		dataType: string
+		isHidden
+		lineageTag: 4a0a0000-0000-4000-8000-000000000104
+		summarizeBy: none
+		sourceColumn: status
+
+	/// Last Successful Extraction Time (LSET) boundary used for incremental extraction.
+	column LSET
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a0a0000-0000-4000-8000-000000000105
+		summarizeBy: none
+		sourceColumn: lset
+
+	/// Current Extraction Time (CET) upper boundary captured for the run.
+	column CET
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a0a0000-0000-4000-8000-000000000106
+		summarizeBy: none
+		sourceColumn: cet
+
+	/// Total raw rows read from the source CSV file(s) during the run.
+	column 'Source Rows'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a0a0000-0000-4000-8000-000000000107
+		summarizeBy: sum
+		sourceColumn: source_rows
+
+	/// Count of rows selected after watermark / SHA-256 delta detection.
+	column 'Selected Rows'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a0a0000-0000-4000-8000-000000000108
+		summarizeBy: sum
+		sourceColumn: selected_rows
+
+	/// Loaded rows mirrored in control.etl_run_log (hidden; use Stage ETL Audit[Loaded Rows]).
+	column 'Control Loaded Rows'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 4a0a0000-0000-4000-8000-000000000109
+		summarizeBy: sum
+		sourceColumn: loaded_rows
+
+	/// Count of source rows rejected during raw validation before stage write.
+	column 'Rejected Rows'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a0a0000-0000-4000-8000-000000000110
+		summarizeBy: sum
+		sourceColumn: rejected_rows
+
+	/// File path(s) of the raw CSV source(s) processed during the run.
+	column 'Source Files'
+		dataType: string
+		lineageTag: 4a0a0000-0000-4000-8000-000000000111
+		summarizeBy: none
+		sourceColumn: source_files
+
+	/// Name of the specific Mage pipeline block where an error occurred (blank on success).
+	column 'Failed Block'
+		dataType: string
+		lineageTag: 4a0a0000-0000-4000-8000-000000000112
+		summarizeBy: none
+		sourceColumn: failed_block
+
+	/// Normalized failed block category ("None" when no block failed) for clean slicer filtering.
+	column 'Failed Block Label'
+		dataType: string
+		lineageTag: 4a0a0000-0000-4000-8000-000000000113
+		summarizeBy: none
+		sourceColumn: failed_block_label
+
+	/// Error message mirrored from control.etl_run_log (hidden; use Stage ETL Audit[Error Message]).
+	column 'Control Error Message'
+		dataType: string
+		isHidden
+		lineageTag: 4a0a0000-0000-4000-8000-000000000114
+		summarizeBy: none
+		sourceColumn: error_message
+
+	/// Started timestamp mirrored from control.etl_run_log (hidden; use Stage ETL Audit[Started At]).
+	column 'Control Started At'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a0a0000-0000-4000-8000-000000000115
+		summarizeBy: none
+		sourceColumn: started_at
+
+	/// Finished timestamp mirrored from control.etl_run_log (hidden; use Stage ETL Audit[Finished At]).
+	column 'Control Finished At'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4a0a0000-0000-4000-8000-000000000116
+		summarizeBy: none
+		sourceColumn: finished_at
+
+	partition 'Stage Run Control' = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(SqlServerHost, "bi_warehouse"),
+					control_etl_run_log = Source{[Schema="control",Item="etl_run_log"]}[Data],
+					TypedBase = Table.TransformColumnTypes(control_etl_run_log, {
+						{"run_id", type text},
+						{"pipeline_name", type text},
+						{"load_type", type text},
+						{"status", type text},
+						{"lset", type datetime},
+						{"cet", type datetime},
+						{"source_rows", Int64.Type},
+						{"selected_rows", Int64.Type},
+						{"loaded_rows", Int64.Type},
+						{"rejected_rows", Int64.Type},
+						{"source_files", type text},
+						{"failed_block", type text},
+						{"error_message", type text},
+						{"started_at", type datetime},
+						{"finished_at", type datetime}
+					}),
+					WithFailedBlockLabel = Table.AddColumn(TypedBase, "failed_block_label", each if [failed_block] = null or Text.Trim([failed_block]) = "" then "None" else [failed_block], type text)
+				in
+					WithFailedBlockLabel
+

@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "line_monthly_energy",
   "position": {
     "x": 296,
     "y": 530,
-    "z": 3100,
+    "z": 7000,
     "height": 310,
-    "width": 400
+    "width": 400,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "lineChart",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Date.Year-Month",
               "nativeQueryRef": "Year-Month",
-              "displayName": "Month",
-              "active": true
+              "active": true,
+              "displayName": "Month"
             }
           ]
         },
@@ -47,8 +48,8 @@
               },
               "queryRef": "Energy Consumption.Total Energy",
               "nativeQueryRef": "Total Energy",
-              "displayName": "Total Energy",
-              "active": true
+              "active": true,
+              "displayName": "Total Energy"
             }
           ]
         }

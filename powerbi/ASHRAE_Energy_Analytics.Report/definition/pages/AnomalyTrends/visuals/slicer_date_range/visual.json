@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "slicer_date_range",
   "position": {
     "x": 20,
     "y": 602,
-    "z": 1500,
+    "z": 5000,
     "height": 108,
-    "width": 256
+    "width": 256,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,8 +28,8 @@
               },
               "queryRef": "Date.Date",
               "nativeQueryRef": "Date",
-              "displayName": "Analysis Period",
-              "active": true
+              "active": true,
+              "displayName": "Analysis Period"
             }
           ]
         }
