@@ -1,6 +1,24 @@
 version: 2
 
 models:
+  - name: reject_building
+    columns:
+      - name: rule_id
+        data_tests: [not_null]
+      - name: error_code
+        data_tests: [not_null]
+  - name: reject_train
+    columns:
+      - name: rule_id
+        data_tests: [not_null]
+      - name: error_code
+        data_tests: [not_null]
+  - name: reject_weather
+    columns:
+      - name: rule_id
+        data_tests: [not_null]
+      - name: error_code
+        data_tests: [not_null]
   - name: dim_date
     columns:
       - name: date_key

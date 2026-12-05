@@ -57,13 +57,13 @@ FROM dds.fact_weather_hourly;
 GO
 
 -- 6. Kiểm tra quarantine dữ liệu lỗi.
--- Kết quả mong đợi: mỗi bảng có thể bằng 0; nếu > 0 thì reject_reason giải thích lý do không nạp DDS.
-SELECT 'dq.reject_building' AS object_name, reject_reason, COUNT(*) AS rejected_rows
-FROM dq.reject_building GROUP BY reject_reason
+-- Kết quả mong đợi: mỗi bảng có thể bằng 0; nếu > 0 thì error_code xác định rule bị vi phạm.
+SELECT 'dq.reject_building' AS object_name, rule_id, error_code, reject_reason, COUNT(*) AS rejected_rows
+FROM dq.reject_building GROUP BY rule_id, error_code, reject_reason
 UNION ALL
-SELECT 'dq.reject_train', reject_reason, COUNT(*) FROM dq.reject_train GROUP BY reject_reason
+SELECT 'dq.reject_train', rule_id, error_code, reject_reason, COUNT(*) FROM dq.reject_train GROUP BY rule_id, error_code, reject_reason
 UNION ALL
-SELECT 'dq.reject_weather', reject_reason, COUNT(*) FROM dq.reject_weather GROUP BY reject_reason;
+SELECT 'dq.reject_weather', rule_id, error_code, reject_reason, COUNT(*) FROM dq.reject_weather GROUP BY rule_id, error_code, reject_reason;
 GO
 
 
@@ -87,6 +87,8 @@ SELECT
     loaded_rows,
     inserted_rows,
     updated_rows,
+    rejected_rows,
+    rejected_row_rules,
     started_at,
     finished_at
 FROM dds.dds_audit_log
@@ -97,4 +99,17 @@ WHERE run_id = (
     ORDER BY started_at DESC
 )
 ORDER BY CASE WHEN audit_level = 'PIPELINE' THEN 0 ELSE 1 END, model_name;
+GO
+
+-- 8. Mỗi danh sách JSON phải có đúng số phần tử bằng rejected_rows.
+-- Kết quả mong đợi: không trả về dòng nào.
+SELECT audit.audit_level, audit.model_name, audit.rejected_rows
+FROM dds.dds_audit_log AS audit
+WHERE audit.run_id = (
+    SELECT TOP (1) run_id
+    FROM dds.dds_audit_log
+    WHERE audit_level = 'PIPELINE'
+    ORDER BY started_at DESC
+)
+AND audit.rejected_rows <> (SELECT COUNT_BIG(*) FROM OPENJSON(audit.rejected_row_rules));
 GO

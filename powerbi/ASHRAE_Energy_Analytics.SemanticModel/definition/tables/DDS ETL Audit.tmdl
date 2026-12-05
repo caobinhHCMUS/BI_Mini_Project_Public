@@ -513,6 +513,21 @@ table 'DDS ETL Audit'
 		summarizeBy: sum
 		sourceColumn: updated_rows
 
+	/// Number of Stage rows rejected in this DDS run (pipeline total or reject-model count).
+	column 'Rejected Rows'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4a0c0000-0000-4000-8000-000000000124
+		summarizeBy: none
+		sourceColumn: rejected_rows
+
+	/// JSON list of rejected Stage row identifiers and the matching control.dq_rule rule_id.
+	column 'Rejected Row Rules'
+		dataType: string
+		lineageTag: 4a0c0000-0000-4000-8000-000000000125
+		summarizeBy: none
+		sourceColumn: rejected_row_rules
+
 	/// Error details captured when the DDS pipeline fails (blank on SUCCESS).
 	column 'Error Message'
 		dataType: string
@@ -560,6 +575,8 @@ table 'DDS ETL Audit'
 						{"loaded_rows", Int64.Type},
 						{"inserted_rows", Int64.Type},
 						{"updated_rows", Int64.Type},
+						{"rejected_rows", Int64.Type},
+						{"rejected_row_rules", type text},
 						{"error_message", type text},
 						{"updated_at", type datetime}
 					}),

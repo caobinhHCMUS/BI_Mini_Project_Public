@@ -90,6 +90,36 @@ stage.stg_weather
 
 Schema `dds` gồm các dimension `dim_date`, `dim_hour`, `dim_site`, `dim_meter`, `dim_temperature_band`, `dim_building` và hai fact `fact_energy_hourly`, `fact_weather_hourly`. Sáu pipeline Source -> Stage vẫn độc lập; chỉ chạy DDS sau khi Stage đã sẵn sàng.
 
+### Quy tắc kiểm tra Stage → DDS
+
+`sql/01_init_sqlserver.sql` tạo và nạp các rule ban đầu vào `control.dq_rule`. Tám cột của bảng là `rule_id`, `source_table`, `rule_type`, `column_name`, `parameters_json`, `error_code`, `priority`, `is_active`. dbt đọc các rule đang bật khi chạy `dbt build`; cùng một bộ rule lọc các view `dw_stage.stg_*` và tạo các bảng `dq.reject_*`. Mỗi dòng bị loại có `error_code` và `reject_reason` (hiện cùng giá trị mã lỗi). Nếu nhiều rule cùng lỗi, rule có `priority` nhỏ hơn được chọn trước.
+
+Các loại rule hiện được hỗ trợ:
+
+| `rule_type` | `parameters_json` | Ý nghĩa |
+|---|---|---|
+| `NOT_NULL` | `NULL` | Cột không được rỗng |
+| `MIN_VALUE` | `{"min":0}` | Giá trị tối thiểu |
+| `MAX_VALUE` | `{"max":2016}` | Giá trị tối đa |
+| `BETWEEN` | `{"min":0,"max":3}` | Khoảng giá trị cho phép |
+| `UNIQUE_KEY` | `{"columns":["building_id","meter","timestamp"]}` | Giữ một dòng cho mỗi khóa |
+| `REFERENCE_EXISTS` | `{"model":"stg_building","reference_column":"building_id"}` | Giá trị phải có trong `stg_building` đã lọc |
+
+`column_name` để `NULL` cho `UNIQUE_KEY`; các loại còn lại dùng tên cột vật lý của bảng Stage. `REFERENCE_EXISTS` hiện hỗ trợ tham chiếu từ `stg_train` hoặc `stg_weather` đến `stg_building`. Ví dụ thêm rule mới để giới hạn chỉ số tiêu thụ:
+
+```sql
+INSERT INTO control.dq_rule
+    (source_table, rule_type, column_name, parameters_json, error_code, priority)
+VALUES
+    (N'stg_train', 'MAX_VALUE', N'meter_reading', N'{"max":1000000}', 'READING_TOO_HIGH', 45);
+```
+
+Sau khi thêm, sửa hoặc tắt rule, chạy lại `dds_full_refresh` hoặc `dds_incremental` để dbt biên dịch các view và bảng reject theo rule mới. Với database đã tồn tại trước thay đổi này, chạy lại script khởi tạo bằng `docker compose run --rm sql-init` để tạo và nạp bảng rule mà không xóa dữ liệu hiện có.
+
+Audit của DDS trong `dds.dds_audit_log` có thêm `rejected_rows` và `rejected_row_rules`. Dòng `PIPELINE` ghi tổng số dòng bị loại và danh sách JSON của cả ba nguồn; mỗi dòng `MODEL` thuộc `dq.reject_*` ghi riêng nguồn đó. Các model khác ghi `0` và `[]`. Mỗi phần tử JSON gồm `source_table`, `row_identifier` và `rule_id` từ `control.dq_rule`. Nếu một dòng vi phạm nhiều rule, `rule_id` là rule đầu tiên theo `priority`. Các bảng reject được dbt tạo lại mỗi lần build, nên audit ghi các dòng lỗi trong ảnh chụp Stage được xử lý ở lần chạy đó; một dòng lỗi còn tồn tại có thể xuất hiện trong nhiều lần chạy. `row_identifier` dùng khóa nghiệp vụ; các dòng trùng khóa có thể cùng giá trị vì Stage hiện không lưu số dòng nguồn duy nhất.
+
+Hai cột audit mới cũng được khai báo trong semantic model Power BI; cần refresh model để xem dữ liệu mới. `sql/Test_DDS.sql` kiểm tra số phần tử JSON khớp với `rejected_rows`.
+
 ### Cấu hình dbt SQL Server
 
 Dockerfile cài `dbt-sqlserver` và ODBC Driver 18. Sau khi nhận thay đổi, build lại Mage:
@@ -135,7 +165,7 @@ Không chạy `dbt build` hoặc `dbt test` khi ba bảng Stage chưa tồn tạ
 
 ## Kịch bản quay video demo trên MageAI
 
-Demo sử dụng ba file nguồn nhỏ trong `data/landing`: `building_demo.csv`, `train_demo.csv`, `weather_demo.csv`. Chạy pipeline bằng nút **Run** trên giao diện MageAI, không sử dụng lệnh `mage run`.
+Trong kịch bản quay video này, demo sử dụng ba file nguồn nhỏ trong `data/landing`: `building_demo.csv`, `train_demo.csv`, `weather_demo.csv`. Chạy pipeline bằng nút **Run** trên giao diện MageAI; cách chạy từ terminal được hướng dẫn ở phần tiếp theo.
 
 Để Mage đọc dữ liệu demo, thay ba dòng `BUILDING_FILE`, `TRAIN_FILE`, `WEATHER_FILE` ở **dòng 9–11 của `.env`** bằng đường dẫn ba file `_demo.csv`, sau đó chạy:
 
@@ -144,3 +174,34 @@ docker compose up -d --force-recreate mage
 ```
 
 Kịch bản đầy đủ, bao gồm bốn phần quay video, dữ liệu phải sửa/thêm ở lần incremental, thao tác UI MageAI, SQL kiểm tra và kết quả mong đợi, nằm tại [Demo_script.md](Demo_script.md).
+
+## Chạy 11 pipeline bằng Docker Compose
+
+Chạy các lệnh tại thư mục gốc `BI_Mini_Project`. Nếu chưa có `.env`, sao chép `.env.example` thành `.env` và đặt mật khẩu SQL Server riêng. Các job dùng profile `manual-jobs`, nên `docker compose up --build -d` chỉ khởi động SQL Server, `sql-init` và Mage; chạy từng pipeline bằng `docker compose run --rm <service>`.
+
+```powershell
+docker compose up --build -d
+docker compose run --rm building-full-load
+docker compose run --rm train-full-load
+docker compose run --rm weather-full-load
+docker compose run --rm dds-full-refresh
+```
+
+Ba job incremental sau đây đọc các CSV trong `data/landing`. Sau full load, nếu dữ liệu nguồn chưa đổi, chúng có thể không ghi thêm dòng nào.
+
+```powershell
+docker compose run --rm building-incremental
+docker compose run --rm train-incremental
+docker compose run --rm weather-incremental
+```
+
+Ba job `-delta` gọi lại chính các pipeline incremental, nhưng đọc CSV trong `data/incremental_run2`. Chạy DDS incremental sau khi cả ba job Stage hoàn tất.
+
+```powershell
+docker compose run --rm building-incremental-delta
+docker compose run --rm train-incremental-delta
+docker compose run --rm weather-incremental-delta
+docker compose run --rm dds-incremental
+```
+
+Các job chỉ chạy khi được gọi bằng lệnh; không có service `test-*` trong Compose. Để xem cấu hình và danh sách service mà không chạy pipeline, dùng `docker compose --profile manual-jobs config --services`.

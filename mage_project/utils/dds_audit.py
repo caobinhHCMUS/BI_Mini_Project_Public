@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import uuid
 from dataclasses import dataclass
 
@@ -34,6 +35,15 @@ AUDITED_MODELS = (
     AuditedModel("fact_energy_hourly", "dds", "fact_energy_hourly", "incremental"),
     AuditedModel("fact_weather_hourly", "dds", "fact_weather_hourly", "incremental"),
 )
+
+REJECT_IDENTIFIERS = {
+    "reject_building": ("stg_building", {"building_id": "building_id_raw"}),
+    "reject_train": (
+        "stg_train",
+        {"building_id": "building_id_raw", "meter": "meter_raw", "timestamp": "timestamp_raw"},
+    ),
+    "reject_weather": ("stg_weather", {"site_id": "site_id_raw", "timestamp": "timestamp_raw"}),
+}
 
 
 FACT_SNAPSHOT_SQL = {
@@ -155,6 +165,39 @@ def _count_rows(conn, model: AuditedModel) -> int:
     )
 
 
+def _rejected_row_details(conn, model: AuditedModel) -> list[dict]:
+    """List the current rejected Stage rows with the rule that rejected each one."""
+    if model.model_name not in REJECT_IDENTIFIERS:
+        return []
+
+    source_table, identifier_columns = REJECT_IDENTIFIERS[model.model_name]
+    selected = ", ".join(
+        f"[{raw_name}] AS [{name}]" for name, raw_name in identifier_columns.items()
+    )
+    order_by = ", ".join(f"[{name}]" for name in identifier_columns)
+    rows = conn.execute(
+        text(
+            f"SELECT {selected}, [rule_id] "
+            f"FROM {_quoted_relation(model.target_schema, model.target_object)} "
+            f"ORDER BY {order_by}, [rule_id]"
+        )
+    ).mappings()
+    details = []
+    for row in rows:
+        identifier = {
+            name: (int(row[name]) if name != "timestamp" and row[name] is not None else row[name])
+            for name in identifier_columns
+        }
+        details.append(
+            {"source_table": source_table, "row_identifier": identifier, "rule_id": int(row["rule_id"])}
+        )
+    return details
+
+
+def _details_json(details: list[dict]) -> str:
+    return json.dumps(details, ensure_ascii=False, separators=(",", ":"))
+
+
 def _fact_incremental_metrics(conn, model: AuditedModel, snapshot_name: str | None) -> tuple[int, int, int]:
     """Return logical loaded, inserted and updated rows for an incremental fact."""
     if not snapshot_name:
@@ -191,6 +234,8 @@ def complete_dds_audit(context: dict) -> dict:
     """Write successful model rows and complete the parent pipeline row."""
     completed_at = utc_now_naive()
     total_loaded = total_inserted = total_updated = 0
+    total_rejected = 0
+    pipeline_rejected_details: list[dict] = []
     model_metrics: list[dict] = []
     try:
         with get_engine().begin() as conn:
@@ -207,6 +252,9 @@ def complete_dds_audit(context: dict) -> dict:
                     loaded_rows = _count_rows(conn, model)
                     inserted_rows, updated_rows = loaded_rows, 0
 
+                rejected_details = _rejected_row_details(conn, model)
+                rejected_rows = len(rejected_details)
+
                 conn.execute(
                     text(
                         """
@@ -215,14 +263,14 @@ def complete_dds_audit(context: dict) -> dict:
                             run_id, audit_level, pipeline_name, model_name,
                             target_schema, target_object, materialization, status,
                             started_at, finished_at, loaded_rows, inserted_rows,
-                            updated_rows, updated_at
+                            updated_rows, rejected_rows, rejected_row_rules, updated_at
                         )
                         VALUES
                         (
                             :run_id, 'MODEL', :pipeline_name, :model_name,
                             :target_schema, :target_object, :materialization, 'SUCCESS',
                             :started_at, :finished_at, :loaded_rows, :inserted_rows,
-                            :updated_rows, :finished_at
+                            :updated_rows, :rejected_rows, :rejected_row_rules, :finished_at
                         )
                         """
                     ),
@@ -238,6 +286,8 @@ def complete_dds_audit(context: dict) -> dict:
                         "loaded_rows": loaded_rows,
                         "inserted_rows": inserted_rows,
                         "updated_rows": updated_rows,
+                        "rejected_rows": rejected_rows,
+                        "rejected_row_rules": _details_json(rejected_details),
                     },
                 )
                 model_metrics.append(
@@ -246,12 +296,15 @@ def complete_dds_audit(context: dict) -> dict:
                         "loaded_rows": loaded_rows,
                         "inserted_rows": inserted_rows,
                         "updated_rows": updated_rows,
+                        "rejected_rows": rejected_rows,
                     }
                 )
                 if model.materialization != "view":
                     total_loaded += loaded_rows
                     total_inserted += inserted_rows
                     total_updated += updated_rows
+                total_rejected += rejected_rows
+                pipeline_rejected_details.extend(rejected_details)
 
             conn.execute(
                 text(
@@ -259,7 +312,8 @@ def complete_dds_audit(context: dict) -> dict:
                     UPDATE dds.dds_audit_log
                     SET status = 'SUCCESS', finished_at = :finished_at,
                         loaded_rows = :loaded_rows, inserted_rows = :inserted_rows,
-                        updated_rows = :updated_rows, error_message = NULL,
+                        updated_rows = :updated_rows, rejected_rows = :rejected_rows,
+                        rejected_row_rules = :rejected_row_rules, error_message = NULL,
                         updated_at = :finished_at
                     WHERE run_id = :run_id AND audit_level = 'PIPELINE'
                     """
@@ -270,6 +324,8 @@ def complete_dds_audit(context: dict) -> dict:
                     "loaded_rows": total_loaded,
                     "inserted_rows": total_inserted,
                     "updated_rows": total_updated,
+                    "rejected_rows": total_rejected,
+                    "rejected_row_rules": _details_json(pipeline_rejected_details),
                 },
             )
             _drop_fact_snapshots(conn, context)
@@ -281,6 +337,7 @@ def complete_dds_audit(context: dict) -> dict:
         "loaded_rows": total_loaded,
         "inserted_rows": total_inserted,
         "updated_rows": total_updated,
+        "rejected_rows": total_rejected,
         "model_metrics": model_metrics,
     }
 

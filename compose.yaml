@@ -1,7 +1,36 @@
+x-mage-job: &mage-job
+  build: .
+  image: ashrae-mage:local
+  profiles: ["manual-jobs"]
+  depends_on:
+    sqlserver:
+      condition: service_healthy
+    sql-init:
+      condition: service_completed_successfully
+  env_file:
+    - .env
+  environment:
+    USER_CODE_PATH: /home/src/mage_project
+    PYTHONPATH: /home/src/mage_project:/home/src
+    DBT_PROFILES_DIR: /home/src/mage_project/dbt/ashrae_dw
+  working_dir: /home/src
+  volumes:
+    - .:/home/src
+  entrypoint: ["mage"]
+
+x-mage-run2-job: &mage-run2-job
+  <<: *mage-job
+  environment:
+    USER_CODE_PATH: /home/src/mage_project
+    PYTHONPATH: /home/src/mage_project:/home/src
+    DBT_PROFILES_DIR: /home/src/mage_project/dbt/ashrae_dw
+    BUILDING_FILE: /home/src/data/incremental_run2/building_demo.csv
+    TRAIN_FILE: /home/src/data/incremental_run2/train_demo.csv
+    WEATHER_FILE: /home/src/data/incremental_run2/weather_demo.csv
+
 services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: lab-sqlserver
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
@@ -20,7 +49,6 @@ services:
       start_period: 30s
   sql-init:
     image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: lab-sql-init
     depends_on:
       sqlserver:
         condition: service_healthy
@@ -42,7 +70,7 @@ services:
     restart: "no"
   mage:
     build: .
-    container_name: lab-mage-ashrae
+    image: ashrae-mage:local
     depends_on:
       sqlserver:
         condition: service_healthy
@@ -59,6 +87,50 @@ services:
     volumes:
       - .:/home/src
     command: /app/run_app.sh mage start mage_project
+
+  building-full-load:
+    <<: *mage-job
+    command: ["run", "/home/src/mage_project", "building_full_load"]
+
+  train-full-load:
+    <<: *mage-job
+    command: ["run", "/home/src/mage_project", "train_full_load"]
+
+  weather-full-load:
+    <<: *mage-job
+    command: ["run", "/home/src/mage_project", "weather_full_load"]
+
+  building-incremental:
+    <<: *mage-job
+    command: ["run", "/home/src/mage_project", "building_incremental"]
+
+  train-incremental:
+    <<: *mage-job
+    command: ["run", "/home/src/mage_project", "train_incremental"]
+
+  weather-incremental:
+    <<: *mage-job
+    command: ["run", "/home/src/mage_project", "weather_incremental"]
+
+  building-incremental-delta:
+    <<: *mage-run2-job
+    command: ["run", "/home/src/mage_project", "building_incremental"]
+
+  train-incremental-delta:
+    <<: *mage-run2-job
+    command: ["run", "/home/src/mage_project", "train_incremental"]
+
+  weather-incremental-delta:
+    <<: *mage-run2-job
+    command: ["run", "/home/src/mage_project", "weather_incremental"]
+
+  dds-full-refresh:
+    <<: *mage-job
+    command: ["run", "/home/src/mage_project", "dds_full_refresh"]
+
+  dds-incremental:
+    <<: *mage-job
+    command: ["run", "/home/src/mage_project", "dds_incremental"]
 
 volumes:
   sqlserver_data:

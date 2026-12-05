@@ -1,25 +1,23 @@
+{% set rank_columns = dq_rank_columns('stg_building', 'raw') %}
+{% set match = dq_first_match('stg_building', 'ranked') %}
 with ranked as (
-    select *, row_number() over (partition by try_convert(bigint, building_id) order by building_id) as row_number_in_key
-    from {{ source('stage', 'stg_building') }}
+    select raw.*{% if rank_columns %},
+        {{ rank_columns }}{% endif %}
+    from {{ source('stage', 'stg_building') }} as raw
+), checked as (
+    select ranked.*,
+        {{ match['error_code'] }} as dq_error_code,
+        {{ match['rule_id'] }} as dq_rule_id
+    from ranked
 )
 select
     cast(building_id as nvarchar(100)) as building_id_raw,
     cast(site_id as nvarchar(100)) as site_id_raw,
     cast(square_feet as nvarchar(100)) as square_feet_raw,
     cast(year_built as nvarchar(100)) as year_built_raw,
-    case
-        when try_convert(bigint, building_id) is null or try_convert(bigint, building_id) < {{ dq_rule('building', 'building_id_min') }} then 'INVALID_BUILDING_ID'
-        when try_convert(int, site_id) is null or try_convert(int, site_id) < {{ dq_rule('building', 'site_id_min') }} then 'INVALID_SITE_ID'
-        when try_convert(bigint, square_feet) is null or try_convert(bigint, square_feet) < {{ dq_rule('building', 'square_feet_min') }} then 'INVALID_SQUARE_FEET'
-        when year_built is not null and try_convert(int, year_built) is null then 'INVALID_YEAR_BUILT'
-        when try_convert(int, year_built) > {{ dq_rule('building', 'year_built_max') }} then 'YEAR_BUILT_AFTER_2016'
-        when row_number_in_key > 1 then 'DUPLICATE_BUILDING_ID'
-    end as reject_reason,
+    dq_rule_id as rule_id,
+    dq_error_code as error_code,
+    dq_error_code as reject_reason,
     sysutcdatetime() as rejected_at
-from ranked
-where try_convert(bigint, building_id) is null or try_convert(bigint, building_id) < {{ dq_rule('building', 'building_id_min') }}
-   or try_convert(int, site_id) is null or try_convert(int, site_id) < {{ dq_rule('building', 'site_id_min') }}
-   or try_convert(bigint, square_feet) is null or try_convert(bigint, square_feet) < {{ dq_rule('building', 'square_feet_min') }}
-   or (year_built is not null and try_convert(int, year_built) is null)
-   or try_convert(int, year_built) > {{ dq_rule('building', 'year_built_max') }}
-   or row_number_in_key > 1
+from checked
+where dq_error_code is not null
