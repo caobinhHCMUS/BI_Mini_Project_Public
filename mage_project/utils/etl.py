@@ -1,5 +1,6 @@
 """Shared run-control helpers for the ASHRAE Mage pipelines."""
 
+import json
 import os
 import uuid
 from typing import Any
@@ -182,13 +183,17 @@ def update_stage_load_metrics(
     loaded_rows: int,
     inserted_rows: int,
     updated_rows: int,
+    updated_row_ids: list[int] | None = None,
 ) -> None:
     """Record actual stage-write actions for either full or incremental loads."""
     loaded_rows = int(loaded_rows)
     inserted_rows = int(inserted_rows)
     updated_rows = int(updated_rows)
+    row_ids = sorted(int(row_id) for row_id in (updated_row_ids or []))
     if loaded_rows != inserted_rows + updated_rows:
         raise ValueError("loaded_rows phải bằng inserted_rows + updated_rows")
+    if len(row_ids) != updated_rows or any(row_id < 1 for row_id in row_ids):
+        raise ValueError("updated_row_ids phải chứa một ID hợp lệ cho mỗi dòng update")
     with get_engine().begin() as conn:
         conn.execute(
             text(
@@ -207,6 +212,7 @@ def update_stage_load_metrics(
                 SET loaded_rows = :loaded_rows,
                     inserted_rows = :inserted_rows,
                     updated_rows = :updated_rows,
+                    updated_row_ids = :updated_row_ids,
                     updated_at = :updated_at
                 WHERE run_id = :run_id
                 """
@@ -216,6 +222,7 @@ def update_stage_load_metrics(
                 "loaded_rows": loaded_rows,
                 "inserted_rows": inserted_rows,
                 "updated_rows": updated_rows,
+                "updated_row_ids": json.dumps(row_ids, separators=(",", ":")),
                 "updated_at": utc_now_naive(),
             },
         )

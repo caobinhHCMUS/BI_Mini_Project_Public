@@ -69,7 +69,9 @@ Ba pipeline incremental được giữ độc lập với full load:
 2. `train_incremental`
 3. `weather_incremental`
 
-Mỗi pipeline tạo CET, đọc LSET, quét source theo chunk, rồi so sánh SHA-256 fingerprint với `control.source_row_state`. Chỉ dòng mới hoặc đã thay đổi mới được `MERGE` vào stage. Nếu source không thay đổi kể từ full load gần nhất, kết quả mong đợi là `selected_rows = 0` và `loaded_rows = 0`.
+Mỗi pipeline tạo CET, đọc LSET, quét source theo chunk, rồi so sánh SHA-256 fingerprint với `control.source_row_state`. Chỉ dòng mới hoặc đã thay đổi mới được `MERGE` vào stage. Sau mỗi full load thành công, trạng thái hash của nguồn được thay bằng tập hash vừa nạp; các khóa không còn trong nguồn sẽ bị xóa khỏi trạng thái. Nếu source không thay đổi kể từ full load gần nhất, kết quả mong đợi là `selected_rows = 0` và `loaded_rows = 0`.
+
+Ba bảng Stage có `row_id BIGINT IDENTITY` riêng cho từng bảng. Audit `stage.stg_audit_log.updated_row_ids` lưu mảng JSON các `row_id` thực sự được `UPDATE` trong lượt chạy, ví dụ `[4,9]`; khi không có update, giá trị là `[]`. Hash nguồn và điều kiện `MERGE` vẫn dựa trên khóa nghiệp vụ. Full load dùng `TRUNCATE TABLE` nên bộ đếm `row_id` bắt đầu lại; ID trong audit cũ chỉ có ý nghĩa trong trạng thái Stage của lượt chạy đó.
 
 `train` và `weather` bỏ qua các dòng không hợp lệ, ghi số lượng vào `rejected_rows`, và vẫn nạp các dòng hợp lệ. Các dòng rejected không được lưu fingerprint, vì vậy sẽ được kiểm tra lại ở lần chạy sau.
 
@@ -195,7 +197,7 @@ docker compose run --rm train-incremental
 docker compose run --rm weather-incremental
 ```
 
-Ba job `-delta` gọi lại chính các pipeline incremental, nhưng đọc CSV trong `data/incremental_run2`. Chạy DDS incremental sau khi cả ba job Stage hoàn tất.
+Ba job `-delta` gọi lại chính các pipeline incremental, nhưng đọc CSV trong `data/incremental_run2`. Với dữ liệu demo hiện tại, building có 4 dòng update và 1 dòng insert; train và weather mỗi nguồn có 1 dòng update và 1 dòng insert. Chạy DDS incremental sau khi cả ba job Stage hoàn tất.
 
 ```powershell
 docker compose run --rm building-incremental-delta

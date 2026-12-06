@@ -209,6 +209,22 @@
             },
             {
               "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage ETL Audit"
+                    }
+                  },
+                  "Property": "Updated Row IDs"
+                }
+              },
+              "queryRef": "Stage ETL Audit.Updated Row IDs",
+              "nativeQueryRef": "Updated Row IDs",
+              "displayName": "Updated Row IDs",
+              "active": true
+            },
+            {
+              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {

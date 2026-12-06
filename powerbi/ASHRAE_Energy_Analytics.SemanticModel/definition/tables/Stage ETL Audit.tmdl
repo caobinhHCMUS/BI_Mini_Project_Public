@@ -286,6 +286,13 @@ table 'Stage ETL Audit'
 		summarizeBy: sum
 		sourceColumn: updated_rows
 
+	/// JSON array of Stage row IDs updated by this pipeline run.
+	column 'Updated Row IDs'
+		dataType: string
+		lineageTag: 4a090000-0000-4000-8000-000000000118
+		summarizeBy: none
+		sourceColumn: updated_row_ids
+
 	/// Error details captured when the Stage ETL run fails (blank on SUCCESS).
 	column 'Error Message'
 		dataType: string
@@ -328,6 +335,7 @@ table 'Stage ETL Audit'
 						{"loaded_rows", Int64.Type},
 						{"inserted_rows", Int64.Type},
 						{"updated_rows", Int64.Type},
+						{"updated_row_ids", type text},
 						{"error_message", type text},
 						{"updated_at", type datetime}
 					}),

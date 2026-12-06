@@ -2,7 +2,7 @@ USE bi_warehouse;
 GO
 
 -- 1. Full load Stage: mỗi pipeline nạp đủ 10 dòng và không có update.
-SELECT pipeline_name, status, loaded_rows, inserted_rows, updated_rows
+SELECT pipeline_name, status, loaded_rows, inserted_rows, updated_rows, updated_row_ids
 FROM stage.stg_audit_log
 WHERE run_id IN (
     SELECT MAX(run_id) FROM stage.stg_audit_log
@@ -46,8 +46,9 @@ UNION ALL SELECT 'stage.stg_train', COUNT(*), @expected_stage_rows FROM stage.st
 UNION ALL SELECT 'stage.stg_weather', COUNT(*), @expected_stage_rows FROM stage.stg_weather;
 GO
 
--- 4. Incremental Stage: mỗi pipeline có 1 insert và 1 update, tổng 2 dòng tác động.
-SELECT pipeline_name, status, loaded_rows, inserted_rows, updated_rows
+-- 4. Incremental Stage với data/incremental_run2: building có 1 insert và 4 update;
+-- train và weather mỗi nguồn có 1 insert và 1 update.
+SELECT pipeline_name, status, loaded_rows, inserted_rows, updated_rows, updated_row_ids
 FROM stage.stg_audit_log
 WHERE run_id IN (
     SELECT MAX(run_id) FROM stage.stg_audit_log
@@ -58,11 +59,11 @@ ORDER BY pipeline_name;
 GO
 
 -- 5. Xác nhận giá trị update và dòng mới ở Stage.
-SELECT building_id, primary_use, square_feet FROM stage.stg_building WHERE building_id IN (0, 10);
-SELECT building_id, meter, [timestamp], meter_reading FROM stage.stg_train
+SELECT row_id, building_id, primary_use, square_feet FROM stage.stg_building WHERE building_id IN (0, 1, 3, 5, 10);
+SELECT row_id, building_id, meter, [timestamp], meter_reading FROM stage.stg_train
 WHERE (building_id = 0 AND meter = 0 AND [timestamp] = '2016-01-01 00:00:00')
    OR (building_id = 1 AND meter = 0 AND [timestamp] = '2016-01-01 02:00:00');
-SELECT site_id, [timestamp], air_temperature FROM stage.stg_weather
+SELECT row_id, site_id, [timestamp], air_temperature FROM stage.stg_weather
 WHERE (site_id = 0 AND [timestamp] = '2016-01-01 00:00:00')
    OR (site_id = 1 AND [timestamp] = '2016-01-01 02:00:00');
 GO

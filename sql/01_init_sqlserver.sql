@@ -146,17 +146,37 @@ BEGIN
             CONSTRAINT DF_stg_audit_log_inserted_rows DEFAULT 0,
         updated_rows BIGINT NOT NULL
             CONSTRAINT DF_stg_audit_log_updated_rows DEFAULT 0,
+        updated_row_ids NVARCHAR(MAX) NOT NULL
+            CONSTRAINT DF_stg_audit_log_updated_row_ids DEFAULT N'[]',
         error_message NVARCHAR(4000) NULL,
         updated_at DATETIME2(6) NOT NULL
             CONSTRAINT DF_stg_audit_log_updated_at DEFAULT SYSUTCDATETIME(),
         CONSTRAINT UQ_stg_audit_log_run_id UNIQUE (run_id),
         CONSTRAINT CK_stg_audit_log_status
-            CHECK (status IN ('RUNNING', 'SUCCESS', 'FAILED'))
+            CHECK (status IN ('RUNNING', 'SUCCESS', 'FAILED')),
+        CONSTRAINT CK_stg_audit_log_updated_row_ids
+            CHECK (ISJSON(updated_row_ids, ARRAY) = 1)
     );
 
     CREATE INDEX IX_stg_audit_log_pipeline_started_at
         ON stage.stg_audit_log (pipeline_name, started_at DESC);
 END;
+GO
+
+-- Existing audit rows predate row IDs, so their lists start empty.
+IF COL_LENGTH(N'stage.stg_audit_log', N'updated_row_ids') IS NULL
+    ALTER TABLE stage.stg_audit_log ADD updated_row_ids NVARCHAR(MAX) NOT NULL
+        CONSTRAINT DF_stg_audit_log_updated_row_ids DEFAULT N'[]' WITH VALUES;
+GO
+
+IF NOT EXISTS
+(
+    SELECT 1 FROM sys.check_constraints
+    WHERE parent_object_id = OBJECT_ID(N'stage.stg_audit_log')
+      AND name = N'CK_stg_audit_log_updated_row_ids'
+)
+    ALTER TABLE stage.stg_audit_log ADD CONSTRAINT CK_stg_audit_log_updated_row_ids
+        CHECK (ISJSON(updated_row_ids, ARRAY) = 1);
 GO
 
 IF OBJECT_ID(N'dds.dds_audit_log', N'U') IS NULL
@@ -215,6 +235,8 @@ IF OBJECT_ID(N'stage.stg_building', N'U') IS NULL
 BEGIN
     CREATE TABLE stage.stg_building
     (
+        row_id BIGINT IDENTITY(1, 1) NOT NULL
+            CONSTRAINT PK_stg_building_row_id PRIMARY KEY,
         site_id INT NULL,
         building_id INT NOT NULL,
         primary_use NVARCHAR(200) NULL,
@@ -225,10 +247,24 @@ BEGIN
 END;
 GO
 
+IF COL_LENGTH(N'stage.stg_building', N'row_id') IS NULL
+    ALTER TABLE stage.stg_building ADD row_id BIGINT IDENTITY(1, 1) NOT NULL;
+GO
+
+IF NOT EXISTS
+(
+    SELECT 1 FROM sys.key_constraints
+    WHERE parent_object_id = OBJECT_ID(N'stage.stg_building') AND type = 'PK'
+)
+    ALTER TABLE stage.stg_building ADD CONSTRAINT PK_stg_building_row_id PRIMARY KEY (row_id);
+GO
+
 IF OBJECT_ID(N'stage.stg_train', N'U') IS NULL
 BEGIN
     CREATE TABLE stage.stg_train
     (
+        row_id BIGINT IDENTITY(1, 1) NOT NULL
+            CONSTRAINT PK_stg_train_row_id PRIMARY KEY,
         building_id INT NOT NULL,
         meter INT NOT NULL,
         [timestamp] DATETIME2(0) NOT NULL,
@@ -237,10 +273,24 @@ BEGIN
 END;
 GO
 
+IF COL_LENGTH(N'stage.stg_train', N'row_id') IS NULL
+    ALTER TABLE stage.stg_train ADD row_id BIGINT IDENTITY(1, 1) NOT NULL;
+GO
+
+IF NOT EXISTS
+(
+    SELECT 1 FROM sys.key_constraints
+    WHERE parent_object_id = OBJECT_ID(N'stage.stg_train') AND type = 'PK'
+)
+    ALTER TABLE stage.stg_train ADD CONSTRAINT PK_stg_train_row_id PRIMARY KEY (row_id);
+GO
+
 IF OBJECT_ID(N'stage.stg_weather', N'U') IS NULL
 BEGIN
     CREATE TABLE stage.stg_weather
     (
+        row_id BIGINT IDENTITY(1, 1) NOT NULL
+            CONSTRAINT PK_stg_weather_row_id PRIMARY KEY,
         site_id INT NOT NULL,
         [timestamp] DATETIME2(0) NOT NULL,
         air_temperature FLOAT NULL,
@@ -252,6 +302,18 @@ BEGIN
         wind_speed FLOAT NULL
     );
 END;
+GO
+
+IF COL_LENGTH(N'stage.stg_weather', N'row_id') IS NULL
+    ALTER TABLE stage.stg_weather ADD row_id BIGINT IDENTITY(1, 1) NOT NULL;
+GO
+
+IF NOT EXISTS
+(
+    SELECT 1 FROM sys.key_constraints
+    WHERE parent_object_id = OBJECT_ID(N'stage.stg_weather') AND type = 'PK'
+)
+    ALTER TABLE stage.stg_weather ADD CONSTRAINT PK_stg_weather_row_id PRIMARY KEY (row_id);
 GO
 
 IF NOT EXISTS

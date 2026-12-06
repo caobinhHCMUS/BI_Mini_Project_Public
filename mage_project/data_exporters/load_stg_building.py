@@ -17,6 +17,7 @@ def load_stg_building(payload, **kwargs):
         df = payload["df"]
         if not isinstance(df, pd.DataFrame):
             raise TypeError("load_stg_building yêu cầu DataFrame trong payload")
+        merge_rows = []
         if not df.empty:
             temp_table = f"building_batch_{uuid.uuid4().hex[:16]}"
             with get_engine().begin() as conn:
@@ -32,16 +33,18 @@ def load_stg_building(payload, **kwargs):
                             INSERT (site_id, building_id, primary_use, square_feet, year_built, floor_count)
                             VALUES (source.site_id, source.building_id, source.primary_use,
                                     source.square_feet, source.year_built, source.floor_count)
-                        OUTPUT $action AS merge_action;
+                        OUTPUT $action AS merge_action, inserted.row_id AS row_id;
                     """))
-                    actions = result.scalars().all()
+                    merge_rows = result.all()
                 finally:
                     conn.execute(text(f"DROP TABLE IF EXISTS stage.[{temp_table}]"))
-        inserted_rows = actions.count("INSERT") if not df.empty else 0
-        updated_rows = actions.count("UPDATE") if not df.empty else 0
+        inserted_rows = sum(action == "INSERT" for action, _ in merge_rows)
+        updated_row_ids = [int(row_id) for action, row_id in merge_rows if action == "UPDATE"]
+        updated_rows = len(updated_row_ids)
         total_rows = inserted_rows + updated_rows
         update_stage_load_metrics(
-            payload["context"]["run_id"], total_rows, inserted_rows, updated_rows
+            payload["context"]["run_id"], total_rows, inserted_rows, updated_rows,
+            updated_row_ids,
         )
         return payload_with_context(payload, loaded_rows=total_rows)
     except Exception as exc:

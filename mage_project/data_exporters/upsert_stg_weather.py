@@ -28,7 +28,7 @@ WEATHER_NUMERIC_COLUMNS = [column for column in WEATHER_COLUMNS if column not in
 
 def _merge_weather_chunk(conn, df):
     if df.empty:
-        return 0, 0
+        return 0, 0, []
 
     df = df.drop_duplicates(subset=["site_id", "timestamp"], keep="last")
     temp_table = f"weather_batch_{uuid.uuid4().hex[:16]}"
@@ -64,14 +64,15 @@ def _merge_weather_chunk(conn, df):
                             source.cloud_coverage, source.dew_temperature,
                             source.precip_depth_1_hr, source.sea_level_pressure,
                             source.wind_direction, source.wind_speed)
-                OUTPUT $action AS merge_action;
+                OUTPUT $action AS merge_action, inserted.row_id AS row_id;
                 """
             )
         )
-        actions = result.scalars().all()
+        merge_rows = result.all()
     finally:
         conn.execute(text(f"DROP TABLE IF EXISTS stage.[{temp_table}]"))
-    return actions.count("INSERT"), actions.count("UPDATE")
+    updated_row_ids = [int(row_id) for action, row_id in merge_rows if action == "UPDATE"]
+    return sum(action == "INSERT" for action, _ in merge_rows), len(updated_row_ids), updated_row_ids
 
 
 @data_exporter
@@ -88,6 +89,7 @@ def upsert_stg_weather(payload, **kwargs):
             kwargs.get("chunk_size", os.getenv("WEATHER_CHUNK_SIZE", "250000"))
         )
         inserted_rows = updated_rows = 0
+        updated_row_ids = []
         with get_engine().begin() as conn:
             for batch_file in sorted(batch_files):
                 for df in pd.read_csv(batch_file, chunksize=chunk_size):
@@ -101,9 +103,10 @@ def upsert_stg_weather(payload, **kwargs):
                     ).astype("int64")
                     for column in WEATHER_NUMERIC_COLUMNS:
                         df[column] = pd.to_numeric(df[column], errors="coerce")
-                    batch_inserted, batch_updated = _merge_weather_chunk(conn, df)
+                    batch_inserted, batch_updated, batch_row_ids = _merge_weather_chunk(conn, df)
                     inserted_rows += batch_inserted
                     updated_rows += batch_updated
+                    updated_row_ids.extend(batch_row_ids)
                 print(f"[WEATHER UPSERT] {os.path.basename(batch_file)} hoàn tất")
 
         total_rows = inserted_rows + updated_rows
@@ -112,6 +115,7 @@ def upsert_stg_weather(payload, **kwargs):
             total_rows,
             inserted_rows,
             updated_rows,
+            updated_row_ids,
         )
         print(f"Weather Upsert hoàn tất; tổng số dòng xử lý: {total_rows}")
         return payload_with_context(payload, loaded_rows=total_rows)

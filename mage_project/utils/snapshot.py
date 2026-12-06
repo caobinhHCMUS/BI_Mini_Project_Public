@@ -15,6 +15,11 @@ from utils.sqlserver import get_engine
 
 STATE_COLUMNS = ["source_name", "row_key_hash", "row_hash"]
 LOOKUP_BATCH_SIZE = 2_000
+FULL_LOAD_SOURCES = {
+    "building_full_load": "building_metadata",
+    "train_full_load": "train",
+    "weather_full_load": "weather",
+}
 
 
 def _canonical_value(value) -> str:
@@ -129,9 +134,22 @@ def _merge_state_frame(conn, state) -> None:
 
 def persist_source_state(conn, payload) -> None:
     """Persist source state only after staging has loaded successfully."""
+    context = payload["context"]
     state = payload.get("source_state")
+    state_files = payload.get("state_files")
+    if context["load_type"] == "full":
+        source_name = FULL_LOAD_SOURCES[context["pipeline_name"]]
+        if not isinstance(state, pd.DataFrame) and state_files is None:
+            raise ValueError(f"Full load {source_name} thiếu trạng thái hash")
+        # A full load replaces the stage table, including when the source is
+        # empty. Clear only this source's prior fingerprints in the same
+        # transaction that writes the new state and marks the run successful.
+        conn.execute(
+            text("DELETE FROM control.source_row_state WHERE source_name = :source_name"),
+            {"source_name": source_name},
+        )
     if isinstance(state, pd.DataFrame):
         _merge_state_frame(conn, state)
-    for path in payload.get("state_files", []):
+    for path in state_files or []:
         for state_chunk in pd.read_csv(path, chunksize=50_000):
             _merge_state_frame(conn, state_chunk)
