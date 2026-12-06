@@ -155,6 +155,8 @@ Trong Mage, chạy một trong hai pipeline độc lập:
 | `dds_full_refresh` | Tạo lại DDS sau full load Stage | `dbt build --full-refresh` |
 | `dds_incremental` | Cập nhật DDS sau incremental Stage | `dbt build` |
 
+Các model dimension trong schema `dds` được materialize thành bảng vật lý và được dbt dựng lại từ staging ở mỗi lần build. Hai fact vẫn giữ cấu hình `incremental` riêng; dbt chạy dimension trước fact theo dependency `ref()`. Vì vậy pipeline Mage không cần đổi, nhưng các dimension sẽ được làm mới toàn bộ cả trong pipeline incremental.
+
 Hoặc chạy trong Mage container:
 
 ```bash

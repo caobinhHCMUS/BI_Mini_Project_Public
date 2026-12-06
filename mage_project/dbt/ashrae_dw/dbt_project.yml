@@ -15,6 +15,7 @@ models:
       +materialized: view
       +schema: dw_int
     marts:
+      +materialized: table
       +schema: dds
     quality:
       +materialized: table
